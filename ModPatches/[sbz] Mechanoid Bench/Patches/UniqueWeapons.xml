@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/ThingDef[defName="sbz_Gun_MechaMinigun_Unique"]/comps</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>Defs/ThingDef[defName="sbz_Gun_MechaMinigun_Unique"]/comps</xpath>
+			<value>
+				<li Class="CombatExtended.CompProperties_AmmoUser">
+					<magazineSize>750</magazineSize>
+					<reloadTime>9.2</reloadTime>
+					<ammoSet>AmmoSet_6x18mmCharged</ammoSet>
+				</li>
+				<li Class="CombatExtended.CompProperties_FireModes">
+					<aiAimMode>SuppressFire</aiAimMode>
+					<aimedBurstShotCount>20</aimedBurstShotCount>
+				</li>
+			</value>
+		</match>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/ThingDef[defName="sbz_Gun_MechaSniperRifle_Unique"]/comps</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>Defs/ThingDef[defName="sbz_Gun_MechaSniperRifle_Unique"]/comps</xpath>
+			<value>
+				<li Class="CombatExtended.CompProperties_AmmoUser">
+					<magazineSize>10</magazineSize>
+					<reloadTime>4</reloadTime>
+					<ammoSet>AmmoSet_8x50mmCharged</ammoSet>
+				</li>
+				<li Class="CombatExtended.CompProperties_FireModes">
+					<aiAimMode>AimedShot</aiAimMode>
+				</li>
+			</value>
+		</match>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/ThingDef[defName="sbz_Gun_MechaShotgun_Unique"]/comps</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>Defs/ThingDef[defName="sbz_Gun_MechaShotgun_Unique"]/comps</xpath>
+			<value>
+				<li Class="CombatExtended.CompProperties_AmmoUser">
+					<magazineSize>15</magazineSize>
+					<reloadTime>4.5</reloadTime>
+					<ammoSet>AmmoSet_12GaugeCharged</ammoSet>
+				</li>
+				<li Class="CombatExtended.CompProperties_FireModes" />
+			</value>
+		</match>
+	</Operation>
+</Patch>

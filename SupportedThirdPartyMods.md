@@ -380,6 +380,7 @@ Martens - Nature's Most Adorable Assassins  |
 Mechadroids |
 Mechanized Armor Set    |
 Mechanitor Balance Tweaks      |
+[sbz] Mechanoid Bench   |
 Mechanoid Bench 2   |
 Mechanoid Bench 3   |
 Mechanoids Extraordinaire	|
