@@ -33,6 +33,11 @@ public class Apparel_Shield : Apparel
 
     public override bool AllowVerbCast(Verb verb)
     {
+        // shields should never block casting a psycast or other abilities
+        if (verb is Verb_CastAbility)
+        {
+            return true;
+        }
         ThingWithComps primary = Wearer.equipment?.Primary;
         return primary == null || (primary.def.weaponTags?.Contains(OneHandedTag) ?? false);
     }
