@@ -471,6 +471,7 @@ Outland - Core    |
 Outland - Eastborn Empire    |
 Outland - Motz Coalition  |
 Outland - Redburn Pact  |
+Outland - Vathun Nobles |
 Palm Cats   |
 Pandora: Frontier Remake |
 Paniel the Automata |
