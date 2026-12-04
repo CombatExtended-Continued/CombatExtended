@@ -2,7 +2,11 @@
 <Patch>
 
 	<Operation Class="PatchOperationReplace">
-		<xpath>Defs/ThingDef[defName = "sbz_Gun_MechaMinigun" or defName = "sbz_Gun_MechaSniperRifle" or defName = "sbz_Gun_MechaShotgun"]/tools</xpath>
+		<xpath>Defs/ThingDef[
+			defName="sbz_Gun_MechaMinigun" or
+			defName="sbz_Gun_MechaSniperRifle" or
+			defName="sbz_Gun_MechaShotgun"
+			]/tools</xpath>
 		<value>
 			<tools>
 				<li Class="CombatExtended.ToolCE">
@@ -43,8 +47,8 @@
 	<Operation Class="CombatExtended.PatchOperationMakeGunCECompatible">
 		<defName>sbz_Gun_MechaMinigun</defName>
 		<statBases>
-			<Mass>28.0</Mass>
-			<Bulk>26.5</Bulk>
+			<Mass>20</Mass>
+			<Bulk>12</Bulk>
 			<SwayFactor>1.35</SwayFactor>
 			<ShotSpread>0.10</ShotSpread>
 			<SightsEfficiency>1</SightsEfficiency>
@@ -131,7 +135,7 @@
 			<hasStandardCommand>True</hasStandardCommand>
 			<defaultProjectile>Bullet_12GaugeCharged</defaultProjectile>
 			<warmupTime>0.5</warmupTime>
-			<range>22</range>
+			<range>19</range>
 			<soundCast>Shot_Shotgun</soundCast>
 			<soundCastTail>GunTail_Heavy</soundCastTail>
 			<muzzleFlashScale>12</muzzleFlashScale>
