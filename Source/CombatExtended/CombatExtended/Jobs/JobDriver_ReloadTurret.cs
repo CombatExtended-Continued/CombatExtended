@@ -160,15 +160,7 @@ public class JobDriver_ReloadTurret : JobDriver
             //yield return Toils_Haul.PlaceHauledThingInCell(TargetIndex.A, null, false);
         }
 
-        // If ammo system is turned off we just need to go to the turret.
-        if (turret.InteractionCell.IsValid)
-        {
-            yield return Toils_Goto.GotoCell(turret.InteractionCell, PathEndMode.OnCell);
-        }
-        else
-        {
-            yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.Touch);
-        }
+        yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.InteractionCell);
 
         //If pawn fails reloading from this point, reset isReloading
         this.AddFinishAction(delegate
