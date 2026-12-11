@@ -63,22 +63,15 @@ public class VanillaExpandedFramework : IPatch
             Vector3 shieldPosition = interceptor.HostThing.Position.ToVector3ShiftedWithAltitude(0.5f);
             float radius = interceptor.ShieldRadius;
             bool spherical = projectile.def.projectile.flyOverhead;
-            //skip outbond shots
-            if ((shieldPosition - lastExactPos).sqrMagnitude <= radius * radius)
+            if (CE_Utility.IntersectionPoint(lastExactPos, newExactPos, shieldPosition, radius, catchOutbound: false, spherical: spherical) is Vector3 intersectionPoint)
             {
-                continue;
+                projectile.ExactPosition = intersectionPoint;
+                projectile.landed = true;
+                projectile.InterceptProjectile(interceptor.HostThing, projectile.ExactPosition, true);
+                float damageAmount = CE_Utility.CalculateAbsorbedDamage(projectile);
+                interceptor.AbsorbDamage(damageAmount, projectile.def.projectile.damageDef, projectile.launcher);
+                return true;
             }
-            if (!CE_Utility.IntersectionPoint(lastExactPos, newExactPos, shieldPosition, radius, out Vector3[] intersectionPoints, spherical: spherical))
-            {
-                continue;
-            }
-
-            projectile.ExactPosition = intersectionPoints.OrderBy(x => (projectile.OriginIV3.ToVector3() - x).sqrMagnitude).First();
-            projectile.landed = true;
-            projectile.InterceptProjectile(interceptor.HostThing, projectile.ExactPosition, true);
-            float damageAmount = CE_Utility.CalculateAbsorbedDamage(projectile);
-            interceptor.AbsorbDamage(damageAmount, projectile.def.projectile.damageDef, projectile.launcher);
-            return true;
         }
         return false;
     }
