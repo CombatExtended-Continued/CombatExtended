@@ -19,6 +19,12 @@ public static class DefUtility
     /// </summary>
     internal static FlagArray isAOEArray = new FlagArray(ushort.MaxValue);
 
+    /// <summary>
+    /// AOE flags for AmmoSetDefs. Kept apart from isAOEArray because Def.index is only unique within one def type,
+    /// so an AmmoSetDef and a ThingDef can share the same index.
+    /// </summary>
+    internal static FlagArray isAOEAmmoSetArray = new FlagArray(ushort.MaxValue);
+
 
     /// <summary>
     /// A bitmap that store flags. The real size of this one is 2048 byte.
@@ -290,7 +296,7 @@ public static class DefUtility
 
         if (props?.ammoSet != null)
         {
-            isAOEArray[def.index] = isAOEArray[props.ammoSet.index];
+            isAOEArray[def.index] = isAOEAmmoSetArray[props.ammoSet.index];
         }
 
         isAOEArray[def.index] = isAOEArray[def.index]
@@ -358,7 +364,7 @@ public static class DefUtility
          * Check is it's a mortar projectile then check if detonateProjectile is not null
          * This should cover most types of AOE ammo
          */
-        isAOEArray[def.index] = def.isMortarAmmoSet || (def.ammoTypes?.Any(a => IsAOEAmmoLink(a)) ?? false);
+        isAOEAmmoSetArray[def.index] = def.isMortarAmmoSet || (def.ammoTypes?.Any(a => IsAOEAmmoLink(a)) ?? false);
     }
 
     /// <summary>
