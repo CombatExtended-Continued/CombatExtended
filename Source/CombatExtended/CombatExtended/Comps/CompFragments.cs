@@ -65,6 +65,8 @@ public class CompFragments : ThingComp
                 projectile
             );
 
+            projectile.ticksToTruePosition = 0;
+
             projectile.castShadow = (Rand.Value < fragShadowChance); // moved after Launch due to it assigning shadow
 
             projectile.Tick(); // fragments often impact something immediately, so this culls them before they need to filter out other fragments
