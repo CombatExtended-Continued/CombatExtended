@@ -188,6 +188,7 @@ public class Settings : ModSettings, ISettingsCE
     #endregion
 
     private bool lastAmmoSystemStatus;
+    private bool lastNeolithicProjectilesStatus;
     private readonly Dictionary<int, float> _cachedTabHeights = [];
     private readonly HashSet<int> _dirtyTabs = [];
 
@@ -285,6 +286,7 @@ public class Settings : ModSettings, ISettingsCE
         //CIWS
         Scribe_Values.Look(ref enableCIWS, nameof(enableCIWS), true);
         lastAmmoSystemStatus = enableAmmoSystem;    // Store this now so we can monitor for changes
+        lastNeolithicProjectilesStatus = reuseNeolithicProjectiles;
 
         Scribe_Values.Look(ref medicineSearchRadius, "medicineSearchRadius", 5f);
 
@@ -524,6 +526,12 @@ public class Settings : ModSettings, ISettingsCE
         else if (AmmoInjector.gunRecipesShowCaliber != showCaliberOnGuns)
         {
             AmmoInjector.AddRemoveCaliberFromGunRecipes();
+        }
+
+        if (lastNeolithicProjectilesStatus != reuseNeolithicProjectiles)
+        {
+            _dirtyTabs.Add(Controller.SelectedTab);
+            lastNeolithicProjectilesStatus = reuseNeolithicProjectiles;
         }
     }
 
