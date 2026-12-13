@@ -490,6 +490,7 @@ pphhyy Sanguinary Animals   |
 Prestige Specialist Armours	|
 Prestige Vacsuit Set    |
 Progression Education    |
+Progression: Waste |
 Primitive Core |
 Primitive Workbenches |
 Project RimFactory - Materials |
