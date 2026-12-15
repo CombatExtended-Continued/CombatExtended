@@ -14,7 +14,7 @@
 	</Operation>
 
 	<!-- Replace world artillery -->
-    <Operation Class="PatchOperationAttributeSet">
+	<Operation Class="PatchOperationAttributeSet">
 		<xpath>
 			Defs/ThingDef[
 				defName = "VGE_MechanoidChargeBattery" or
@@ -28,7 +28,7 @@
 	</Operation>
 
 	<!-- Add OrbitalTurretExtension to guns -->
-    <Operation Class="PatchOperationAddModExtension">
+	<Operation Class="PatchOperationAddModExtension">
 		<xpath>
 			Defs/ThingDef[
 				defName = "VGE_MechanoidChargeBattery" or
@@ -37,10 +37,10 @@
 		</xpath>
 		<value>
 			<li Class="CombatExtended.OrbitalTurretExtension">
-                <interLayerPrecisionBonusFactor>20</interLayerPrecisionBonusFactor>
-                <isMarkMandatory>false</isMarkMandatory>
+				<interLayerPrecisionBonusFactor>20</interLayerPrecisionBonusFactor>
+				<isMarkMandatory>false</isMarkMandatory>
 				<cannotLaunchThroughRoof>false</cannotLaunchThroughRoof>
-            </li>
+			</li>
 		</value>
 	</Operation>
 	
@@ -64,7 +64,7 @@
 		</value>
 	</Operation>
 
-    <Operation Class="CombatExtended.PatchOperationMakeGunCECompatible">
+	<Operation Class="CombatExtended.PatchOperationMakeGunCECompatible">
 		<defName>VGE_Gun_MechanoidChargeBattery</defName>
 		<statBases>
 			<RangedWeapon_Cooldown>2.59</RangedWeapon_Cooldown>
@@ -75,23 +75,23 @@
 		</statBases>
 		<Properties>
 			<verbClass>CombatExtended.Compatibility.VGECompat.Verb_ShootWithSmokeCE</verbClass>
-            <defaultProjectile>VGE_Bullet_ChargeBattery_CE</defaultProjectile>
-            <range>500</range>
-            <minRange>19</minRange>
-            <burstShotCount>12</burstShotCount>
-            <ticksBetweenBurstShots>12</ticksBetweenBurstShots>
-            <soundCastTail>GunTail_Heavy</soundCastTail>
-            <muzzleFlashScale>14</muzzleFlashScale>
-            <!-- <forcedMissRadius>14</forcedMissRadius> -->
-            <requireLineOfSight>false</requireLineOfSight>
-            <forceNormalTimeSpeed>false</forceNormalTimeSpeed>
-            <isMortar>true</isMortar>
-            <soundCast>VGE_GravshipChargeBlaster</soundCast>
-            <targetParams>
-                <canTargetLocations>true</canTargetLocations>
-            </targetParams>
+			<defaultProjectile>VGE_Bullet_ChargeBattery_CE</defaultProjectile>
+			<range>500</range>
+			<minRange>19</minRange>
+			<burstShotCount>12</burstShotCount>
+			<ticksBetweenBurstShots>12</ticksBetweenBurstShots>
+			<soundCastTail>GunTail_Heavy</soundCastTail>
+			<muzzleFlashScale>14</muzzleFlashScale>
+			<!-- <forcedMissRadius>14</forcedMissRadius> -->
+			<requireLineOfSight>false</requireLineOfSight>
+			<forceNormalTimeSpeed>false</forceNormalTimeSpeed>
+			<isMortar>true</isMortar>
+			<soundCast>VGE_GravshipChargeBlaster</soundCast>
+			<targetParams>
+				<canTargetLocations>true</canTargetLocations>
+			</targetParams>
 
-            <circularError>4</circularError>
+			<circularError>4</circularError>
 			<warmupTime>1.8</warmupTime>
 			<recoilPattern>Mounted</recoilPattern>
 		</Properties>
@@ -113,7 +113,7 @@
 		</value>
 	</Operation>
 
-    <Operation Class="CombatExtended.PatchOperationMakeGunCECompatible">
+	<Operation Class="CombatExtended.PatchOperationMakeGunCECompatible">
 		<defName>VGE_Gun_MechanoidInfernoArtillery</defName>
 		<statBases>
 			<RangedWeapon_Cooldown>2.59</RangedWeapon_Cooldown>
@@ -124,23 +124,23 @@
 		</statBases>
 		<Properties>
 			<verbClass>CombatExtended.Compatibility.VGECompat.Verb_ShootWithSmokeCE</verbClass>
-            <defaultProjectile>VGE_Bullet_InfernoArtillery_CE</defaultProjectile>
-            <range>500</range>
-            <minRange>26</minRange>
-            <burstShotCount>1</burstShotCount>
-            <ticksBetweenBurstShots>1</ticksBetweenBurstShots>
-            <soundCastTail>GunTail_Heavy</soundCastTail>
-            <muzzleFlashScale>14</muzzleFlashScale>
-            <!-- <forcedMissRadius>9</forcedMissRadius> -->
-            <requireLineOfSight>false</requireLineOfSight>
-            <forceNormalTimeSpeed>false</forceNormalTimeSpeed>
-            <isMortar>true</isMortar>
-            <soundCast>VGE_HugeInfernoCannon_Fire</soundCast>
-            <targetParams>
-                <canTargetLocations>true</canTargetLocations>
-            </targetParams>
+			<defaultProjectile>VGE_Bullet_InfernoArtillery_CE</defaultProjectile>
+			<range>500</range>
+			<minRange>26</minRange>
+			<burstShotCount>1</burstShotCount>
+			<ticksBetweenBurstShots>1</ticksBetweenBurstShots>
+			<soundCastTail>GunTail_Heavy</soundCastTail>
+			<muzzleFlashScale>14</muzzleFlashScale>
+			<!-- <forcedMissRadius>9</forcedMissRadius> -->
+			<requireLineOfSight>false</requireLineOfSight>
+			<forceNormalTimeSpeed>false</forceNormalTimeSpeed>
+			<isMortar>true</isMortar>
+			<soundCast>VGE_HugeInfernoCannon_Fire</soundCast>
+			<targetParams>
+				<canTargetLocations>true</canTargetLocations>
+			</targetParams>
 
-            <circularError>3</circularError>
+			<circularError>3</circularError>
 			<warmupTime>1.8</warmupTime>
 			<recoilPattern>Mounted</recoilPattern>
 		</Properties>

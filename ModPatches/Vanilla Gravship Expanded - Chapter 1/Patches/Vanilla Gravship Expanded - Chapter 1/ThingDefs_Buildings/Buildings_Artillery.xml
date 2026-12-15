@@ -1,7 +1,7 @@
 <Patch>
 	<!-- === Patch Buildings === -->
 	<!-- Remove box refuel comps and fuel comp -->
-    <Operation Class="PatchOperationRemove">
+	<Operation Class="PatchOperationRemove">
 		<xpath>
 			Defs/ThingDef[
 				defName = "VGE_GaussGun"
@@ -13,7 +13,7 @@
 	</Operation>
 	
 	<!-- Replace world artillery -->
-    <Operation Class="PatchOperationAttributeSet">
+	<Operation Class="PatchOperationAttributeSet">
 		<xpath>
 			Defs/ThingDef[
 				defName = "VGE_GaussGun" or
@@ -28,7 +28,7 @@
 	</Operation>
 
 	<!-- Add OrbitalTurretExtension to guns -->
-    <Operation Class="PatchOperationAddModExtension">
+	<Operation Class="PatchOperationAddModExtension">
 		<xpath>
 			Defs/ThingDef[
 				defName = "VGE_Gun_GaussGun" or
@@ -38,10 +38,10 @@
 		</xpath>
 		<value>
 			<li Class="CombatExtended.OrbitalTurretExtension">
-                <interLayerPrecisionBonusFactor>20</interLayerPrecisionBonusFactor>
-                <isMarkMandatory>false</isMarkMandatory>
+				<interLayerPrecisionBonusFactor>20</interLayerPrecisionBonusFactor>
+				<isMarkMandatory>false</isMarkMandatory>
 				<cannotLaunchThroughRoof>false</cannotLaunchThroughRoof>
-            </li>
+			</li>
 		</value>
 	</Operation>
 
@@ -76,7 +76,7 @@
 		</value>
 	</Operation>
 
-    <Operation Class="CombatExtended.Compatibility.VGECompat.PatchOperationMakeVGEBarrelsCompatible">
+	<Operation Class="CombatExtended.Compatibility.VGECompat.PatchOperationMakeVGEBarrelsCompatible">
 		<turretDefName>VGE_GaussGun</turretDefName>
 		<turretGunDefName>VGE_Gun_GaussGun</turretGunDefName>
 	</Operation>
@@ -116,7 +116,7 @@
 				<canTargetLocations>true</canTargetLocations>
 			</targetParams>
 
-            <circularError>2</circularError>
+			<circularError>2</circularError>
 			<hasStandardCommand>true</hasStandardCommand>
 			<warmupTime>1.8</warmupTime>
 			<recoilPattern>Mounted</recoilPattern>
@@ -177,7 +177,7 @@
 				<canTargetLocations>true</canTargetLocations>
 			</targetParams>
 
-            <circularError>3</circularError>
+			<circularError>3</circularError>
 			<hasStandardCommand>true</hasStandardCommand>
 			<warmupTime>3.6</warmupTime>
 			<recoilPattern>Mounted</recoilPattern>
@@ -250,7 +250,7 @@
 				<canTargetLocations>true</canTargetLocations>
 			</targetParams>
 
-            <circularError>3</circularError>
+			<circularError>3</circularError>
 			<hasStandardCommand>true</hasStandardCommand>
 			<warmupTime>3.6</warmupTime>
 			<recoilPattern>Mounted</recoilPattern>

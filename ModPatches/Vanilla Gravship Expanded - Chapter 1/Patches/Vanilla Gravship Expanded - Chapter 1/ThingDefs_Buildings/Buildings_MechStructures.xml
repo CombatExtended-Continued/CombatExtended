@@ -1,21 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Patch>
 
-    <!-- Clean verbs -->
+	<!-- Clean verbs -->
 
 	<Operation Class="PatchOperationRemove">
 		<xpath>
 			Defs/ThingDef[
-                defName = "VGE_Gun_MassDriver" or
-                defName = "VGE_Gun_HeavyChargeAnnihilator"
-            ]/verbs 
+				defName = "VGE_Gun_MassDriver" or
+				defName = "VGE_Gun_HeavyChargeAnnihilator"
+			]/verbs 
 		</xpath>
 	</Operation>
 
-    <!-- === VGE_MechTurretBase === -->
+	<!-- === VGE_MechTurretBase === -->
 
-    <!-- Replace thing class -->
-    <Operation Class="PatchOperationReplace">
+	<!-- Replace thing class -->
+	<Operation Class="PatchOperationReplace">
 		<xpath>Defs/ThingDef[@Name="VGE_MechTurretBase"]/thingClass</xpath>
 		<value>
 			<thingClass>CombatExtended.Building_TurretGunCE</thingClass>
@@ -26,9 +26,9 @@
 		<xpath>Defs/ThingDef[@Name="VGE_MechTurretBase"]/comps/li[@Class="CompProperties_Stunnable"]/affectedDamageDefs/li[.="Stun"]</xpath>
 	</Operation>
 
-    <!-- === MassDriver === -->
+	<!-- === MassDriver === -->
 
-    <!-- Replace thing class -->
+	<!-- Replace thing class -->
 	<Operation Class="PatchOperationReplace">
 		<xpath>
 			Defs/ThingDef[defName = "VGE_MassDriver"]/thingClass 
@@ -38,38 +38,38 @@
 		</value>
 	</Operation>
 
-    <!-- Add our own mod extensions -->
-    <Operation Class="PatchOperationAddModExtension">
+	<!-- Add our own mod extensions -->
+	<Operation Class="PatchOperationAddModExtension">
 		<xpath>Defs/ThingDef[defName="VGE_MassDriver"]</xpath>
 		<value>
 			<li Class="CombatExtended.NonSnapTurretExtension">
 				<speed>0.04</speed>
 			</li>
 			<li Class="CombatExtended.OrbitalTurretExtension">
-                <interLayerPrecisionBonusFactor>20</interLayerPrecisionBonusFactor>
-                <isMarkMandatory>false</isMarkMandatory>
+				<interLayerPrecisionBonusFactor>20</interLayerPrecisionBonusFactor>
+				<isMarkMandatory>false</isMarkMandatory>
 				<cannotLaunchThroughRoof>false</cannotLaunchThroughRoof>
-            </li>
+			</li>
 		</value>
 	</Operation>
 
-    <!-- Add stat bases for gun -->
-    <Operation Class="PatchOperationAdd">
+	<!-- Add stat bases for gun -->
+	<Operation Class="PatchOperationAdd">
 		<xpath>Defs/ThingDef[defName="VGE_Gun_MassDriver"]</xpath>
 		<value>
-            <statBases>
-                <AimingAccuracy>0.3</AimingAccuracy>
-                <NightVisionEfficiency>0.6</NightVisionEfficiency>
-            </statBases>
+			<statBases>
+				<AimingAccuracy>0.3</AimingAccuracy>
+				<NightVisionEfficiency>0.6</NightVisionEfficiency>
+			</statBases>
 		</value>
 	</Operation>
 
-    <!-- Add replace their comp with our comp -->
+	<!-- Add replace their comp with our comp -->
 
-    <Operation Class="PatchOperationAttributeSet">
+	<Operation Class="PatchOperationAttributeSet">
 		<xpath>
 			Defs/ThingDef[
-                defName = "VGE_MassDriver"
+				defName = "VGE_MassDriver"
 			]/comps/li[
 				@Class = "VanillaGravshipExpanded.CompProperties_WorldArtillery"
 			]
@@ -83,9 +83,9 @@
 		<turretGunDefName>VGE_Gun_MassDriver</turretGunDefName>
 	</Operation>
 
-    <!-- Patch operation -->
+	<!-- Patch operation -->
 
-    <Operation Class="CombatExtended.PatchOperationMakeGunCECompatible">
+	<Operation Class="CombatExtended.PatchOperationMakeGunCECompatible">
 		<defName>VGE_Gun_MassDriver</defName>
 		<statBases>
 			<RangedWeapon_Cooldown>2.59</RangedWeapon_Cooldown>
@@ -100,9 +100,9 @@
 			<minRange>28</minRange>
 			<burstShotCount>3</burstShotCount>
 			<ticksBetweenBurstShots>20</ticksBetweenBurstShots>
-            <soundCast>VGE_GravshipHowitzer</soundCast>
+			<soundCast>VGE_GravshipHowitzer</soundCast>
 			<soundCastTail>GunTail_Heavy</soundCastTail>
-            <muzzleFlashScale>14</muzzleFlashScale>
+			<muzzleFlashScale>14</muzzleFlashScale>
 			<requireLineOfSight>false</requireLineOfSight>
 			<forceNormalTimeSpeed>false</forceNormalTimeSpeed>
 			<isMortar>false</isMortar>
@@ -110,9 +110,9 @@
 				<canTargetLocations>true</canTargetLocations>
 			</targetParams>
 
-            <circularError>3</circularError>
-            <warmupTime>1.8</warmupTime>
-            <indirectFirePenalty>0.4</indirectFirePenalty>
+			<circularError>3</circularError>
+			<warmupTime>1.8</warmupTime>
+			<indirectFirePenalty>0.4</indirectFirePenalty>
 			<hasStandardCommand>false</hasStandardCommand>
 			<recoilPattern>Mounted</recoilPattern>
 		</Properties>
@@ -121,13 +121,13 @@
 			<reloadTime>7.8</reloadTime>
 			<ammoSet>AmmoSet_VGE_Bullet_MassDriver</ammoSet>
 		</AmmoUser>
-        <FireModes>
+		<FireModes>
 			<aiAimMode>AimedShot</aiAimMode>
 		</FireModes>
 	</Operation>
 
-    <!-- === HeavyChargeAnnihilator === -->
-    <!-- based on Gun_ChargeBlasterHeavyTurret patch -->
+	<!-- === HeavyChargeAnnihilator === -->
+	<!-- based on Gun_ChargeBlasterHeavyTurret patch -->
 
 	<Operation Class="PatchOperationAdd">
 		<xpath>Defs/ThingDef[defName="VGE_HeavyChargeAnnihilator"]/statBases</xpath>
@@ -156,10 +156,10 @@
 			<soundCast>Shot_ChargeBlaster</soundCast>
 			<soundCastTail>GunTail_Heavy</soundCastTail>
 			<muzzleFlashScale>12</muzzleFlashScale>
-            <requireLineOfSight>false</requireLineOfSight>
-            <targetParams>
-                <canTargetLocations>true</canTargetLocations>
-            </targetParams>
+			<requireLineOfSight>false</requireLineOfSight>
+			<targetParams>
+				<canTargetLocations>true</canTargetLocations>
+			</targetParams>
 		</Properties>
 		<AmmoUser>
 			<magazineSize>720</magazineSize>

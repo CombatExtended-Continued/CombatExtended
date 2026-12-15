@@ -13,14 +13,14 @@
 	</Operation>
 
 	<!-- Remove box refuel comps and fuel comp -->
-    <Operation Class="PatchOperationRemove">
+	<Operation Class="PatchOperationRemove">
 		<xpath>
 			Defs/ThingDef[defName = "VGE_GaussHowitzer"]/comps/li[@Class = "VanillaGravshipExpanded.CompProperties_BoxRefuel" or @Class = "CompProperties_Refuelable"]
 		</xpath>
 	</Operation>
 
 	<!-- Replace world artillery -->
-    <Operation Class="PatchOperationAttributeSet">
+	<Operation Class="PatchOperationAttributeSet">
 		<xpath>
 			Defs/ThingDef[
 				defName = "VGE_GaussHowitzer" or
@@ -34,7 +34,7 @@
 	</Operation>
 
 	<!-- Add OrbitalTurretExtension to guns -->
-    <Operation Class="PatchOperationAddModExtension">
+	<Operation Class="PatchOperationAddModExtension">
 		<xpath>
 			Defs/ThingDef[
 				defName = "VGE_Gun_GaussHowitzer" or
@@ -45,10 +45,10 @@
 		</xpath>
 		<value>
 			<li Class="CombatExtended.OrbitalTurretExtension">
-                <interLayerPrecisionBonusFactor>20</interLayerPrecisionBonusFactor>
-                <isMarkMandatory>false</isMarkMandatory>
+				<interLayerPrecisionBonusFactor>20</interLayerPrecisionBonusFactor>
+				<isMarkMandatory>false</isMarkMandatory>
 				<cannotLaunchThroughRoof>false</cannotLaunchThroughRoof>
-            </li>
+			</li>
 		</value>
 	</Operation>
 	
@@ -228,7 +228,7 @@
 				<canTargetLocations>true</canTargetLocations>
 			</targetParams>
 
-            <circularError>3</circularError>
+			<circularError>3</circularError>
 			<hasStandardCommand>true</hasStandardCommand>
 			<warmupTime>3.6</warmupTime>
 			<recoilPattern>Mounted</recoilPattern>

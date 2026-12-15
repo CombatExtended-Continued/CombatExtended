@@ -25,7 +25,7 @@
 		</graphicData>
 		<projectile Class="CombatExtended.ProjectilePropertiesCE">
 			<trajectoryWorker>CombatExtended.Compatibility.VGECompat.DirectOverheadTrajectoryWorker</trajectoryWorker>
-            <speed>115</speed>
+			<speed>115</speed>
 			<soundExplode>MortarBomb_Explode</soundExplode>
 			<soundHitThickRoof>Artillery_HitThickRoof</soundHitThickRoof>
 			<soundImpactAnticipate>MortarRound_PreImpact</soundImpactAnticipate>
@@ -60,10 +60,10 @@
 			</li>
 		</comps>
 		<modExtensions>
-            <li Class="VanillaGravshipExpanded.SubstructureDamageExtension">
-                <substructureDamageRadius>1.9</substructureDamageRadius>
-            </li>
-        </modExtensions>
+			<li Class="VanillaGravshipExpanded.SubstructureDamageExtension">
+				<substructureDamageRadius>1.9</substructureDamageRadius>
+			</li>
+		</modExtensions>
 	</ThingDef>
 
 	<ThingDef ParentName="Base155mmHowitzerShell_GaussGun">
@@ -247,13 +247,13 @@
 
 	<ThingDef Name="BaseVGERocket" ParentName="BaseExplosiveBullet" Abstract="true">
 		<graphicData>
-            <shaderType>TransparentPostLight</shaderType>
-        </graphicData>
+			<shaderType>TransparentPostLight</shaderType>
+		</graphicData>
 		<projectile Class="CombatExtended.ProjectilePropertiesCE">
 			<speed>0</speed>
 			<soundAmbient>MortarRound_Ambient</soundAmbient>
 			<soundImpact>BulletImpact_Metal</soundImpact>
-            <soundExplode>MortarBomb_Explode</soundExplode>
+			<soundExplode>MortarBomb_Explode</soundExplode>
 			<soundHitThickRoof>Artillery_HitThickRoof</soundHitThickRoof>
 			<dropsCasings>false</dropsCasings>
 			<flyOverhead>true</flyOverhead>
@@ -268,24 +268,24 @@
 		<modExtensions>
 			<li Class="VanillaGravshipExpanded.SubstructureDamageExtension">
 				<substructureDamageRadius>1.9</substructureDamageRadius>
-			</li>        
+			</li>		
 		</modExtensions>
 	</ThingDef>
 
   	<ThingDef ParentName="BaseVGERocket">
 		<thingClass>CombatExtended.ProjectileCE_Explosive</thingClass>
-        <defName>VGE_Bullet_JavelinPod_CE</defName>
-        <label>Gravship javelin rocket</label>
-        <graphicData>
-            <texPath>Things/Projectiles/Rocket_Javelin</texPath>
-            <graphicClass>Graphic_Single</graphicClass>
-            <drawSize>(2,2)</drawSize>
-        </graphicData>
-        <projectile Class="CombatExtended.ProjectilePropertiesCE">
+		<defName>VGE_Bullet_JavelinPod_CE</defName>
+		<label>Gravship javelin rocket</label>
+		<graphicData>
+			<texPath>Things/Projectiles/Rocket_Javelin</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<drawSize>(2,2)</drawSize>
+		</graphicData>
+		<projectile Class="CombatExtended.ProjectilePropertiesCE">
 			<damageDef>Bomb</damageDef>
 			<damageAmountBase>147</damageAmountBase>
-            <explosionRadius>4.7</explosionRadius>
-        </projectile>
+			<explosionRadius>4.7</explosionRadius>
+		</projectile>
 		<comps>
 			<li Class="CombatExtended.CompProperties_ProjectileFleck">
 				<FleckDatas>
@@ -318,7 +318,7 @@
 				</fragments>
 			</li>
 		</comps>
-    </ThingDef>
+	</ThingDef>
 
 	<!-- === Recipes === -->
 
@@ -375,14 +375,14 @@
 
 	<ThingDef Class="CombatExtended.Lasers.LaserBeamDefCE" ParentName="BaseLaserBullet">
 		<defName>VGE_Bullet_AnticraftCaster_CE</defName>
-        <thingClass>CombatExtended.Compatibility.VGECompat.ProjectileCE_ArtilleryBeam</thingClass>
+		<thingClass>CombatExtended.Compatibility.VGECompat.ProjectileCE_ArtilleryBeam</thingClass>
 		<label>Anticraft caster beam</label>
 		<projectile Class="CombatExtended.ProjectilePropertiesCE">
 			<damageDef>VGE_AnticraftBeamBypassShields</damageDef>
-            <damageAmountBase>120</damageAmountBase> <!-- Apply same damage than our Bullet_Laser_BeamRepeater (as it's comparable with VGE bullet) -->
-            <flyOverhead>true</flyOverhead>
-            <beamMoteDef>VGE_Mote_BeamRepeaterLaser</beamMoteDef>
-            <beamStartOffset>1.25</beamStartOffset>
+			<damageAmountBase>120</damageAmountBase> <!-- Apply same damage than our Bullet_Laser_BeamRepeater (as it's comparable with VGE bullet) -->
+			<flyOverhead>true</flyOverhead>
+			<beamMoteDef>VGE_Mote_BeamRepeaterLaser</beamMoteDef>
+			<beamStartOffset>1.25</beamStartOffset>
 			<armorPenetrationSharp>20.00</armorPenetrationSharp>
 			<armorPenetrationBlunt>0.001</armorPenetrationBlunt>
 			<shellingProps>
