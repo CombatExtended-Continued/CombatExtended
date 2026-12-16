@@ -888,7 +888,7 @@ public class Verb_LaunchProjectileCE : Verb
         }
         if (caster?.Map == null || !targ.Cell.InBounds(caster.Map) || !root.InBounds(caster.Map))
         {
-            report = "CE_OutofBounds".Translate();
+            report = "CE_OutOfBounds".Translate();
             return false;
         }
         // Check target self
