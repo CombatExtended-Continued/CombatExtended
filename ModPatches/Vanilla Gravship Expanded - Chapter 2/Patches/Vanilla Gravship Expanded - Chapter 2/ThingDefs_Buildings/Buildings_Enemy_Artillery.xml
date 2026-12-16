@@ -14,7 +14,7 @@
 
 	<!-- Replace thingClass -->
 	<Operation Class="PatchOperationReplace">
-		<xpath>Defs/ThingDef[@Name = "VGE_EnemyArtilleryBase"]/thingClass</xpath>
+		<xpath>Defs/ThingDef[@Name="VGE_EnemyArtilleryBase"]/thingClass</xpath>
 		<value>
 			<thingClass>CombatExtended.Compatibility.VGECompat.Building_EnemyMechTurretCE</thingClass>
 		</value>
@@ -24,17 +24,15 @@
 	<Operation Class="PatchOperationAttributeSet">
 		<xpath>
 			Defs/ThingDef[
-				defName = "VGE_EnemyGaussBombard" or
-				defName = "VGE_EnemyGaussGun" or
-				defName = "VGE_EnemyJavelinPod" or
-				defName = "VGE_EnemyAnticraftCaster" or
-				defName = "VGE_EnemyAnticraftBeam" or
-				defName = "VGE_EnemyGaussCannon" or
-				defName = "VGE_EnemyGaussHowitzer" or
-				defName = "VGE_EnemyJavelinLauncher"
-			]/comps/li[
-				@Class = "VanillaGravshipExpanded.CompProperties_WorldArtillery"
-			]
+				defName="VGE_EnemyGaussBombard" or
+				defName="VGE_EnemyGaussGun" or
+				defName="VGE_EnemyJavelinPod" or
+				defName="VGE_EnemyAnticraftCaster" or
+				defName="VGE_EnemyAnticraftBeam" or
+				defName="VGE_EnemyGaussCannon" or
+				defName="VGE_EnemyGaussHowitzer" or
+				defName="VGE_EnemyJavelinLauncher"
+			]/comps/li[@Class="VanillaGravshipExpanded.CompProperties_WorldArtillery"]
 		</xpath>
 		<attribute>Class</attribute>
 		<value>CombatExtended.Compatibility.VGECompat.CompProperties_WorldArtilleryCE</value>
@@ -44,14 +42,14 @@
 	<Operation Class="PatchOperationAddModExtension">
 		<xpath>
 			Defs/ThingDef[
-				defName = "VGE_Gun_EnemyGaussBombard" or
-				defName = "VGE_Gun_EnemyGaussGun" or
-				defName = "VGE_Gun_EnemyJavelinPod" or
-				defName = "VGE_Gun_EnemyAnticraftCaster" or
-				defName = "VGE_Gun_EnemyAnticraftBeam" or
-				defName = "VGE_Gun_EnemyGaussCannon" or
-				defName = "VGE_Gun_EnemyGaussHowitzer" or
-				defName = "VGE_Gun_EnemyJavelinLauncher"
+				defName="VGE_Gun_EnemyGaussBombard" or
+				defName="VGE_Gun_EnemyGaussGun" or
+				defName="VGE_Gun_EnemyJavelinPod" or
+				defName="VGE_Gun_EnemyAnticraftCaster" or
+				defName="VGE_Gun_EnemyAnticraftBeam" or
+				defName="VGE_Gun_EnemyGaussCannon" or
+				defName="VGE_Gun_EnemyGaussHowitzer" or
+				defName="VGE_Gun_EnemyJavelinLauncher"
 			]
 		</xpath>
 		<value>
@@ -66,14 +64,14 @@
 	<!-- Remove all verbs -->
 	<Operation Class="PatchOperationRemove">
 		<xpath>Defs/ThingDef[
-			defName = "VGE_Gun_EnemyGaussBombard" or
-			defName = "VGE_Gun_EnemyGaussGun" or
-			defName = "VGE_Gun_EnemyJavelinPod" or
-			defName = "VGE_Gun_EnemyAnticraftCaster" or
-			defName = "VGE_Gun_EnemyAnticraftBeam" or
-			defName = "VGE_Gun_EnemyGaussCannon" or
-			defName = "VGE_Gun_EnemyGaussHowitzer" or
-			defName = "VGE_Gun_EnemyJavelinLauncher"
+			defName="VGE_Gun_EnemyGaussBombard" or
+			defName="VGE_Gun_EnemyGaussGun" or
+			defName="VGE_Gun_EnemyJavelinPod" or
+			defName="VGE_Gun_EnemyAnticraftCaster" or
+			defName="VGE_Gun_EnemyAnticraftBeam" or
+			defName="VGE_Gun_EnemyGaussCannon" or
+			defName="VGE_Gun_EnemyGaussHowitzer" or
+			defName="VGE_Gun_EnemyJavelinLauncher"
 			]/verbs</xpath>
 	</Operation>
 
@@ -108,7 +106,6 @@
 			<targetParams>
 				<canTargetLocations>true</canTargetLocations>
 			</targetParams>
-
 			<circularError>7</circularError>
 			<hasStandardCommand>true</hasStandardCommand>
 			<warmupTime>1.8</warmupTime>
@@ -162,7 +159,6 @@
 			<targetParams>
 				<canTargetLocations>true</canTargetLocations>
 			</targetParams>
-
 			<circularError>4.5</circularError>
 			<hasStandardCommand>true</hasStandardCommand>
 			<warmupTime>1.8</warmupTime>
@@ -192,10 +188,7 @@
 	</Operation>
 
 	<Operation Class="PatchOperationReplace">
-		<xpath>
-			Defs/ThingDef[
-				defName = "VGE_EnemyJavelinPod"
-			]/thingClass 
+		<xpath>Defs/ThingDef[defName="VGE_EnemyJavelinPod"]/thingClass 
 		</xpath>
 		<value>
 			<thingClass>CombatExtended.Compatibility.VGE2Compat.Building_EnemyJavelinPodCE</thingClass>
@@ -224,7 +217,6 @@
 			<targetParams>
 				<canTargetLocations>true</canTargetLocations>
 			</targetParams>
-
 			<circularError>6</circularError>
 			<hasStandardCommand>true</hasStandardCommand>
 			<warmupTime>3.6</warmupTime>
@@ -255,7 +247,7 @@
 	<!-- VGE_EnemyAnticraftCaster -->
 
 	<Operation Class="PatchOperationReplace">
-		<xpath>Defs/ThingDef[defName = "VGE_EnemyAnticraftCaster"]/thingClass</xpath>
+		<xpath>Defs/ThingDef[defName="VGE_EnemyAnticraftCaster"]/thingClass</xpath>
 		<value>
 			<thingClass>CombatExtended.Compatibility.VGE2Compat.Building_EnemyAnticraftEmitterCE</thingClass>
 		</value>
@@ -295,7 +287,6 @@
 			<targetParams>
 				<canTargetLocations>true</canTargetLocations>
 			</targetParams>
-			
 			<circularError>3</circularError>
 			<hasStandardCommand>true</hasStandardCommand>
 			<warmupTime>3.6</warmupTime>
@@ -306,14 +297,14 @@
 	<!-- VGE_EnemyAnticraftBeam -->
 
 	<Operation Class="PatchOperationReplace">
-		<xpath>Defs/ThingDef[defName = "VGE_EnemyAnticraftBeam"]/thingClass</xpath>
+		<xpath>Defs/ThingDef[defName="VGE_EnemyAnticraftBeam"]/thingClass</xpath>
 		<value>
 			<thingClass>CombatExtended.Compatibility.VGE2Compat.Building_EnemyAnticraftEmitterCE</thingClass>
 		</value>
 	</Operation>
 
 	<Operation Class="PatchOperationReplace">
-		<xpath>Defs/ThingDef[defName = "VGE_EnemyAnticraftBeam"]/statBases/MaxHitPoints</xpath>
+		<xpath>Defs/ThingDef[defName="VGE_EnemyAnticraftBeam"]/statBases/MaxHitPoints</xpath>
 		<value>
 			<MaxHitPoints>4500</MaxHitPoints>
 		</value>
@@ -347,7 +338,6 @@
 			<targetParams>
 				<canTargetLocations>true</canTargetLocations>
 			</targetParams>
-
 			<circularError>4</circularError>
 			<hasStandardCommand>true</hasStandardCommand>
 			<warmupTime>4.0</warmupTime>
@@ -356,7 +346,7 @@
 	</Operation>
 
 	<Operation Class="PatchOperationReplace">
-		<xpath>Defs/ThingDef[defName = "VGE_EnemyAnticraftBeamStrike"]/thingClass</xpath>
+		<xpath>Defs/ThingDef[defName="VGE_EnemyAnticraftBeamStrike"]/thingClass</xpath>
 		<value>
 			<thingClass>CombatExtended.Compatibility.VGE2Compat.AnticraftBeamStrikeCE</thingClass>
 		</value>
@@ -365,7 +355,7 @@
 	<!-- VGE_EnemyGaussCannon -->
 
 	<Operation Class="PatchOperationReplace">
-		<xpath>Defs/ThingDef[defName = "VGE_EnemyGaussCannon"]/statBases/MaxHitPoints</xpath>
+		<xpath>Defs/ThingDef[defName="VGE_EnemyGaussCannon"]/statBases/MaxHitPoints</xpath>
 		<value>
 			<MaxHitPoints>6000</MaxHitPoints>
 		</value>
@@ -409,7 +399,6 @@
 			<targetParams>
 				<canTargetLocations>true</canTargetLocations>
 			</targetParams>
-
 			<circularError>7.2</circularError>
 			<hasStandardCommand>true</hasStandardCommand>
 			<warmupTime>4.0</warmupTime>
@@ -463,7 +452,6 @@
 			<targetParams>
 				<canTargetLocations>true</canTargetLocations>
 			</targetParams>
-
 			<circularError>4</circularError>
 			<hasStandardCommand>true</hasStandardCommand>
 			<warmupTime>1.8</warmupTime>
@@ -479,7 +467,7 @@
 	<!-- VGE_EnemyJavelinLauncher -->
 
 	<Operation Class="PatchOperationReplace">
-		<xpath>Defs/ThingDef[defName = "VGE_EnemyJavelinLauncher"]/thingClass</xpath>
+		<xpath>Defs/ThingDef[defName="VGE_EnemyJavelinLauncher"]/thingClass</xpath>
 		<value>
 			<thingClass>CombatExtended.Compatibility.VGE2Compat.Building_EnemyJavelinPodCE</thingClass>
 		</value>
@@ -521,7 +509,6 @@
 			<targetParams>
 				<canTargetLocations>true</canTargetLocations>
 			</targetParams>
-
 			<circularError>8</circularError>
 			<hasStandardCommand>true</hasStandardCommand>
 			<warmupTime>3.6</warmupTime>

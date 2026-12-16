@@ -4,10 +4,7 @@
 
 	<!-- Replace thingClass -->
 	<Operation Class="PatchOperationReplace">
-		<xpath>Defs/ThingDef[
-			defName = "VGE_MechanoidChargeBattery" or
-			defName = "VGE_MechanoidInfernoArtillery"
-		]/thingClass</xpath>
+		<xpath>Defs/ThingDef[defName="VGE_MechanoidChargeBattery" or defName="VGE_MechanoidInfernoArtillery"]/thingClass</xpath>
 		<value>
 			<thingClass>CombatExtended.Compatibility.VGECompat.Building_EnemyMechTurretCE</thingClass>
 		</value>
@@ -15,25 +12,14 @@
 
 	<!-- Replace world artillery -->
 	<Operation Class="PatchOperationAttributeSet">
-		<xpath>
-			Defs/ThingDef[
-				defName = "VGE_MechanoidChargeBattery" or
-				defName = "VGE_MechanoidInfernoArtillery"
-			]/comps/li[
-				@Class = "VanillaGravshipExpanded.CompProperties_WorldArtillery"
-			]
-		</xpath>
+		<xpath>Defs/ThingDef[defName="VGE_MechanoidChargeBattery" or defName="VGE_MechanoidInfernoArtillery"]/comps/li[@Class="VanillaGravshipExpanded.CompProperties_WorldArtillery"]</xpath>
 		<attribute>Class</attribute>
 		<value>CombatExtended.Compatibility.VGECompat.CompProperties_WorldArtilleryCE</value>
 	</Operation>
 
 	<!-- Add OrbitalTurretExtension to guns -->
 	<Operation Class="PatchOperationAddModExtension">
-		<xpath>
-			Defs/ThingDef[
-				defName = "VGE_MechanoidChargeBattery" or
-				defName = "VGE_MechanoidInfernoArtillery"
-			]
+		<xpath>Defs/ThingDef[defName="VGE_MechanoidChargeBattery" or defName="VGE_MechanoidInfernoArtillery"]
 		</xpath>
 		<value>
 			<li Class="CombatExtended.OrbitalTurretExtension">
@@ -46,10 +32,7 @@
 	
 	<!-- Remove all verbs -->
 	<Operation Class="PatchOperationRemove">
-		<xpath>Defs/ThingDef[
-				defName = "VGE_Gun_MechanoidChargeBattery" or
-				defName = "VGE_Gun_MechanoidInfernoArtillery"
-			]/verbs</xpath>
+		<xpath>Defs/ThingDef[defName="VGE_Gun_MechanoidChargeBattery" or defName="VGE_Gun_MechanoidInfernoArtillery"]/verbs</xpath>
 	</Operation>
 
 	<!-- ====== VGE_Gun_MechanoidChargeBattery ====== -->
@@ -90,7 +73,6 @@
 			<targetParams>
 				<canTargetLocations>true</canTargetLocations>
 			</targetParams>
-
 			<circularError>4</circularError>
 			<warmupTime>1.8</warmupTime>
 			<recoilPattern>Mounted</recoilPattern>
@@ -139,7 +121,6 @@
 			<targetParams>
 				<canTargetLocations>true</canTargetLocations>
 			</targetParams>
-
 			<circularError>3</circularError>
 			<warmupTime>1.8</warmupTime>
 			<recoilPattern>Mounted</recoilPattern>

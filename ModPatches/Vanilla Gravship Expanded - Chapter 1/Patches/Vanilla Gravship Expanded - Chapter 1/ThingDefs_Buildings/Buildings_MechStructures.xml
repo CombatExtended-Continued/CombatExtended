@@ -5,10 +5,7 @@
 
 	<Operation Class="PatchOperationRemove">
 		<xpath>
-			Defs/ThingDef[
-				defName = "VGE_Gun_MassDriver" or
-				defName = "VGE_Gun_HeavyChargeAnnihilator"
-			]/verbs 
+			Defs/ThingDef[defName="VGE_Gun_MassDriver" or defName="VGE_Gun_HeavyChargeAnnihilator"]/verbs 
 		</xpath>
 	</Operation>
 
@@ -31,7 +28,7 @@
 	<!-- Replace thing class -->
 	<Operation Class="PatchOperationReplace">
 		<xpath>
-			Defs/ThingDef[defName = "VGE_MassDriver"]/thingClass 
+			Defs/ThingDef[defName="VGE_MassDriver"]/thingClass 
 		</xpath>
 		<value>
 			<thingClass>CombatExtended.Compatibility.VGECompat.Building_EnemyMechTurretCE</thingClass>
@@ -68,11 +65,7 @@
 
 	<Operation Class="PatchOperationAttributeSet">
 		<xpath>
-			Defs/ThingDef[
-				defName = "VGE_MassDriver"
-			]/comps/li[
-				@Class = "VanillaGravshipExpanded.CompProperties_WorldArtillery"
-			]
+			Defs/ThingDef[defName="VGE_MassDriver"]/comps/li[@Class="VanillaGravshipExpanded.CompProperties_WorldArtillery"]
 		</xpath>
 		<attribute>Class</attribute>
 		<value>CombatExtended.Compatibility.VGECompat.CompProperties_WorldArtilleryCE</value>
@@ -109,7 +102,6 @@
 			<targetParams>
 				<canTargetLocations>true</canTargetLocations>
 			</targetParams>
-
 			<circularError>3</circularError>
 			<warmupTime>1.8</warmupTime>
 			<indirectFirePenalty>0.4</indirectFirePenalty>
@@ -166,8 +158,6 @@
 			<reloadTime>9.2</reloadTime>
 			<ammoSet>AmmoSet_12x64mmCharged</ammoSet>
 		</AmmoUser>
-		<!-- <FireModes>
-			<aiAimMode>AimedShot</aiAimMode>
-		</FireModes> -->
 	</Operation>
+
 </Patch>

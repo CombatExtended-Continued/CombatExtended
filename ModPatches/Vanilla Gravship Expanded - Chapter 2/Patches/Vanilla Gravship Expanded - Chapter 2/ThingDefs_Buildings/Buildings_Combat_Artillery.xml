@@ -14,20 +14,18 @@
 
 	<!-- Remove box refuel comps and fuel comp -->
 	<Operation Class="PatchOperationRemove">
-		<xpath>
-			Defs/ThingDef[defName = "VGE_GaussHowitzer"]/comps/li[@Class = "VanillaGravshipExpanded.CompProperties_BoxRefuel" or @Class = "CompProperties_Refuelable"]
-		</xpath>
+		<xpath>Defs/ThingDef[defName="VGE_GaussHowitzer"]/comps/li[@Class="VanillaGravshipExpanded.CompProperties_BoxRefuel" or @Class="CompProperties_Refuelable"]</xpath>
 	</Operation>
 
 	<!-- Replace world artillery -->
 	<Operation Class="PatchOperationAttributeSet">
 		<xpath>
 			Defs/ThingDef[
-				defName = "VGE_GaussHowitzer" or
-				defName = "VGE_JavelinLauncher" or
-				defName = "VGE_AnticraftEmitter" or
-				defName = "VGE_AstrofireLauncher"
-			]/comps/li[@Class = "VanillaGravshipExpanded.CompProperties_WorldArtillery"]
+				defName="VGE_GaussHowitzer" or
+				defName="VGE_JavelinLauncher" or
+				defName="VGE_AnticraftEmitter" or
+				defName="VGE_AstrofireLauncher"
+			]/comps/li[@Class="VanillaGravshipExpanded.CompProperties_WorldArtillery"]
 		</xpath>
 		<attribute>Class</attribute>
 		<value>CombatExtended.Compatibility.VGECompat.CompProperties_WorldArtilleryCE</value>
@@ -37,10 +35,10 @@
 	<Operation Class="PatchOperationAddModExtension">
 		<xpath>
 			Defs/ThingDef[
-				defName = "VGE_Gun_GaussHowitzer" or
-				defName = "VGE_Gun_JavelinLauncher" or
-				defName = "VGE_Gun_AnticraftEmitter" or
-				defName = "VGE_Gun_AstrofireLauncher"
+				defName="VGE_Gun_GaussHowitzer" or
+				defName="VGE_Gun_JavelinLauncher" or
+				defName="VGE_Gun_AnticraftEmitter" or
+				defName="VGE_Gun_AstrofireLauncher"
 			]
 		</xpath>
 		<value>
@@ -55,19 +53,18 @@
 	<!-- Remove all verbs -->
 	<Operation Class="PatchOperationRemove">
 		<xpath>Defs/ThingDef[
-			defName = "VGE_Gun_GaussHowitzer" or
-			defName = "VGE_Gun_JavelinLauncher" or
-			defName = "VGE_Gun_AnticraftEmitter" or
-			defName = "VGE_Gun_AstrofireLauncher"
+			defName="VGE_Gun_GaussHowitzer" or
+			defName="VGE_Gun_JavelinLauncher" or
+			defName="VGE_Gun_AnticraftEmitter" or
+			defName="VGE_Gun_AstrofireLauncher"
 			]/verbs</xpath>
 	</Operation>
-
 
 	<!-- VGE_GaussHowitzer -->
 
 	<Operation Class="PatchOperationReplace">
 		<xpath>
-			Defs/ThingDef[defName = "VGE_GaussHowitzer"]/thingClass 
+			Defs/ThingDef[defName="VGE_GaussHowitzer"]/thingClass 
 		</xpath>
 		<value>
 			<thingClass>CombatExtended.Compatibility.VGECompat.Building_GravshipTurretCE</thingClass>
@@ -112,7 +109,6 @@
 			<targetParams>
 				<canTargetLocations>true</canTargetLocations>
 			</targetParams>
-
 			<circularError>3</circularError>
 			<hasStandardCommand>true</hasStandardCommand>
 			<warmupTime>1.8</warmupTime>
@@ -127,9 +123,7 @@
 
 	<!-- VGE_JavelinLauncher -->
 	<Operation Class="PatchOperationReplace">
-		<xpath>
-			Defs/ThingDef[defName = "VGE_JavelinLauncher"]/thingClass 
-		</xpath>
+		<xpath>Defs/ThingDef[defName="VGE_JavelinLauncher"]/thingClass</xpath>
 		<value>
 			<thingClass>CombatExtended.Compatibility.VGECompat.Building_JavelinLauncherCE</thingClass>
 		</value>
@@ -163,7 +157,6 @@
 			<targetParams>
 				<canTargetLocations>true</canTargetLocations>
 			</targetParams>
-
 			<circularError>4</circularError>
 			<hasStandardCommand>true</hasStandardCommand>
 			<warmupTime>3.6</warmupTime>
@@ -193,7 +186,7 @@
 
 	<!-- VGE_AnticraftEmitter -->
 	<Operation Class="PatchOperationReplace">
-		<xpath>Defs/ThingDef[defName = "VGE_AnticraftEmitter"]/thingClass</xpath>
+		<xpath>Defs/ThingDef[defName="VGE_AnticraftEmitter"]/thingClass</xpath>
 		<value>
 			<thingClass>CombatExtended.Compatibility.VGECompat.Building_AnticraftEmitterCE</thingClass>
 		</value>
@@ -227,7 +220,6 @@
 			<targetParams>
 				<canTargetLocations>true</canTargetLocations>
 			</targetParams>
-
 			<circularError>3</circularError>
 			<hasStandardCommand>true</hasStandardCommand>
 			<warmupTime>3.6</warmupTime>
@@ -238,16 +230,14 @@
 	<!-- VGE_AstrofireLauncher -->
 
 	<Operation Class="PatchOperationReplace">
-		<xpath>
-			Defs/ThingDef[defName = "VGE_AstrofireLauncher"]/thingClass 
-		</xpath>
+		<xpath>Defs/ThingDef[defName="VGE_AstrofireLauncher"]/thingClass</xpath>
 		<value>
 			<thingClass>CombatExtended.Compatibility.VGECompat.Building_JavelinPodCE</thingClass>
 		</value>
 	</Operation>
 
 	<Operation Class="PatchOperationAddModExtension">
-		<xpath>Defs/ThingDef[defName = "VGE_AstrofireLauncher"]</xpath>
+		<xpath>Defs/ThingDef[defName="VGE_AstrofireLauncher"]</xpath>
 		<value>
 			<li Class="CombatExtended.NonSnapTurretExtension">
 				<speed>0.28</speed>
@@ -281,7 +271,6 @@
 			<targetParams>
 				<canTargetLocations>true</canTargetLocations>
 			</targetParams>
-
 			<circularError>4</circularError>
 			<hasStandardCommand>true</hasStandardCommand>
 			<warmupTime>3.6</warmupTime>
@@ -308,7 +297,6 @@
 			</li>
 		</value>
 	</Operation>
-
 
 	<!-- Gravmine -->
 	<Operation Class="PatchOperationReplace">

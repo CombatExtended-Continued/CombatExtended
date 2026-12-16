@@ -3,18 +3,14 @@
 	<!-- Patch Targeting terminal -->
 
 	<Operation Class="PatchOperationReplace">
-		<xpath>Defs/ThingDef[defName = "VGE_TargetingTerminal"]/thingClass</xpath>
+		<xpath>Defs/ThingDef[defName="VGE_TargetingTerminal"]/thingClass</xpath>
 		<value>
 			<thingClass>CombatExtended.Compatibility.VGECompat.Building_TargetingTerminalCE</thingClass>
 		</value>
 	</Operation>
 
 	<Operation Class="PatchOperationReplace">
-		<xpath>
-			Defs/ThingDef[
-				defName = "VGE_GunnerSubpersonaCore" or
-				defName = "VGE_OperatorSubpersonaCore"
-			]/thingClass
+		<xpath>Defs/ThingDef[defName="VGE_GunnerSubpersonaCore" or defName="VGE_OperatorSubpersonaCore"]/thingClass
 		</xpath>
 		<value>
 			<thingClass>CombatExtended.Compatibility.VGECompat.Building_AutonomousTargetingCE</thingClass>
@@ -24,21 +20,21 @@
 	<!-- VGE Ammo Box -->
 
 	<Operation Class="PatchOperationReplace">
-		<xpath>Defs/ThingDef[defName = "VGE_AmmoBox_GaussShell"]/thingClass</xpath>
+		<xpath>Defs/ThingDef[defName="VGE_AmmoBox_GaussShell"]/thingClass</xpath>
 		<value>
 			<thingClass>CombatExtended.Building_AutoLoaderCE</thingClass>
 		</value>
 	</Operation>
 
 	<Operation Class="PatchOperationReplace">
-		<xpath>Defs/ThingDef[defName = "VGE_AmmoBox_GaussShell"]/drawerType</xpath>
+		<xpath>Defs/ThingDef[defName="VGE_AmmoBox_GaussShell"]/drawerType</xpath>
 		<value>
 			<drawerType>MapMeshAndRealTime</drawerType>
 		</value>
 	</Operation>	
 
 	<Operation Class="PatchOperationAdd">
-		<xpath>Defs/ThingDef[defName = "VGE_AmmoBox_GaussShell"]</xpath>
+		<xpath>Defs/ThingDef[defName="VGE_AmmoBox_GaussShell"]</xpath>
 		<value>
 			<tickerType>Normal</tickerType>
 			<comps>
@@ -75,4 +71,5 @@
 			</li>
 		</value>
 	</Operation>
+
 </Patch>

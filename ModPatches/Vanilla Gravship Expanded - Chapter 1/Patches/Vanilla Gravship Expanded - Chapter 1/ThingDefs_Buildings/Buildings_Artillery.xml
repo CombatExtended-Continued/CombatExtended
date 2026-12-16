@@ -2,13 +2,7 @@
 	<!-- === Patch Buildings === -->
 	<!-- Remove box refuel comps and fuel comp -->
 	<Operation Class="PatchOperationRemove">
-		<xpath>
-			Defs/ThingDef[
-				defName = "VGE_GaussGun"
-			]/comps/li[
-				@Class = "VanillaGravshipExpanded.CompProperties_BoxRefuel" or
-				@Class = "CompProperties_Refuelable"
-			]
+		<xpath>Defs/ThingDef[defName="VGE_GaussGun"]/comps/li[@Class="VanillaGravshipExpanded.CompProperties_BoxRefuel" or@Class="CompProperties_Refuelable"]
 		</xpath>
 	</Operation>
 	
@@ -16,12 +10,10 @@
 	<Operation Class="PatchOperationAttributeSet">
 		<xpath>
 			Defs/ThingDef[
-				defName = "VGE_GaussGun" or
-				defName = "VGE_JavelinPod" or
-				defName = "VGE_AnticraftCaster"
-			]/comps/li[
-				@Class = "VanillaGravshipExpanded.CompProperties_WorldArtillery"
-			]
+				defName="VGE_GaussGun" or
+				defName="VGE_JavelinPod" or
+				defName="VGE_AnticraftCaster"
+			]/comps/li[@Class="VanillaGravshipExpanded.CompProperties_WorldArtillery"]
 		</xpath>
 		<attribute>Class</attribute>
 		<value>CombatExtended.Compatibility.VGECompat.CompProperties_WorldArtilleryCE</value>
@@ -31,9 +23,9 @@
 	<Operation Class="PatchOperationAddModExtension">
 		<xpath>
 			Defs/ThingDef[
-				defName = "VGE_Gun_GaussGun" or
-				defName = "VGE_Gun_JavelinPod" or
-				defName = "VGE_Gun_AnticraftCaster"
+				defName="VGE_Gun_GaussGun" or
+				defName="VGE_Gun_JavelinPod" or
+				defName="VGE_Gun_AnticraftCaster"
 			]
 		</xpath>
 		<value>
@@ -48,9 +40,9 @@
 	<!-- Remove all verbs -->
 	<Operation Class="PatchOperationRemove">
 		<xpath>Defs/ThingDef[
-			defName = "VGE_Gun_GaussGun" or
-			defName = "VGE_Gun_JavelinPod" or
-			defName = "VGE_Gun_AnticraftCaster"
+			defName="VGE_Gun_GaussGun" or
+			defName="VGE_Gun_JavelinPod" or
+			defName="VGE_Gun_AnticraftCaster"
 			]/verbs</xpath>
 	</Operation>
 
@@ -59,7 +51,7 @@
 	<Operation Class="PatchOperationReplace">
 		<xpath>
 			Defs/ThingDef[
-				defName = "VGE_GaussGun"
+				defName="VGE_GaussGun"
 			]/thingClass 
 		</xpath>
 		<value>
@@ -115,7 +107,6 @@
 			<targetParams>
 				<canTargetLocations>true</canTargetLocations>
 			</targetParams>
-
 			<circularError>2</circularError>
 			<hasStandardCommand>true</hasStandardCommand>
 			<warmupTime>1.8</warmupTime>
@@ -131,10 +122,7 @@
 	<!-- === JavelinPod === -->
 
 	<Operation Class="PatchOperationReplace">
-		<xpath>
-			Defs/ThingDef[
-				defName = "VGE_JavelinPod"
-			]/thingClass 
+		<xpath>Defs/ThingDef[defName="VGE_JavelinPod"]/thingClass 
 		</xpath>
 		<value>
 			<thingClass>CombatExtended.Compatibility.VGECompat.Building_JavelinPodCE</thingClass>
@@ -176,7 +164,6 @@
 			<targetParams>
 				<canTargetLocations>true</canTargetLocations>
 			</targetParams>
-
 			<circularError>3</circularError>
 			<hasStandardCommand>true</hasStandardCommand>
 			<warmupTime>3.6</warmupTime>
@@ -207,12 +194,11 @@
 	<!-- === Anticraft Caster === -->
 
 	<Operation Class="PatchOperationReplace">
-		<xpath>Defs/ThingDef[defName = "VGE_AnticraftCaster"]/thingClass</xpath>
+		<xpath>Defs/ThingDef[defName="VGE_AnticraftCaster"]/thingClass</xpath>
 		<value>
 			<thingClass>CombatExtended.Compatibility.VGECompat.Building_AnticraftCasterCE</thingClass>
 		</value>
 	</Operation>
-
 
 	<Operation Class="PatchOperationAddModExtension">
 		<xpath>Defs/ThingDef[defName="VGE_AnticraftCaster"]</xpath>
@@ -249,7 +235,6 @@
 			<targetParams>
 				<canTargetLocations>true</canTargetLocations>
 			</targetParams>
-
 			<circularError>3</circularError>
 			<hasStandardCommand>true</hasStandardCommand>
 			<warmupTime>3.6</warmupTime>
@@ -258,16 +243,6 @@
 	</Operation>		
 
 	<!-- === PointDefenseTurret === -->
-
-	<!-- Using this PR as an example : https://github.com/CombatExtended-Continued/CombatExtended/pull/4470/changes#diff-4de1f8cdac8b3e1b87581e507669ae12582bb153ea24a5923b405f9959c7a1be -->
-	<!-- The only differences are -->
-	<!--  - the range of fire : VFES=19.9 and VGE=14.9 so I subtracted ~25% of the patch range -->
-	<!--  - the shots/s : VFES=12 and VGE=4 -->
-	<!--  - interception chance for projectile : VFES=13% and VGE=70% -->
-	<!--  - interception chance for cargo pods : VFES=10% and VGE=25% -->
-	<!-- To reproduce these enhancements in precision, I boosted the accuracy of the turret,
-		 and add a very fast projectile to intercept incoming shell -->
-	<!-- (Thanks to turkler and DarkByteZero) -->
 
 	<!-- Remove refuelable property -->
 	<Operation Class="PatchOperationRemove">
