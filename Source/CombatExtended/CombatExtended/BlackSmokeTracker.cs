@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.Threading.Tasks;
 using Verse;
 
 namespace CombatExtended;
@@ -13,7 +12,10 @@ public class BlackSmokeTracker(Map map) : MapComponent(map)
 
     public override void MapComponentTick()
     {
-        Parallel.ForEach(_smoke, smoke => smoke.ParallelTick());
+        for (int i = 0; i < _smoke.Count; i++)
+        {
+            _smoke[i].TickSpread();
+        }
 
         // Apply previously calculated smoke spread.
         // This hopefully avoids destroying and recreating low-density smoke in the same cell within one tick.
