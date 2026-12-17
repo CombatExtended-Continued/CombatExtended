@@ -128,7 +128,7 @@ public class Smoke : Gas
         }
     }
 
-    public void ParallelTick()
+    public void TickSpread()
     {
         if (this.IsHashIntervalTick(UpdateIntervalTicks))
         {
