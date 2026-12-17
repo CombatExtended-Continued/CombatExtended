@@ -132,6 +132,7 @@ public class CompUnderBarrel : CompRangedGizmoGiver
         {
             CompAmmo.TryUnload(true);
         }
+
         if (!OneAmmoHolder)
         {
             mainGunLoadedAmmo = CompAmmo.CurrentAmmo;
@@ -153,38 +154,8 @@ public class CompUnderBarrel : CompRangedGizmoGiver
         _cachedBarrelFireMode = CompFireModes.CurrentFireMode;
         _cachedBarrelAimMode = CompFireModes.CurrentAimMode;
         CompFireModes.props = this.Props.propsFireModesUnderBarrel;
-        if (CompAmmo.Wielder != null)
-        {
-            CompAmmo.Wielder.TryGetComp<CompInventory>().UpdateInventory();
 
-            if (CompAmmo.Wielder.jobs?.curJob?.def == CE_JobDefOf.ReloadWeapon)
-            {
-                CompAmmo.Wielder.jobs.EndCurrentJob(Verse.AI.JobCondition.InterruptForced);
-            }
-        }
-        // Setting main verbProp burstShotCount equal to the underBarrel's burstShotCount
-        // Ensures that there should be a burstFire option
-        // If set to aimedBurstShotCount, will result in warning and no burst fire mode. Only full auto
-        CompEq.PrimaryVerb.verbProps.burstShotCount = this.Props.verbPropsUnderBarrel.burstShotCount;
-        CompEq.PrimaryVerb.cachedTicksBetweenBurstShots = null;
-        usingUnderBarrel = true;
-        CompFireModes.InitAvailableFireModes();
-
-        if (CompFireModes.AvailableFireModes.Contains(_cachedUnderbarrelFireMode))
-        {
-            CompFireModes.CurrentFireMode = _cachedUnderbarrelFireMode;
-        }
-        if (CompFireModes.AvailableAimModes.Contains(_cachedUnderbarrelAimMode))
-        {
-            CompFireModes.CurrentAimMode = _cachedUnderbarrelAimMode;
-        }
-
-        ClearWeaponCaches(this.parent);
-
-        if (requiresReload)
-        {
-            CompAmmo.TryStartReload();
-        }
+        ToggleUnderBarrel(true);
     }
 
     [Compatibility.Multiplayer.SyncMethod]
@@ -194,6 +165,7 @@ public class CompUnderBarrel : CompRangedGizmoGiver
         {
             CompAmmo.TryUnload(true);
         }
+
         if (!OneAmmoHolder)
         {
             UnderBarrelLoadedAmmo = CompAmmo.CurrentAmmo;
@@ -215,6 +187,14 @@ public class CompUnderBarrel : CompRangedGizmoGiver
         _cachedUnderbarrelFireMode = CompFireModes.CurrentFireMode;
         _cachedUnderbarrelAimMode = CompFireModes.CurrentAimMode;
         CompFireModes.props = CompPropsFireModes;
+
+        ToggleUnderBarrel(false);
+    }
+
+    private void ToggleUnderBarrel(bool isOn)
+    {
+        VerbProperties props = isOn ? Props.verbPropsUnderBarrel : DefVerbProps;
+        usingUnderBarrel = isOn;
         if (CompAmmo.Wielder != null)
         {
             CompAmmo.Wielder.TryGetComp<CompInventory>().UpdateInventory();
@@ -224,21 +204,29 @@ public class CompUnderBarrel : CompRangedGizmoGiver
                 CompAmmo.Wielder.jobs.EndCurrentJob(Verse.AI.JobCondition.InterruptForced);
             }
         }
-        CompEq.PrimaryVerb.verbProps.burstShotCount = DefVerbProps.burstShotCount;
+
+        // Setting main verbProp burstShotCount equal to the underBarrel's burstShotCount
+        // Ensures that there should be a burstFire option
+        // If set to aimedBurstShotCount, will result in warning and no burst fire mode. Only full auto
+        CompEq.PrimaryVerb.verbProps.burstShotCount = props.burstShotCount;
         CompEq.PrimaryVerb.cachedTicksBetweenBurstShots = null;
-        usingUnderBarrel = false;
+
         CompFireModes.InitAvailableFireModes();
 
-        if (CompFireModes.AvailableFireModes.Contains(_cachedBarrelFireMode))
+        FireMode newFireMode = isOn ? _cachedUnderbarrelFireMode : _cachedBarrelFireMode;
+        AimMode newAimMode = isOn ? _cachedUnderbarrelAimMode : _cachedBarrelAimMode;
+
+        if (CompFireModes.AvailableFireModes.Contains(newFireMode))
         {
-            CompFireModes.CurrentFireMode = _cachedBarrelFireMode;
+            CompFireModes.CurrentFireMode = newFireMode;
         }
-        if (CompFireModes.AvailableAimModes.Contains(_cachedBarrelAimMode))
+        if (CompFireModes.AvailableAimModes.Contains(newAimMode))
         {
-            CompFireModes.CurrentAimMode = _cachedBarrelAimMode;
+            CompFireModes.CurrentAimMode = newAimMode;
         }
 
-        ClearWeaponCaches(this.parent);
+
+        ClearWeaponCaches(parent);
 
         if (requiresReload)
         {
