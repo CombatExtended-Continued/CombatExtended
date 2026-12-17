@@ -68,18 +68,20 @@ class Rimatomics : IPatch
             int fieldRadius = (int)shield.Radius;
             Vector3 shieldPosition2d = new Vector3(shield.parent.Position.x, 0, shield.parent.Position.z);
 
-            if (!CE_Utility.IntersectionPoint(from, to, shieldPosition2d, fieldRadius, out Vector3[] sect, map: map, spherical: false, catchOutbound: interceptOutgoing))
+            Vector3? sect = CE_Utility.IntersectionPoint(from, to, shieldPosition2d, fieldRadius, map: map, spherical: false, catchOutbound: interceptOutgoing);
+
+            if (sect is null)
             {
                 continue;
             }
-            Vector3 nep = sect.OrderBy(x => (projectile.OriginIV3.ToVector3() - x).sqrMagnitude).First();
+
             Quaternion shieldProjAng = Quaternion.LookRotation(new Vector3(from.x - shieldPosition2d.x, 0, from.z - shieldPosition2d.z));
             var angle = Quaternion.Angle(targetAngle, shieldProjAng);
             if (angle > 90 || interceptOutgoing)
             {
                 int damage = (projectile.def.projectile.GetDamageAmount(projectile.launcher));
 
-                exactPosition = BlockerRegistry.GetExactPosition(origin.ToVector3(), projectile.ExactPosition, shield.parent.Position.ToVector3(), (fieldRadius - 1) * (fieldRadius - 1));
+                exactPosition = sect.Value;
                 FleckMakerCE.ThrowLightningGlow(exactPosition, map, 0.5f);
                 projectile.ExactPosition = exactPosition;
 

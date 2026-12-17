@@ -54,8 +54,8 @@ public class SOS2Compat : IModPart
             Vector3 shieldPosition = shield.parent.Position.ToVector3Shifted();
             Vector3 lastExactPos = projectile.LastPos.Yto0();
             var newExactPos = projectile.ExactPosition.Yto0();
-            Vector3[] intersectionPoints;
-            if (!CE_Utility.IntersectionPoint(lastExactPos, newExactPos, shieldPosition, shield.radius, out intersectionPoints, false))
+            Vector3? intersectionPoint = CE_Utility.IntersectionPoint(lastExactPos, newExactPos, shieldPosition, shield.radius, false);
+            if (intersectionPoint is null)
             {
                 continue;
             }
@@ -102,7 +102,7 @@ public class SOS2Compat : IModPart
             }
             // Succesful Intercept
             // Shield effects
-            Vector3 interceptPos = intersectionPoints.OrderBy(x => (projectile.OriginIV3.ToVector3() - x).sqrMagnitude).First();
+            Vector3 interceptPos = intersectionPoint.Value;
 
             shield.lastInterceptAngle = interceptPos.AngleToFlat(shield.parent.Position.ToVector3());
             shield.lastIntercepted = Find.TickManager.TicksGame;

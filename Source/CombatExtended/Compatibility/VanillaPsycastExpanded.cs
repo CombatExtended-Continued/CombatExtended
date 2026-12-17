@@ -122,7 +122,7 @@ public class VanillaPsycastExpanded : IPatch
             Vector3 shieldPosition = interceptor.pawn.Position.ToVector3Shifted().Yto0();
             float radius = GetOverlaySize(interceptor);
 
-            if (CE_Utility.IntersectionPoint(from.Yto0(), newExactPos.Yto0(), shieldPosition, radius, out Vector3[] sect, false, map: projectile.Map))
+            if (CE_Utility.IntersectionPoint(from.Yto0(), newExactPos.Yto0(), shieldPosition, radius, false, map: projectile.Map) is Vector3 sect)
             {
                 OnIntercepted(interceptor, projectile, sect);
                 return true;
@@ -132,28 +132,24 @@ public class VanillaPsycastExpanded : IPatch
         return false;
     }
 
-    private static void OnIntercepted(Hediff interceptor, ProjectileCE projectile, Vector3[] sect)
+    private static void OnIntercepted(Hediff interceptor, ProjectileCE projectile, Vector3? sect)
     {
         if (!IsOvershield(interceptor))
         {
             return;
         }
 
-        var newExactPos = projectile.ExactPosition;
-
-        if (sect == null)
+        sect ??= CE_Utility.IntersectionPoint(projectile.OriginIV3.ToVector3(), projectile.ExactPosition, interceptor.pawn.Position.ToVector3Shifted(), GetOverlaySize(interceptor));
+        if (sect is Vector3 intersectionPoint)
         {
-            CE_Utility.IntersectionPoint(projectile.OriginIV3.ToVector3(), projectile.ExactPosition, interceptor.pawn.Position.ToVector3(), GetOverlaySize(interceptor), out sect);
+            projectile.ExactPosition = intersectionPoint;
         }
 
-        var exactPosition = sect.OrderBy(x => (projectile.OriginIV3.ToVector3() - x).sqrMagnitude).First();
-        projectile.ExactPosition = exactPosition;
-
-        LastInterceptAngleField.SetValue(interceptor, exactPosition.AngleToFlat(interceptor.pawn.TrueCenter()));
+        LastInterceptAngleField.SetValue(interceptor, projectile.ExactPosition.AngleToFlat(interceptor.pawn.TrueCenter()));
         LastInterceptTicksField.SetValue(interceptor, Find.TickManager.TicksGame);
         DrawInterceptConeField.SetValue(interceptor, true);
 
-        FleckMakerCE.ThrowPsycastShieldFleck(exactPosition, projectile.Map, 0.35f);
+        FleckMakerCE.ThrowPsycastShieldFleck(projectile.ExactPosition, projectile.Map, 0.35f);
         projectile.InterceptProjectile(interceptor, projectile.ExactPosition, true);
     }
 }
