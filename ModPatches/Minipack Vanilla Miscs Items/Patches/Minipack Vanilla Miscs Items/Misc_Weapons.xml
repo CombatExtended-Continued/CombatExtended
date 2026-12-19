@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Patch>
 
-	<!-- ========== shotgun pistol ========== -->
-
+	<!-- ========== Shotgun Pistol ========== -->
 	<Operation Class="PatchOperationReplace">
 		<xpath>Defs/ThingDef[defName="Gun_ShotgunPistol"]/tools</xpath>
 		<value>
@@ -32,7 +31,6 @@
 		</value>
 	</Operation>
 
-
 	<Operation Class="CombatExtended.PatchOperationMakeGunCECompatible">
 		<defName>Gun_ShotgunPistol</defName>
 		<statBases>
@@ -42,18 +40,12 @@
 			<SwayFactor>1.84</SwayFactor>
 			<Bulk>3.12</Bulk>
 			<SightsEfficiency>0.7</SightsEfficiency>
-			<WorkToMake>9000</WorkToMake>
 		</statBases>
-		<costList>
-			<Steel>25</Steel>
-			<ComponentIndustrial>3</ComponentIndustrial>
-			<Chemfuel>5</Chemfuel>
-		</costList>
 		<Properties>
 			<recoilAmount>2.97</recoilAmount>
 			<verbClass>CombatExtended.Verb_ShootCE</verbClass>
 			<hasStandardCommand>true</hasStandardCommand>
-			<defaultProjectile>Bullet_20Gauge_Buck</defaultProjectile>
+			<defaultProjectile>Bullet_12Gauge_Buck_SB</defaultProjectile>
 			<warmupTime>0.6</warmupTime>
 			<range>12</range>
 			<soundCast>Shot_Shotgun_NoRack</soundCast>
@@ -61,9 +53,9 @@
 			<muzzleFlashScale>9</muzzleFlashScale>
 		</Properties>
 		<AmmoUser>
-			<magazineSize>5</magazineSize>
+			<magazineSize>3</magazineSize>
 			<reloadTime>4</reloadTime>
-			<ammoSet>AmmoSet_20Gauge</ammoSet>
+			<ammoSet>AmmoSet_12Gauge_SB</ammoSet>
 		</AmmoUser>
 		<FireModes>
 			<aiAimMode>Snapshot</aiAimMode>
@@ -88,7 +80,6 @@
 	</Operation>
 
 	<!-- ========== Cleaver ========== -->
-
 	<Operation Class="PatchOperationReplace">
 		<xpath>Defs/ThingDef[defName="MeleeWeapon_Cleaver"]/tools</xpath>
 		<value>
@@ -109,10 +100,10 @@
 					<capacities>
 						<li>Cut</li>
 					</capacities>
-					<power>22</power>
-					<cooldownTime>1.42</cooldownTime>
-					<armorPenetrationBlunt>1.181</armorPenetrationBlunt>
-					<armorPenetrationSharp>0.53</armorPenetrationSharp>
+					<power>13</power>
+					<cooldownTime>1.36</cooldownTime>
+					<armorPenetrationBlunt>0.48</armorPenetrationBlunt>
+					<armorPenetrationSharp>0.54</armorPenetrationSharp>
 					<linkedBodyPartsGroup>Edge</linkedBodyPartsGroup>
 				</li>
 			</tools>
@@ -122,7 +113,7 @@
 	<Operation Class="PatchOperationAdd">
 		<xpath>Defs/ThingDef[defName="MeleeWeapon_Cleaver"]/statBases</xpath>
 		<value>
-			<Bulk>3.9</Bulk>
+			<Bulk>1.5</Bulk>
 			<MeleeCounterParryBonus>0.26</MeleeCounterParryBonus>
 		</value>
 	</Operation>
@@ -135,9 +126,9 @@
 		<xpath>Defs/ThingDef[defName="MeleeWeapon_Cleaver"]</xpath>
 		<value>
 			<equippedStatOffsets>
-				<MeleeCritChance>0.16</MeleeCritChance>
-				<MeleeParryChance>0.26</MeleeParryChance>
-				<MeleeDodgeChance>0.18</MeleeDodgeChance>
+				<MeleeCritChance>0.55</MeleeCritChance>
+				<MeleeParryChance>0.17</MeleeParryChance>
+				<MeleeDodgeChance>0.04</MeleeDodgeChance>
 			</equippedStatOffsets>
 		</value>
 	</Operation>
@@ -158,6 +149,5 @@
 			<li>CE_OneHandedWeapon</li>
 		</value>
 	</Operation>
-
 
 </Patch>
