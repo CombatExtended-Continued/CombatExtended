@@ -1,13 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Patch>
-	<!-- ==========  Cost Change =========== -->
-
-	<Operation Class="PatchOperationReplace">
-		<xpath>Defs/ThingDef[defName="MRSKitR"]/recipeMaker/researchPrerequisite</xpath>
-		<value>
-			<researchPrerequisite>PrecisionRifling</researchPrerequisite>
-		</value>
-	</Operation>
 
 	<!-- ==========  Melee Tools =========== -->
 
@@ -53,7 +45,8 @@
 			defName="GD_ModularRifle" or
 			defName="GD_ModularDMR" or
 			defName="GD_ModularLMG" or
-			defName="GD_GrenadeLauncher"
+			defName="GD_GrenadeLauncher" or
+			defName="GD_MultiRifle"
 			]/tools</xpath>
 		<value>
 			<tools>
@@ -163,8 +156,7 @@
 			<reloadTime>3.5</reloadTime>
 			<ammoSet>AmmoSet_66Greydale_Hybrid</ammoSet>
 		</AmmoUser>
-		<FireModes>
-		</FireModes>
+		<FireModes />
 	</Operation>
 
 	<Operation Class="PatchOperationAdd">
@@ -410,7 +402,7 @@
 			<hasStandardCommand>true</hasStandardCommand>
 			<defaultProjectile>Bullet_66Greydale_FMJ_SB</defaultProjectile>
 			<warmupTime>0.85</warmupTime>
-			<range>36</range>
+			<range>48</range>
 			<burstShotCount>6</burstShotCount>
 			<ticksBetweenBurstShots>5</ticksBetweenBurstShots>
 			<soundCast>ShotGRC</soundCast>
@@ -464,9 +456,9 @@
 			<aiAimMode>AimedShot</aiAimMode>
 		</FireModes>
 	</Operation>
-	
+
 	<Operation Class="PatchOperationReplace">
-		<xpath>Defs/ThingDef[defName="GD_ModularRifle"]/comps/li[@Class="CompProperties_EquippableAbilityReloadable"]</xpath>
+		<xpath>Defs/ThingDef[defName="GD_ModularRifle"]/comps/li[@Class="CompProperties_EquippableAbility"]</xpath>
 		<value>
 			<li Class="CombatExtended.CompProperties_UnderBarrel">
 				<propsUnderBarrel>
@@ -616,9 +608,33 @@
 		</value>
 	</Operation>
 
-	<!-- ==========  GD Multi Launcher =========== -->
+	<!-- ==========  GD Multi Launcher / Multi Rifle =========== -->
+	<Operation Class="PatchOperationAttributeRemove">
+		<xpath>Defs/ThingDef[defName="GD_GrenadeLauncher" or defName="GD_MultiRifle"]</xpath>
+		<attribute>Class</attribute>
+	</Operation>
+
+	<Operation Class="PatchOperationRemove">
+		<xpath>Defs/ThingDef[defName="GD_GrenadeLauncher" or defName="GD_MultiRifle"]/thingClass |
+			Defs/ThingDef[defName="GD_GrenadeLauncher" or defName="GD_MultiRifle"]/switchIconTexPath |
+			Defs/ThingDef[defName="GD_GrenadeLauncher"]/switchDescriptionKey |
+			Defs/ThingDef[defName="GD_GrenadeLauncher" or defName="GD_MultiRifle"]/verbs</xpath>
+	</Operation>
+
+	<!-- CompMultiRifle provided CompEquippable -->
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[defName="GD_GrenadeLauncher" or defName="GD_MultiRifle"]/comps/li[compClass="Rimsenal.Core.CompMultiRifle"]</xpath>
+		<value>
+			<li>
+				<compClass>CompEquippable</compClass>
+			</li>
+		</value>
+	</Operation>
+
+	<!-- GD Multi Launcher -->
 	<Operation Class="CombatExtended.PatchOperationMakeGunCECompatible">
 		<defName>GD_GrenadeLauncher</defName>
+		<texPath>Things/A16/Jaguar</texPath>
 		<statBases>
 			<WorkToMake>55000</WorkToMake>
 			<Mass>5.5</Mass>
@@ -660,16 +676,80 @@
 		<researchPrerequisite>CE_Launchers</researchPrerequisite>
 	</Operation>
 
-	<Operation Class="PatchOperationRemove">
-		<xpath>Defs/ThingDef[defName="GD_BSLauncher"]</xpath>
+	<!-- GD Multi Rifle -->
+	<Operation Class="CombatExtended.PatchOperationMakeGunCECompatible">
+		<defName>GD_MultiRifle</defName>
+		<texPath>Things/A16/MR-B</texPath>
+		<statBases>
+			<WorkToMake>50000</WorkToMake>
+			<Mass>4.5</Mass>
+			<RangedWeapon_Cooldown>0.45</RangedWeapon_Cooldown>
+			<SightsEfficiency>1.5</SightsEfficiency>
+			<ShotSpread>0.08</ShotSpread>
+			<SwayFactor>1.3</SwayFactor>
+			<Bulk>9.0</Bulk>
+		</statBases>
+		<Properties>
+			<recoilAmount>2.0</recoilAmount>
+			<verbClass>CombatExtended.Verb_ShootCE</verbClass>
+			<hasStandardCommand>true</hasStandardCommand>
+			<defaultProjectile>Bullet_66Greydale_FMJ</defaultProjectile>
+			<warmupTime>1.0</warmupTime>
+			<range>58</range>
+			<burstShotCount>6</burstShotCount>
+			<ticksBetweenBurstShots>4</ticksBetweenBurstShots>
+			<soundCast>ShotMRB</soundCast>
+			<soundCastTail>GunTail_Medium</soundCastTail>
+			<muzzleFlashScale>9</muzzleFlashScale>
+		</Properties>
+		<AmmoUser>
+			<magazineSize>36</magazineSize>
+			<reloadTime>4</reloadTime>
+			<ammoSet>AmmoSet_66Greydale</ammoSet>
+		</AmmoUser>
+		<FireModes>
+			<aimedBurstShotCount>3</aimedBurstShotCount>
+			<aiUseBurstMode>TRUE</aiUseBurstMode>
+			<aiAimMode>AimedShot</aiAimMode>
+		</FireModes>
+		<weaponTags>
+			<li>CE_AI_Rifle</li>
+		</weaponTags>
 	</Operation>
 
-	<Operation Class="PatchOperationRemove">
-		<xpath>Defs/ThingDef[defName="GD_INGrenadeLauncher"]</xpath>
-	</Operation>
-
-	<Operation Class="PatchOperationRemove">
-		<xpath>Defs/ThingDef[defName="GD_SKGrenadeLauncher"]</xpath>
+	<!-- GD Multi Rifle DMR underbarrel -->
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[defName="GD_MultiRifle"]/comps</xpath>
+		<value>
+			<li Class="CombatExtended.CompProperties_UnderBarrel">
+				<standardLabel>switch to burst mode</standardLabel>
+				<underBarrelLabel>switch to DMR mode</underBarrelLabel>
+				<standardIconTexPath>UI/Commands/Greydale/ManticoreSwitch</standardIconTexPath>
+				<underBarrelIconTexPath>UI/Commands/Greydale/ManticoreSwitch</underBarrelIconTexPath>
+				<propsUnderBarrel>
+					<magazineSize>36</magazineSize>
+					<reloadTime>4</reloadTime>
+					<ammoSet>AmmoSet_66Greydale_Hybrid</ammoSet>
+				</propsUnderBarrel>
+				<verbPropsUnderBarrel>
+					<recoilAmount>1.87</recoilAmount>
+					<verbClass>CombatExtended.Verb_ShootCE</verbClass>
+					<hasStandardCommand>true</hasStandardCommand>
+					<defaultProjectile>Bullet_66Greydale_FMJ_Hybrid</defaultProjectile>
+					<warmupTime>1.9</warmupTime>
+					<range>70</range>
+					<soundCast>ShotMRS</soundCast>
+					<burstShotCount>2</burstShotCount>
+					<ticksBetweenBurstShots>5</ticksBetweenBurstShots>
+					<soundCastTail>GunTail_Heavy</soundCastTail>
+					<muzzleFlashScale>16</muzzleFlashScale>
+				</verbPropsUnderBarrel>
+				<propsFireModesUnderBarrel>
+					<aiUseBurstMode>FALSE</aiUseBurstMode>
+					<aiAimMode>AimedShot</aiAimMode>
+				</propsFireModesUnderBarrel>
+			</li>
+		</value>
 	</Operation>
 
 </Patch>
