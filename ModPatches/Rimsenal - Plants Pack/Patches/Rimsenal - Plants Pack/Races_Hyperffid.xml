@@ -63,17 +63,34 @@
 		</value>
 	</Operation>
 
-	<Operation Class="PatchOperationAdd">
+	<Operation Class="PatchOperationConditional">
 		<xpath>Defs/ThingDef[defName="Rimsenal_Hyperffid"]/comps</xpath>
-		<value>
-			<li Class="CombatExtended.CompProperties_ArmorDurability">
-				<Durability>500</Durability>
-				<Regenerates>true</Regenerates>
-				<RegenInterval>600</RegenInterval>
-				<RegenValue>5</RegenValue>
-				<MinArmorPct>0.5</MinArmorPct>
-			</li>
-		</value>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>Defs/ThingDef[defName="Rimsenal_Hyperffid"]</xpath>
+			<value>
+				<comps>
+					<li Class="CombatExtended.CompProperties_ArmorDurability">
+						<Durability>500</Durability>
+						<Regenerates>true</Regenerates>
+						<RegenInterval>600</RegenInterval>
+						<RegenValue>5</RegenValue>
+						<MinArmorPct>0.5</MinArmorPct>
+					</li>
+				</comps>
+			</value>
+		</nomatch>
+		<match Class="PatchOperationAdd">
+			<xpath>Defs/ThingDef[defName="Rimsenal_Hyperffid"]/comps</xpath>
+			<value>
+				<li Class="CombatExtended.CompProperties_ArmorDurability">
+					<Durability>500</Durability>
+					<Regenerates>true</Regenerates>
+					<RegenInterval>600</RegenInterval>
+					<RegenValue>5</RegenValue>
+					<MinArmorPct>0.5</MinArmorPct>
+				</li>
+			</value>
+		</match>
 	</Operation>
 
 </Patch>
