@@ -2,13 +2,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 	<PropertyGroup>
 		<AssemblyName>VGECompat</AssemblyName>
-		<AssemblyVersion>15.6.3.1</AssemblyVersion>
-		<FileVersion>15.6.3.1</FileVersion>
-		<Version>15.6.3.1</Version>
-		<Company />
-		<Authors />
-		<Copyright>CC BY-NC-SA 4.0 2025</Copyright>
-		<AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+		<PublicizerRuntimeStrategies>Unsafe</PublicizerRuntimeStrategies>
 	</PropertyGroup>
 	<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
 		<OutputPath>..\..\ModPatches\Vanilla Gravship Expanded - Chapter 1\Assemblies</OutputPath>
@@ -27,50 +21,37 @@
 		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
 	</PropertyGroup>
 	<Target Name="PostBuild" AfterTargets="PostBuildEvent" Condition="Exists('C:\Program Files (x86)\Mono\bin\pdb2mdb.bat')">
-		<Exec Command="if $(ConfigurationName) == Debugger call &quot;C:\Program Files (x86)\Mono\bin\pdb2mdb.bat&quot; $(TargetDir)$(TargetName)$(TargetExt)" />
+		<Exec Command="if $(ConfigurationName) == Debugger call &quot;C:\Program Files (x86)\Mono\bin\pdb2mdb.bat&quot; $(TargetDir)$(TargetName)$(TargetExt)"/>
 	</Target>
 	<ItemGroup>
-	  <None Remove="VGECompat\Harmony\PatchesOverview.md" />
+		<None Remove="VGECompat\Harmony\PatchesOverview.md"/>
 	</ItemGroup>
 	<ItemGroup>
-	  <ProjectReference Include="..\CombatExtended\CombatExtended.csproj">
-	    <Private>False</Private>
-	  </ProjectReference>
+		<ProjectReference Include="..\CombatExtended\CombatExtended.csproj">
+			<Private>False</Private>
+		</ProjectReference>
 	</ItemGroup>
 	<ItemGroup>
-    <Reference Include="PipeSystem">
-      <HintPath>..\packages\PipeSystem-reference.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="VGE">
-	    <HintPath>..\packages\VanillaGravshipExpanded-reference.dll</HintPath>
-	    <Private>False</Private>
-	  </Reference>
-    <Reference Include="VEF">
-      <HintPath>..\packages\VEF-reference.dll</HintPath>
-      <Private>false</Private>
-    </Reference>
+		<Reference Include="PipeSystem">
+			<HintPath>..\packages\PipeSystem-reference.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="VGE">
+			<HintPath>..\packages\VanillaGravshipExpanded-reference.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="VEF">
+			<HintPath>..\packages\VEF-reference.dll</HintPath>
+			<Private>false</Private>
+		</Reference>
 	</ItemGroup>
-
-  <!-- VGE dll was stripped and publicized to avoid adding ~300Ko to CE. -->
-  <Target Name="RemoveIgnoresAccessChecksToAttributeCs" AfterTargets="PublicizeAssemblies">
-    <ItemGroup>
-      <FilesToRemove Include="@(Compile)" Condition="'%(Filename)' == 'IgnoresAccessChecksToAttribute'" />
-    </ItemGroup>
-    <ItemGroup>
-      <Compile Remove="@(FilesToRemove)" />
-    </ItemGroup>
-  </Target>
-
-  <ItemGroup>
-    <PackageReference Include="Krafs.Publicizer" Version="2.3.0">
-      <PrivateAssets>all</PrivateAssets>
-      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
-    </PackageReference>
-	</ItemGroup>
-	
 	<ItemGroup>
-		<Publicize Include="Assembly-CSharp" />
+		<PackageReference Include="Krafs.Publicizer" Version="2.3.2">
+			<PrivateAssets>all</PrivateAssets>
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+		</PackageReference>
 	</ItemGroup>
-
+	<ItemGroup>
+		<Publicize Include="Assembly-CSharp"/>
+	</ItemGroup>
 </Project>
