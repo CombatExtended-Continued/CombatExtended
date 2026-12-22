@@ -362,15 +362,15 @@
 		</value>
 	</Operation>
 
-	<!-- ==========  TE Kinetic Lance  =========== -->
+	<!--==========  TE Kinetic Lance (old patch kept for reference; mod now uses Verb_HarrowerBeam)  ===========-->
 	<Operation Class="PatchOperationReplace">
 		<xpath>Defs/ThingDef[defName="TE_KineticLance"]/statBases</xpath>
 		<value>
 			<statBases>
 				<WorkToMake>65800</WorkToMake>
 				<SightsEfficiency>2.1</SightsEfficiency>
-				<ShotSpread>0.12</ShotSpread>
-				<SwayFactor>1.82</SwayFactor>
+				<ShotSpread>0.01</ShotSpread>
+				<SwayFactor>0.01</SwayFactor>
 				<Bulk>18.00</Bulk>
 				<Mass>10</Mass>
 				<RangedWeapon_Cooldown>1.1</RangedWeapon_Cooldown>
@@ -383,16 +383,16 @@
 		<value>
 			<verbs>
 				<li Class="CombatExtended.VerbPropertiesCE">
-					<recoilAmount>0.22</recoilAmount>
+					<recoilAmount>0.01</recoilAmount>
 					<verbClass>CombatExtended.Verb_ShootCE</verbClass>
 					<hasStandardCommand>true</hasStandardCommand>
 					<defaultProjectile>Bullet_TEPowerCore_KE</defaultProjectile>
 					<warmupTime>2.5</warmupTime>
-					<burstShotCount>50</burstShotCount>
-					<ticksBetweenBurstShots>2</ticksBetweenBurstShots>
+					<burstShotCount>18</burstShotCount>
+					<ticksBetweenBurstShots>5</ticksBetweenBurstShots>
 					<ammoConsumedPerShotCount>3</ammoConsumedPerShotCount>
-					<range>44</range>
-					<soundCast>ImpactB</soundCast>
+					<range>75</range>
+					<soundCast>SoundHarrower</soundCast>
 					<soundCastTail>GunTail_Heavy</soundCastTail>
 					<muzzleFlashScale>12</muzzleFlashScale>
 				</li>
@@ -405,12 +405,12 @@
 		<value>
 			<comps>
 				<li Class="CombatExtended.CompProperties_AmmoUser">
-					<magazineSize>150</magazineSize>
+					<magazineSize>108</magazineSize>
 					<reloadTime>8</reloadTime>
 					<ammoSet>AmmoSet_TEPowerCore</ammoSet>
 				</li>
 				<li Class="CombatExtended.CompProperties_FireModes">
-					<aimedBurstShotCount>25</aimedBurstShotCount>
+					<aimedBurstShotCount>9</aimedBurstShotCount>
 					<noSingleShot>true</noSingleShot>
 					<aiUseBurstMode>TRUE</aiUseBurstMode>
 					<aiAimMode>AimedShot</aiAimMode>
@@ -418,4 +418,5 @@
 			</comps>
 		</value>
 	</Operation>
+
 </Patch>
