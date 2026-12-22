@@ -334,7 +334,7 @@ Hunter Mechanoid |
 Huscarl - Power Armor   |
 Hyena (Continued) |
 Idhale Race	|
-Impact Weaponry	|
+Impact Weaponry - Reloaded	|
 Imperial Arsenal: Royal Warcasket 	|
 Imperial Attires 	|
 Individuality 	|
