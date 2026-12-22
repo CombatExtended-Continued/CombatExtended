@@ -30,7 +30,10 @@
 	</Operation>
 
 	<Operation Class="PatchOperationReplace">
-		<xpath>/Defs/ThingDef[defName="DV_Gun_ImpactRifle" or defName="DV_Gun_ImpactCannon"]/tools</xpath>
+		<xpath>/Defs/ThingDef[
+			defName="DV_Gun_ImpactRifle" or
+			defName="DV_Gun_ImpactCannon" or
+			defName="DV_Gun_ImpactSlugger"]/tools</xpath>
 		<value>
 			<tools>
 				<li Class="CombatExtended.ToolCE">
@@ -63,6 +66,40 @@
 					<cooldownTime>1.55</cooldownTime>
 					<armorPenetrationBlunt>2.755</armorPenetrationBlunt>
 					<linkedBodyPartsGroup>Muzzle</linkedBodyPartsGroup>
+				</li>
+			</tools>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationReplace">
+		<xpath>/Defs/ThingDef[defName="DV_Gun_ImpactSlugger"]/tools</xpath>
+		<value>
+			<tools>
+				<li Class="CombatExtended.ToolCE">
+					<label>handle</label>
+					<capacities>
+						<li>Blunt</li>
+					</capacities>
+					<power>9</power>
+					<cooldownTime>2</cooldownTime>
+					<armorPenetrationBlunt>2.755</armorPenetrationBlunt>
+				</li>
+				<li Class="CombatExtended.ToolCE">
+					<label>bayonet</label>
+					<capacities>
+						<li>Cut</li>
+					</capacities>
+					<power>17</power>
+					<cooldownTime>2.5</cooldownTime>
+					<extraMeleeDamages>
+						<li>
+							<def>Shred</def>
+							<amount>6</amount>
+							<chance>0.5</chance>
+						</li>
+					</extraMeleeDamages>
+					<armorPenetrationBlunt>8</armorPenetrationBlunt>
+					<armorPenetrationSharp>10</armorPenetrationSharp>
 				</li>
 			</tools>
 		</value>
@@ -150,7 +187,6 @@
 		</weaponTags>
 	</Operation>
 
-
 	<!-- === Impact Rifle === -->
 	<Operation Class="CombatExtended.PatchOperationMakeGunCECompatible">
 		<defName>DV_Gun_ImpactRifle</defName>
@@ -191,6 +227,41 @@
 		<weaponTags>
 			<li>CE_AI_AOE</li>
 		</weaponTags>
+	</Operation>
+
+	<!-- === Slugger === -->
+	<Operation Class="CombatExtended.PatchOperationMakeGunCECompatible">
+		<defName>DV_Gun_ImpactSlugger</defName>
+		<statBases>
+			<SightsEfficiency>0.85</SightsEfficiency>
+			<ShotSpread>0.01</ShotSpread>
+			<SwayFactor>2.55</SwayFactor>
+			<Bulk>10.5</Bulk>
+			<Mass>5.6</Mass>
+			<RangedWeapon_Cooldown>0.42</RangedWeapon_Cooldown>
+		</statBases>
+		<Properties>
+			<recoilAmount>3.22</recoilAmount>
+			<verbClass>CombatExtended.Verb_ShootCE</verbClass>
+			<hasStandardCommand>true</hasStandardCommand>
+			<defaultProjectile>Bullet_ImpactShellsSlugger</defaultProjectile>
+			<warmupTime>1.3</warmupTime>
+			<range>22</range>
+			<soundCast>Shot_ImpactSlugger</soundCast>
+			<soundCastTail>GunTail_Heavy</soundCastTail>
+			<muzzleFlashScale>9</muzzleFlashScale>
+			<targetParams>
+				<canTargetLocations>true</canTargetLocations>
+			</targetParams>
+		</Properties>
+		<AmmoUser>
+			<magazineSize>5</magazineSize>
+			<reloadTime>6.2</reloadTime>
+			<ammoSet>AmmoSet_ImpactShellsSlugger</ammoSet>
+		</AmmoUser>
+		<FireModes>
+			<aiAimMode>AimedShot</aiAimMode>
+		</FireModes>
 	</Operation>
 
 	<!-- === Impact Cannon === -->
