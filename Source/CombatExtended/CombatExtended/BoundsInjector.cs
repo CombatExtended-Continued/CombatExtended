@@ -214,6 +214,7 @@ public static class BoundsInjector
             CollectGraphic(def.plant?.leaflessGraphic, textures);
             CollectGraphic(def.plant?.immatureGraphic, textures);
             CollectGraphic(def.plant?.leaflessImmatureGraphic, textures);
+            CollectGraphic(def.plant?.pollutedGraphic, textures);
         }
 
         CollectGraphic(Plant.GraphicSowing, textures);
