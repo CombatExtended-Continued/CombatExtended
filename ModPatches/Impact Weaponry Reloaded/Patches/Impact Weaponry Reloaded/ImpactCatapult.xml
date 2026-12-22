@@ -3,24 +3,28 @@
 	<Operation Class="PatchOperationRemove">
 		<xpath>Defs/ThingDef[defName="DV_Turret_Impact"]/comps/li[@Class="CompProperties_Refuelable"]</xpath>
 	</Operation>
+
 	<Operation Class="PatchOperationReplace">
 		<xpath>Defs/ThingDef[@Name="DV_ImpactTurret"]/thingClass</xpath>
 		<value>
 			<thingClass>CombatExtended.Building_TurretGunCE</thingClass>
 		</value>
 	</Operation>
+
 	<Operation Class="PatchOperationAdd">
 		<xpath>Defs/ThingDef[defName="DV_Turret_Impact"]/statBases</xpath>
 		<value>
 			<AimingAccuracy>1</AimingAccuracy>
 		</value>
 	</Operation>
+
 	<Operation Class="PatchOperationReplace">
 		<xpath>Defs/ThingDef[defName="DV_Turret_Impact"]/description</xpath>
 		<value>
-			<description>A heavy automatic turret that fires impact cannon shells in bursts. It cannot fire at close targets and may explode when damaged.</description>
+			<description>A heavy automatic turret that fires impact shells in bursts. It cannot fire at close targets and may explode when damaged.</description>
 		</value>
 	</Operation>
+
 	<Operation Class="CombatExtended.PatchOperationMakeGunCECompatible">
 		<defName>DV_Gun_ImpactTurret</defName>
 		<statBases>
@@ -35,7 +39,7 @@
 			<recoilAmount>2.38</recoilAmount>
 			<verbClass>CombatExtended.Verb_ShootCE</verbClass>
 			<hasStandardCommand>true</hasStandardCommand>
-			<defaultProjectile>Bullet_ImpactReloadedBig</defaultProjectile>
+			<defaultProjectile>Bullet_ImpactShellsBig</defaultProjectile>
 			<warmupTime>0</warmupTime>
 			<range>35.9</range>
 			<burstShotCount>3</burstShotCount>
@@ -52,11 +56,12 @@
 		<AmmoUser>
 			<magazineSize>90</magazineSize>
 			<reloadTime>12</reloadTime>
-			<ammoSet>AmmoSet_ImpactReloadedBig</ammoSet>
+			<ammoSet>AmmoSet_ImpactShellsBig</ammoSet>
 		</AmmoUser>
 		<FireModes>
 			<aiAimMode>AimedShot</aiAimMode>
 			<noSingleShot>true</noSingleShot>
 		</FireModes>
 	</Operation>
+
 </Patch>

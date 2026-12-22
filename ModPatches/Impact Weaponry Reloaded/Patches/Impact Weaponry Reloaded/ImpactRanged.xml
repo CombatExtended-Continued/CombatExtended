@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Patch>
+
+	<!-- === Tools === -->
 	<Operation Class="PatchOperationReplace">
-		<xpath>Defs/ThingDef[defName="DV_Gun_ImpactStubber"]/tools</xpath>
+		<xpath>Defs/ThingDef[defName="DV_Gun_ImpactSMG" or defName="DV_Gun_ImpactStubber"]/tools</xpath>
 		<value>
 			<tools>
 				<li Class="CombatExtended.ToolCE">
@@ -11,20 +13,64 @@
 					</capacities>
 					<power>9</power>
 					<cooldownTime>2</cooldownTime>
-					<armorPenetrationBlunt>0.555</armorPenetrationBlunt>
+					<armorPenetrationBlunt>2.755</armorPenetrationBlunt>
 				</li>
 				<li Class="CombatExtended.ToolCE">
-					<label>front</label>
+					<label>barrel</label>
 					<capacities>
 						<li>Blunt</li>
+						<li>Poke</li>
 					</capacities>
 					<power>9</power>
 					<cooldownTime>2</cooldownTime>
-					<armorPenetrationBlunt>0.555</armorPenetrationBlunt>
+					<armorPenetrationBlunt>1.63</armorPenetrationBlunt>
 				</li>
 			</tools>
 		</value>
 	</Operation>
+
+	<Operation Class="PatchOperationReplace">
+		<xpath>/Defs/ThingDef[
+			defName="DV_Gun_ImpactRifle" or
+			defName="DV_Gun_ImpactCannon"]/tools</xpath>
+		<value>
+			<tools>
+				<li Class="CombatExtended.ToolCE">
+					<label>stock</label>
+					<capacities>
+						<li>Blunt</li>
+					</capacities>
+					<power>12</power>
+					<cooldownTime>1.55</cooldownTime>
+					<chanceFactor>1.5</chanceFactor>
+					<armorPenetrationBlunt>2.755</armorPenetrationBlunt>
+					<linkedBodyPartsGroup>Stock</linkedBodyPartsGroup>
+				</li>
+				<li Class="CombatExtended.ToolCE">
+					<label>barrel</label>
+					<capacities>
+						<li>Blunt</li>
+					</capacities>
+					<power>5</power>
+					<cooldownTime>2.02</cooldownTime>
+					<armorPenetrationBlunt>1.630</armorPenetrationBlunt>
+					<linkedBodyPartsGroup>Barrel</linkedBodyPartsGroup>
+				</li>
+				<li Class="CombatExtended.ToolCE">
+					<label>muzzle</label>
+					<capacities>
+						<li>Poke</li>
+					</capacities>
+					<power>10</power>
+					<cooldownTime>1.55</cooldownTime>
+					<armorPenetrationBlunt>2.755</armorPenetrationBlunt>
+					<linkedBodyPartsGroup>Muzzle</linkedBodyPartsGroup>
+				</li>
+			</tools>
+		</value>
+	</Operation>
+
+	<!-- === Impact Stubber === -->
 	<Operation Class="CombatExtended.PatchOperationMakeGunCECompatible">
 		<defName>DV_Gun_ImpactStubber</defName>
 		<statBases>
@@ -39,7 +85,7 @@
 			<recoilAmount>3.38</recoilAmount>
 			<verbClass>CombatExtended.Verb_ShootCE</verbClass>
 			<hasStandardCommand>true</hasStandardCommand>
-			<defaultProjectile>Bullet_ImpactReloadedSmall</defaultProjectile>
+			<defaultProjectile>Bullet_ImpactShellsSmall</defaultProjectile>
 			<warmupTime>0.6</warmupTime>
 			<range>30</range>
 			<soundCast>Shot_ImpactSmall</soundCast>
@@ -52,7 +98,7 @@
 		<AmmoUser>
 			<magazineSize>20</magazineSize>
 			<reloadTime>4.5</reloadTime>
-			<ammoSet>AmmoSet_ImpactReloadedSmall</ammoSet>
+			<ammoSet>AmmoSet_ImpactShellsSmall</ammoSet>
 		</AmmoUser>
 		<FireModes>
 			<aiAimMode>AimedShot</aiAimMode>
@@ -63,32 +109,8 @@
 			<li>CE_OneHandedWeapon</li>
 		</weaponTags>
 	</Operation>
-	<Operation Class="PatchOperationReplace">
-		<xpath>Defs/ThingDef[defName="DV_Gun_ImpactSMG"]/tools</xpath>
-		<value>
-			<tools>
-				<li Class="CombatExtended.ToolCE">
-					<label>handle</label>
-					<capacities>
-						<li>Blunt</li>
-					</capacities>
-					<power>9</power>
-					<cooldownTime>2</cooldownTime>
-					<armorPenetrationBlunt>2.755</armorPenetrationBlunt>
-				</li>
-				<li Class="CombatExtended.ToolCE">
-					<label>barrel</label>
-					<capacities>
-						<li>Blunt</li>
-						<li>Poke</li>
-					</capacities>
-					<power>9</power>
-					<cooldownTime>2</cooldownTime>
-					<armorPenetrationBlunt>1.63</armorPenetrationBlunt>
-				</li>
-			</tools>
-		</value>
-	</Operation>
+
+	<!-- === Impact SMG === -->
 	<Operation Class="CombatExtended.PatchOperationMakeGunCECompatible">
 		<defName>DV_Gun_ImpactSMG</defName>
 		<statBases>
@@ -103,7 +125,7 @@
 			<recoilAmount>2.27</recoilAmount>
 			<verbClass>CombatExtended.Verb_ShootCE</verbClass>
 			<hasStandardCommand>true</hasStandardCommand>
-			<defaultProjectile>Bullet_ImpactReloadedSmall</defaultProjectile>
+			<defaultProjectile>Bullet_ImpactShellsSmall</defaultProjectile>
 			<warmupTime>0.6</warmupTime>
 			<burstShotCount>4</burstShotCount>
 			<ticksBetweenBurstShots>14</ticksBetweenBurstShots>
@@ -118,7 +140,7 @@
 		<AmmoUser>
 			<magazineSize>24</magazineSize>
 			<reloadTime>4</reloadTime>
-			<ammoSet>AmmoSet_ImpactReloadedSmall</ammoSet>
+			<ammoSet>AmmoSet_ImpactShellsSmall</ammoSet>
 		</AmmoUser>
 		<FireModes>
 			<aimedBurstShotCount>2</aimedBurstShotCount>
@@ -129,32 +151,9 @@
 			<li>CE_AI_AOE</li>
 		</weaponTags>
 	</Operation>
-	<Operation Class="PatchOperationReplace">
-		<xpath>Defs/ThingDef[defName="DV_Gun_ImpactRifle"]/tools</xpath>
-		<value>
-			<tools>
-				<li Class="CombatExtended.ToolCE">
-					<label>handle</label>
-					<capacities>
-						<li>Blunt</li>
-					</capacities>
-					<power>9</power>
-					<cooldownTime>2</cooldownTime>
-					<armorPenetrationBlunt>2.755</armorPenetrationBlunt>
-				</li>
-				<li Class="CombatExtended.ToolCE">
-					<label>barrel</label>
-					<capacities>
-						<li>Blunt</li>
-						<li>Poke</li>
-					</capacities>
-					<power>9</power>
-					<cooldownTime>2</cooldownTime>
-					<armorPenetrationBlunt>1.63</armorPenetrationBlunt>
-				</li>
-			</tools>
-		</value>
-	</Operation>
+
+
+	<!-- === Impact Rifle === -->
 	<Operation Class="CombatExtended.PatchOperationMakeGunCECompatible">
 		<defName>DV_Gun_ImpactRifle</defName>
 		<statBases>
@@ -169,7 +168,7 @@
 			<recoilAmount>2.27</recoilAmount>
 			<verbClass>CombatExtended.Verb_ShootCE</verbClass>
 			<hasStandardCommand>true</hasStandardCommand>
-			<defaultProjectile>Bullet_ImpactReloadedSmall</defaultProjectile>
+			<defaultProjectile>Bullet_ImpactShellsSmall</defaultProjectile>
 			<warmupTime>0.6</warmupTime>
 			<burstShotCount>5</burstShotCount>
 			<ticksBetweenBurstShots>14</ticksBetweenBurstShots>
@@ -184,7 +183,7 @@
 		<AmmoUser>
 			<magazineSize>30</magazineSize>
 			<reloadTime>4</reloadTime>
-			<ammoSet>AmmoSet_ImpactReloadedSmall</ammoSet>
+			<ammoSet>AmmoSet_ImpactShellsSmall</ammoSet>
 		</AmmoUser>
 		<FireModes>
 			<aimedBurstShotCount>2</aimedBurstShotCount>
@@ -195,31 +194,8 @@
 			<li>CE_AI_AOE</li>
 		</weaponTags>
 	</Operation>
-	<Operation Class="PatchOperationReplace">
-		<xpath>Defs/ThingDef[defName="DV_Gun_ImpactCannon"]/tools</xpath>
-		<value>
-			<tools>
-				<li Class="CombatExtended.ToolCE">
-					<label>barrel</label>
-					<capacities>
-						<li>Blunt</li>
-					</capacities>
-					<power>9</power>
-					<cooldownTime>2</cooldownTime>
-					<armorPenetrationBlunt>2.755</armorPenetrationBlunt>
-				</li>
-				<li Class="CombatExtended.ToolCE">
-					<label>bar</label>
-					<capacities>
-						<li>Blunt</li>
-					</capacities>
-					<power>9</power>
-					<cooldownTime>2</cooldownTime>
-					<armorPenetrationBlunt>2.755</armorPenetrationBlunt>
-				</li>
-			</tools>
-		</value>
-	</Operation>
+
+	<!-- === Impact Cannon === -->
 	<Operation Class="CombatExtended.PatchOperationMakeGunCECompatible">
 		<defName>DV_Gun_ImpactCannon</defName>
 		<statBases>
@@ -234,7 +210,7 @@
 			<recoilAmount>2.38</recoilAmount>
 			<verbClass>CombatExtended.Verb_ShootCE</verbClass>
 			<hasStandardCommand>true</hasStandardCommand>
-			<defaultProjectile>Bullet_ImpactReloadedBig</defaultProjectile>
+			<defaultProjectile>Bullet_ImpactShellsBig</defaultProjectile>
 			<warmupTime>1.1</warmupTime>
 			<range>45</range>
 			<burstShotCount>3</burstShotCount>
@@ -249,7 +225,7 @@
 		<AmmoUser>
 			<magazineSize>20</magazineSize>
 			<reloadTime>7.5</reloadTime>
-			<ammoSet>AmmoSet_ImpactReloadedBig</ammoSet>
+			<ammoSet>AmmoSet_ImpactShellsBig</ammoSet>
 		</AmmoUser>
 		<FireModes>
 			<aimedBurstShotCount>2</aimedBurstShotCount>
@@ -260,73 +236,15 @@
 			<li>CE_AI_AOE</li>
 		</weaponTags>
 	</Operation>
-	<Operation Class="PatchOperationReplace">
-		<xpath>Defs/ThingDef[defName="DV_Gun_ImpactSlugger"]/tools</xpath>
+
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>Defs/ThingDef[defName="DV_Gun_ImpactCannon"]</xpath>
 		<value>
-			<tools>
-				<li Class="CombatExtended.ToolCE">
-					<label>handle</label>
-					<capacities>
-						<li>Blunt</li>
-					</capacities>
-					<power>9</power>
-					<cooldownTime>2</cooldownTime>
-					<armorPenetrationBlunt>2.755</armorPenetrationBlunt>
-				</li>
-				<li Class="CombatExtended.ToolCE">
-					<label>bayonet</label>
-					<capacities>
-						<li>Cut</li>
-					</capacities>
-					<power>17</power>
-					<cooldownTime>2.5</cooldownTime>
-					<extraMeleeDamages>
-						<li>
-							<def>Shred</def>
-							<amount>6</amount>
-							<chance>0.5</chance>
-						</li>
-					</extraMeleeDamages>
-					<armorPenetrationBlunt>8</armorPenetrationBlunt>
-					<armorPenetrationSharp>10</armorPenetrationSharp>
-				</li>
-			</tools>
+			<li Class="CombatExtended.GunDrawExtension">
+				<DrawSize>1.35,1.35</DrawSize>
+				<DrawOffset>0.0,0.0</DrawOffset>
+			</li>
 		</value>
 	</Operation>
-	<Operation Class="CombatExtended.PatchOperationMakeGunCECompatible">
-		<defName>DV_Gun_ImpactSlugger</defName>
-		<statBases>
-			<SightsEfficiency>0.85</SightsEfficiency>
-			<ShotSpread>0.04</ShotSpread>
-			<SwayFactor>2.55</SwayFactor>
-			<Bulk>10.5</Bulk>
-			<Mass>5.6</Mass>
-			<RangedWeapon_Cooldown>1.4</RangedWeapon_Cooldown>
-		</statBases>
-		<Properties>
-			<recoilAmount>3.22</recoilAmount>
-			<verbClass>CombatExtended.Verb_ShootCE</verbClass>
-			<hasStandardCommand>true</hasStandardCommand>
-			<defaultProjectile>Bullet_ImpactReloadedSlugger</defaultProjectile>
-			<warmupTime>1.3</warmupTime>
-			<range>23</range>
-			<soundCast>Shot_ImpactRifle</soundCast>
-			<soundCastTail>GunTail_Heavy</soundCastTail>
-			<muzzleFlashScale>9</muzzleFlashScale>
-			<targetParams>
-				<canTargetLocations>true</canTargetLocations>
-			</targetParams>
-		</Properties>
-		<AmmoUser>
-			<magazineSize>5</magazineSize>
-			<reloadTime>6.2</reloadTime>
-			<ammoSet>AmmoSet_ImpactReloadedSlugger</ammoSet>
-		</AmmoUser>
-		<FireModes>
-			<aiAimMode>AimedShot</aiAimMode>
-		</FireModes>
-		<weaponTags>
-			<li>CE_AI_AOE</li>
-		</weaponTags>
-	</Operation>
+
 </Patch>
