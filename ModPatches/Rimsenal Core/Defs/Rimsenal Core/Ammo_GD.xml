@@ -159,10 +159,10 @@
 		<cookOffProjectile>Bullet_66Greydale_Sabot</cookOffProjectile>
 	</ThingDef>
 
-	<!-- 12 gauge buck for Manticore scatter mode -->
+	<!-- Buckshot for Manticore scatter mode - .410 with one fewer pellet. -->
 	<ThingDef Class="CombatExtended.AmmoDef" ParentName="66GreydaleBase">
 		<defName>Ammo_66Greydale_Buck</defName>
-		<label>12 gauge GD (Buck)</label>
+		<label>.260 Bore GD shell (Buck)</label>
 		<graphicData>
 			<texPath>Things/Ammo/Shotgun/Shot</texPath>
 			<graphicClass>Graphic_StackCount</graphicClass>
@@ -259,18 +259,19 @@
 
 	<ThingDef ParentName="Base12GaugeBullet">
 		<defName>Bullet_66Greydale_Buck</defName>
-		<label>GD buckshot pellet</label>
+		<label>buckshot pellet</label>
 		<graphicData>
 			<texPath>Things/Projectile/Shotgun_Pellet</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
 		</graphicData>
 		<projectile Class="CombatExtended.ProjectilePropertiesCE">
-			<damageAmountBase>8</damageAmountBase>
-			<pelletCount>9</pelletCount>
-			<armorPenetrationSharp>4</armorPenetrationSharp>
-			<armorPenetrationBlunt>4.52</armorPenetrationBlunt>
+			<damageAmountBase>9</damageAmountBase>
+			<pelletCount>3</pelletCount>
+			<armorPenetrationSharp>3</armorPenetrationSharp>
+			<armorPenetrationBlunt>6.3</armorPenetrationBlunt>
 			<spreadMult>8.9</spreadMult>
 			<shieldDamageMultiplier>0.25</shieldDamageMultiplier>
+			<recoilMultiplier>1.33</recoilMultiplier>
 		</projectile>
 	</ThingDef>
 
@@ -716,7 +717,7 @@
 
 	<RecipeDef ParentName="AmmoRecipeBase">
 		<defName>MakeAmmo_66Greydale_Buck</defName>
-		<label>make 12 gauge GD (Buck) shell x200</label>
+		<label>make .260 Bore GD (Buck) shell x200</label>
 		<description>Craft 200 12 gauge GD (Buck) shells.</description>
 		<jobString>Making 12 gauge GD (Buck) shells.</jobString>
 		<ingredients>
@@ -726,7 +727,7 @@
 						<li>Steel</li>
 					</thingDefs>
 				</filter>
-				<count>22</count>
+				<count>20</count>
 			</li>
 		</ingredients>
 		<fixedIngredientFilter>
@@ -737,7 +738,7 @@
 		<products>
 			<Ammo_66Greydale_Buck>200</Ammo_66Greydale_Buck>
 		</products>
-		<workAmount>2200</workAmount>
+		<workAmount>2000</workAmount>
 	</RecipeDef>
 
 </Defs>
