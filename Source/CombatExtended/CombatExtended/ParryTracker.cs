@@ -8,7 +8,7 @@ namespace CombatExtended;
 
 public class ParryTracker : MapComponent
 {
-    private struct ParryCounter
+    private struct ParryCounter : IExposable
     {
         public int parries;
         private int timeoutTick;
@@ -17,6 +17,12 @@ public class ParryTracker : MapComponent
         {
             parries = 0;
             timeoutTick = Find.TickManager.TicksGame + timeoutTicks;
+        }
+
+        public void ExposeData()
+        {
+            Scribe_Values.Look(ref parries, "parries", 0);
+            Scribe_Values.Look(ref timeoutTick, "timeoutTick", 0);
         }
 
         public bool ShouldTimeout()
@@ -30,6 +36,8 @@ public class ParryTracker : MapComponent
 
     private Dictionary<Pawn, ParryCounter> parryTracker = new Dictionary<Pawn, ParryCounter>();
     private List<Pawn> reusablePawnList = new List<Pawn>();
+    private List<Pawn> pawnsWorkingList = null;
+    private List<ParryCounter> countersWorkingList = null;
 
     public ParryTracker(Map map) : base(map)
     {
@@ -105,36 +113,53 @@ public class ParryTracker : MapComponent
     public override void ExposeData()
     {
         base.ExposeData();
-        List<Pawn> pawns = null;
-        List<ParryCounter> counters = null;
+
         if (Scribe.mode == LoadSaveMode.Saving)
         {
-            pawns = new List<Pawn>();
-            counters = new List<ParryCounter>();
+            pawnsWorkingList = new List<Pawn>();
+            countersWorkingList = new List<ParryCounter>();
 
             foreach (var kvp in parryTracker)
             {
-                pawns.Add(kvp.Key);
-                counters.Add(kvp.Value);
+                pawnsWorkingList.Add(kvp.Key);
+                countersWorkingList.Add(kvp.Value);
             }
         }
-        Scribe_Collections.Look(ref pawns, "parryPawns", LookMode.Reference);
-        Scribe_Collections.Look(ref counters, "parryCounters", LookMode.Deep);
+        else if (Scribe.mode == LoadSaveMode.LoadingVars)
+        {
+            pawnsWorkingList = null;
+            countersWorkingList = null;
+        }
+
+        Scribe_Collections.Look(ref pawnsWorkingList, "parryPawns", LookMode.Reference);
+        Scribe_Collections.Look(ref countersWorkingList, "parryCounters", LookMode.Deep);
+
         if (Scribe.mode == LoadSaveMode.LoadingVars)
         {
             parryTracker.Clear();
+        }
+        else if (Scribe.mode == LoadSaveMode.ResolvingCrossRefs)
+        {
+            parryTracker.Clear();
 
-            if (pawns != null && counters != null && pawns.Count == counters.Count)
+            if (pawnsWorkingList != null && countersWorkingList != null && pawnsWorkingList.Count == countersWorkingList.Count)
             {
-                for (int i = 0; i < pawns.Count; i++)
+                for (int i = 0; i < pawnsWorkingList.Count; i++)
                 {
-                    if (pawns[i] != null)
+                    if (pawnsWorkingList[i] != null)
                     {
-                        parryTracker[pawns[i]] = counters[i];
+                        parryTracker[pawnsWorkingList[i]] = countersWorkingList[i];
                     }
-
                 }
             }
+
+            pawnsWorkingList = null;
+            countersWorkingList = null;
+        }
+        else if (Scribe.mode == LoadSaveMode.Saving)
+        {
+            pawnsWorkingList = null;
+            countersWorkingList = null;
         }
     }
 }
