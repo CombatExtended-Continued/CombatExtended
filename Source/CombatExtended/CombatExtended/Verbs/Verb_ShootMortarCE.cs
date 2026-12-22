@@ -79,13 +79,13 @@ public class Verb_ShootMortarCE : Verb_ShootCE
 
         // Check for marker
         ArtilleryMarker marker = null;
-        if (this.currentTarget.HasThing && this.currentTarget.Thing.HasAttachment(ThingDef.Named(ArtilleryMarker.MarkerDef)))
+        if (target.HasThing && target.Thing.HasAttachment(ThingDef.Named(ArtilleryMarker.MarkerDef)))
         {
-            marker = (ArtilleryMarker)this.currentTarget.Thing.GetAttachment(ThingDef.Named(ArtilleryMarker.MarkerDef));
+            marker = (ArtilleryMarker)target.Thing.GetAttachment(ThingDef.Named(ArtilleryMarker.MarkerDef));
         }
-        else if (currentTarget.Cell.InBounds(caster.Map))
+        else if (target.Cell.InBounds(caster.Map))
         {
-            marker = (ArtilleryMarker)this.currentTarget.Cell.GetFirstThing(caster.Map, ThingDef.Named(ArtilleryMarker.MarkerDef));
+            marker = (ArtilleryMarker)target.Cell.GetFirstThing(caster.Map, ThingDef.Named(ArtilleryMarker.MarkerDef));
         }
         if (marker != null)
         {
