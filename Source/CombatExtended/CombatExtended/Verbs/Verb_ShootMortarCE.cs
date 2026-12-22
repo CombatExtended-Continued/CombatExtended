@@ -133,7 +133,7 @@ public class Verb_ShootMortarCE : Verb_ShootCE
         {
             marker = (ArtilleryMarker)target.Thing.GetAttachment(ThingDef.Named(ArtilleryMarker.MarkerDef));
         }
-        else if (target.Cell.InBounds(caster.Map))
+        else if (target.Cell.InBounds(target.Map))
         {
             marker = (ArtilleryMarker)target.Cell.GetFirstThing(target.Map, ThingDef.Named(ArtilleryMarker.MarkerDef));
         }
