@@ -1,5 +1,4 @@
 ﻿using System.Collections.Generic;
-using System.Linq;
 using HarmonyLib;
 using Verse;
 using RimWorld;
@@ -27,52 +26,37 @@ internal static class Harmony_Verb_IsStillUsableBy
 [HarmonyPatch(typeof(Verb), nameof(Verb.TryCastNextBurstShot))]
 internal static class Harmony_Verb_TryCastNextBurstShot
 {
-    internal static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions, ILGenerator generator)
+    internal static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
     {
-        List<CodeInstruction> codes = instructions.ToList();
-
         FieldInfo fverbProps = AccessTools.Field(typeof(Verb), nameof(Verb.verbProps));
-        FieldInfo fticksBetweenBurstShots = AccessTools.Field(typeof(VerbProperties), nameof(VerbProperties.ticksBetweenBurstShots));
+        MethodInfo ticksBetweenBurstShots = AccessTools.PropertyGetter(typeof(Verb), nameof(Verb.TicksBetweenBurstShots));
 
         MethodInfo pnonInterruptingSelfCast = AccessTools.PropertyGetter(typeof(Verb), nameof(Verb.NonInterruptingSelfCast));
         MethodInfo pCasterPawn = AccessTools.PropertyGetter(typeof(Verb), nameof(Verb.CasterPawn));
         MethodInfo pSpawned = AccessTools.PropertyGetter(typeof(Pawn), nameof(Pawn.Spawned));
-        bool foundInjection = false;
 
-        bool ticksBetweenBurstShotsFinished = false;
+        string patch = HarmonyBase.GetClassName(MethodBase.GetCurrentMethod()?.DeclaringType);
 
-        for (int i = 0; i < codes.Count; i++)
-        {
-            if (!ticksBetweenBurstShotsFinished)
-            {
-                if (codes[i].LoadsField(fverbProps) && codes[i + 1].LoadsField(fticksBetweenBurstShots))
-                {
-                    ticksBetweenBurstShotsFinished = true;
-                    yield return new CodeInstruction(OpCodes.Call, AccessTools.Method(typeof(Harmony_Verb_TryCastNextBurstShot), nameof(GetTicksBetweenBurstShots)));
-                    i++;
-                    continue;
-                }
-            }
+        CodeMatcher matcher = new(instructions);
+        matcher
+        .Start()
+        .MatchEndForward(CodeMatch.Calls(ticksBetweenBurstShots))
+        .ThrowIfInvalid($"Combat Extended :: {patch}: Couldn't apply ticksBetweenBurstShots override")
+        .SetInstruction(CodeInstruction.Call(typeof(Harmony_Verb_TryCastNextBurstShot), nameof(GetTicksBetweenBurstShots)))
+        .MatchEndForward(CodeMatch.Calls(pnonInterruptingSelfCast), CodeMatch.Branches())
+        .ThrowIfInvalid($"Combat Extended :: {patch}: Couldn't apply riposte check");
 
-            // Check if the caster pawn is spawned before attempting to set them into cooldown stance,
-            // since the caster may be dead as a result e.g. a successful melee riposte in TryCastShot().
-            // Vanilla already performs this check if the attack connected, but not when it missed.
-            if (codes[i].Branches(out Label? blockEndLabel) && codes[i - 1].Is(OpCodes.Call, pnonInterruptingSelfCast))
-            {
-                yield return codes[i];
-                yield return new CodeInstruction(OpCodes.Ldarg_0);
-                yield return new CodeInstruction(OpCodes.Callvirt, pCasterPawn);
-                yield return new CodeInstruction(OpCodes.Callvirt, pSpawned);
-                yield return new CodeInstruction(OpCodes.Brfalse_S, blockEndLabel);
-                foundInjection = true;
-                continue;
-            }
-            yield return codes[i];
-        }
-        if (!foundInjection)
-        {
-            Log.Error($"Combat Extended :: Failed to find injection point when applying Patch: {HarmonyBase.GetClassName(MethodBase.GetCurrentMethod()?.DeclaringType)}");
-        }
+        Label blockEndLabel = (Label)matcher.Instruction.operand;
+
+        // Check if the caster pawn is spawned before attempting to set them into cooldown stance,
+        // since the caster may be dead as a result e.g. a successful melee riposte in TryCastShot().
+        // Vanilla already performs this check if the attack connected, but not when it missed.
+        return matcher.Insert(
+            new CodeInstruction(OpCodes.Ldarg_0),
+            new CodeInstruction(OpCodes.Callvirt, pCasterPawn),
+            new CodeInstruction(OpCodes.Callvirt, pSpawned),
+            new CodeInstruction(OpCodes.Brfalse_S, blockEndLabel)
+        ).InstructionEnumeration();
     }
 
     private static int GetTicksBetweenBurstShots(Verb verb)
