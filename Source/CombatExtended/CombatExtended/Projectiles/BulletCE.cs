@@ -15,6 +15,7 @@ namespace CombatExtended;
 public class BulletCE : ProjectileCE
 {
     private static RulePackDef cookOffDamageEvent = null;
+    private static readonly Bullet DummyBullet = new Bullet();
 
     public static RulePackDef CookOff => cookOffDamageEvent ??= CE_RulePackDefOf.DamageEvent_CookOff;
     private static RulePackDef shellingDamageEvent = null;
@@ -162,10 +163,10 @@ public class BulletCE : ProjectileCE
      */
     private void NotifyImpact(Thing hitThing, Map map, IntVec3 position)
     {
-        var vanillaBullet = GenerateVanillaBullet();
+        SetDummyBulletForNotification();
         BulletImpactData impactData = new BulletImpactData
         {
-            bullet = vanillaBullet,
+            bullet = DummyBullet,
             hitThing = hitThing,
             impactPosition = position
         };
@@ -176,7 +177,7 @@ public class BulletCE : ProjectileCE
             IntVec3 c = position + GenRadial.RadialPattern[i];
             if (c.InBounds(map))
             {
-                List<Thing> thingList = c.GetThingList(map);
+                List<Thing> thingList = map.thingGrid.ThingsListAt(c);
                 for (int j = 0; j < thingList.Count; j++)
                 {
                     if (thingList[j] != hitThing)
@@ -190,23 +191,26 @@ public class BulletCE : ProjectileCE
                 }
             }
         }
-        vanillaBullet.Destroy();    //remove previously created object after notifications are sent
+        ClearDummyBullet();
+
     }
 
     /* Used for creating instances of Bullet for use with Thing.Notify_BulletImpactNearby.
      * Current users are SmokepopBelt and BroadshieldPack, requiring bullet.def and bullet.Launcher.
      */
 
-    private Bullet GenerateVanillaBullet()
+    private void SetDummyBulletForNotification()
     {
-        var bullet = new Bullet
-        {
-            def = this.def,
-            intendedTarget = this.intendedTargetThing,
-        };
+        DummyBullet.def = this.def;
+        DummyBullet.launcher = launcher;
+        DummyBullet.intendedTarget = intendedTarget;
+    }
 
-        bullet.launcher = launcher;
-        return bullet;
+    private static void ClearDummyBullet()
+    {
+        DummyBullet.def = null;
+        DummyBullet.launcher = null;
+        DummyBullet.intendedTarget = null;
     }
 
 }
