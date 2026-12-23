@@ -147,6 +147,15 @@ public abstract class ProjectileCE : ThingWithComps
 
     public ThingDef equipmentDef;
     public Thing launcher;
+    /// <summary>
+    /// Faction of the launcher as of the last save. The launcher reference itself is dropped on saving once it is destroyed,
+    /// so this is the only way to tell afterwards who fired the projectile.
+    /// </summary>
+    private Faction savedLauncherFaction;
+    /// <summary>
+    /// Faction that fired this projectile, available even if the launcher no longer exists.
+    /// </summary>
+    public Faction LauncherFaction => launcher != null ? launcher.Faction : savedLauncherFaction;
     public LocalTargetInfo intendedTarget;
     public float minCollisionDistance;
     public bool canTargetSelf;
@@ -369,10 +378,15 @@ public abstract class ProjectileCE : ThingWithComps
     {
         base.ExposeData();
 
-        if (Scribe.mode == LoadSaveMode.Saving && launcher != null && launcher.Destroyed)
+        if (Scribe.mode == LoadSaveMode.Saving)
         {
-            launcher = null;
+            savedLauncherFaction = LauncherFaction;
+            if (launcher != null && launcher.Destroyed)
+            {
+                launcher = null;
+            }
         }
+        Scribe_References.Look(ref savedLauncherFaction, "launcherFaction");
         CE_Scriber.Late(this, (id) =>
         {
             Scribe_References.Look<Thing>(ref launcher, "launcher_" + id);
