@@ -1017,7 +1017,7 @@ public static class CE_Utility
     }
 
     /// <summary>
-    /// Calculates whether a line segment intercepts a radius circle. Used to get intersection points.
+    /// Calculates whether a directed line segment intercepts a radius circle. Used to determine the intersection point.
     /// https://en.wikipedia.org/wiki/Distance_from_a_point_to_a_line#Vector_formulation
     /// Cases:
     ///  1. Start is inside, not catching outbound -> false
@@ -1026,13 +1026,13 @@ public static class CE_Utility
     ///  4. Start is outside, end is inside -> true
     ///  5. Start is outside, end is outside -> is closest point inside
     /// </summary>
-    /// <param name="p1">The first point of the line segment</param>
-    /// <param name="p2">The second point of the line segment</param>
+    /// <param name="lineStart">The start point of the line segment</param>
+    /// <param name="lineEnd">The end point of the line segment</param>
     /// <param name="center">The center of the circle</param>
     /// <param name="radius">The radius of the circle</param>
     /// <param name="map">Used for debug higlight</param>
-    /// <returns><code>Vector3[] { Vector3.zero, Vector3.zero }</code> if there's no intersection, othrewise returns two intersection points</returns>
-    public static bool IntersectionPoint(Vector3 p1, Vector3 p2, Vector3 center, float radius, out Vector3[] sect, bool catchOutbound = true, bool spherical = false, Map map = null)
+    /// <returns>The expected intersection point, or null if the line doesn't intersect.</returns>
+    public static Vector3? IntersectionPoint(Vector3 lineStart, Vector3 lineEnd, Vector3 center, float radius, bool catchOutbound = true, bool spherical = false, Map map = null)
     {
 #if DEBUG
         void Message(string msg)
@@ -1047,16 +1047,15 @@ public static class CE_Utility
             map?.debugDrawer.debugCells.Clear();
             map?.debugDrawer.debugLines.Clear();
             map?.debugDrawer.DebugDrawerUpdate();
-            map?.debugDrawer.FlashLine(p1.ToIntVec3(), p2.ToIntVec3(), color: SimpleColor.Red);
+            map?.debugDrawer.FlashLine(lineStart.ToIntVec3(), lineEnd.ToIntVec3(), color: SimpleColor.Red);
         }
-        Message($"p1 = {p1}, p2 = {p2}, center = {center}, radius = {radius}");
+        Message($"p1 = {lineStart}, p2 = {lineEnd}, center = {center}, radius = {radius}");
 #endif
-        sect = new Vector3[2];
         float radSq = radius * radius;
 
         // Switch to local coords.  Our virtual center is now 0,0,0
-        Vector3 lp1 = p1 - center;
-        Vector3 lp2 = p2 - center;
+        Vector3 lp1 = lineStart - center;
+        Vector3 lp2 = lineEnd - center;
         if (!spherical)
         {
             // The shield wants to do a 2-d check, so discard the y component of our local start and end
@@ -1071,14 +1070,16 @@ public static class CE_Utility
         Vector3 displacement;
         float displacementSq;
 
-        if (lp1sq < radSq) // Case 1, 2, or 3
+        bool isOutbound = lp1sq < radSq;
+
+        if (isOutbound) // Case 1, 2, or 3
         {
             if (!catchOutbound || lp2sq < radSq) // Case 1 or 2
             {
 #if DEBUG
                 Message("Case 1 or 2");
 #endif
-                return false;
+                return null;
             }
             // Case 3
 #if DEBUG
@@ -1112,7 +1113,7 @@ public static class CE_Utility
 #if DEBUG
                     Log.Message("Endpoint is closest");
 #endif
-                    return false;
+                    return null;
                 }
                 Vector3 closestPoint = lp1 + (projectionDistance / length) * displacement;
 #if DEBUG
@@ -1120,9 +1121,14 @@ public static class CE_Utility
 #endif
                 if (closestPoint.sqrMagnitude > radSq) // closest point is still outside
                 {
-                    return false;
+                    return null;
                 }
             }
+        }
+
+        if (Mathf.Approximately(displacementSq, 0.0f))
+        {
+            return null;
         }
 
         float a = displacementSq;
@@ -1138,22 +1144,36 @@ public static class CE_Utility
         {
             Log.Error("Det < 0, but we crossed the radius of the circle");
             //  line does not intersect
-            return false;
+            return null;
         }
         // det is 0 or higher.  So the roots are -b ± √(det) / 2a
         var sqrtdet = Mathf.Sqrt(det);
         float mu1 = (-b + sqrtdet) / (2 * a);
         float mu2 = (-b - sqrtdet) / (2 * a);
-        sect[0] = new Vector3(p1.x + mu1 * displacement.x, p1.y + mu1 * displacement.y, p1.z + mu1 * displacement.z);
-        sect[1] = new Vector3(p1.x + mu2 * displacement.x, p1.y + mu2 * displacement.y, p1.z + mu2 * displacement.z);
+
+        Vector3 pos = new(lineStart.x + mu1 * displacement.x, lineStart.y + mu1 * displacement.y, lineStart.z + mu1 * displacement.z);
+        Vector3 neg = new(lineStart.x + mu2 * displacement.x, lineStart.y + mu2 * displacement.y, lineStart.z + mu2 * displacement.z);
+
+        // The correct intersection point will be the one closer to the line's start, unless the segment starts inside the circle.
+        Vector3 sect;
+        if (
+            (isOutbound && (lineEnd - pos).sqrMagnitude < (lineEnd - neg).sqrMagnitude) ||
+            (!isOutbound && (lineStart - pos).sqrMagnitude < (lineStart - neg).sqrMagnitude)
+        )
+        {
+            sect = pos;
+        }
+        else
+        {
+            sect = neg;
+        }
 #if DEBUG
         if (Controller.settings.DebugDrawInterceptChecks)
         {
-            map?.debugDrawer.FlashCell(sect[0].ToIntVec3(), 1, "0");
-            map?.debugDrawer.FlashCell(sect[1].ToIntVec3(), 1, "1");
+            map?.debugDrawer.FlashCell(sect.ToIntVec3(), 1, "0");
         }
 #endif
-        return true;
+        return sect;
     }
 
     /// <summary>
