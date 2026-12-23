@@ -124,6 +124,9 @@ Archotech+ (Continued)  |
 Arasaka Corporation	|
 Argonians of Blackmarsh (Continued) |
 Arrow Please (Continued)    |
+Arsenal - Orbital Security    |
+Arsenal - The Juggernaut    |
+Arsenal - The New Republic    |
 Asimov  |
 Aspero Race |
 Astoriel Legacy |
@@ -250,6 +253,7 @@ Erin's Viera    |
 Erin's Wildlife |
 ESCP - Spriggan   |
 ESCP - Trolls   |
+Eventide Warcasket |
 EvolvedOrgansRedux |
 Exotic Arsenal |
 Expanded Materials - Metals |
@@ -259,6 +263,7 @@ Expanded Prosthetics and Organ Engineering (EPOE) - Forked	|
 EPOE-Forked: Royalty DLC expansion	|
 Expanded Woodworking (Forked)   |
 Extended Storage	|
+Faction - Elves |
 Faction: Mafia  |
 Fallout New Vegas - Elite Riot Gear |
 Fallout: Vault 111 Starter Pack |
@@ -325,6 +330,7 @@ Halo - Rimworld Auxiliary Combat Armory	|
 HALO: UNSC Armoury |
 Halo UNSC Weapon Pack	|
 Heavy Melee Weapons |
+Heavy Truck |
 Heyra the Horned    |
 High Caliber	|
 High Tech Laboratory Facilities	|
@@ -334,7 +340,7 @@ Hunter Mechanoid |
 Huscarl - Power Armor   |
 Hyena (Continued) |
 Idhale Race	|
-Impact Weaponry	|
+Impact Weaponry - Reloaded	|
 Imperial Arsenal: Royal Warcasket 	|
 Imperial Attires 	|
 Individuality 	|
@@ -382,6 +388,7 @@ Martens - Nature's Most Adorable Assassins  |
 Mechadroids |
 Mechanized Armor Set    |
 Mechanitor Balance Tweaks      |
+[sbz] Mechanoid Bench   |
 Mechanoid Bench 2   |
 Mechanoid Bench 3   |
 Mechanoids Extraordinaire	|
@@ -412,6 +419,7 @@ Miho, the Celestial Fox  |
 Mincho, The Mint Choco Slime ~ HAR ver. |
 MiningCo. MiningHelmet	|
 MiningCo. Spaceship	|
+Minipack: Vanilla Miscs Items	|
 Misc. Core	|
 Misc. MAI |
 Misc. Robots	|
@@ -421,6 +429,7 @@ Moa |
 Molong Xenotype |
 Moonjelly Race  |
 More Archotech Garbage Continued  |
+More Archotech Implants |
 More Armory! Midworld Arms Pack  |
 More Consumables And Mutagens Reworked |
 More Mechanoids	|
@@ -473,6 +482,7 @@ Outland - Core    |
 Outland - Eastborn Empire    |
 Outland - Motz Coalition  |
 Outland - Redburn Pact  |
+Outland - Vathun Nobles |
 Palm Cats   |
 Pandora: Frontier Remake |
 Paniel the Automata |
@@ -492,6 +502,7 @@ pphhyy Sanguinary Animals   |
 Prestige Specialist Armours	|
 Prestige Vacsuit Set    |
 Progression Education    |
+Progression: Waste |
 Primitive Core |
 Primitive Workbenches |
 Project RimFactory - Materials |
@@ -517,6 +528,7 @@ ReBuild - Doors and Corners |
 Red Army (Continued) |
 Redcoat Apparel	|
 Recon Mechanoid |
+ReGrowth: Boiling |
 ReGrowth: Core |
 ReGrowth: Extinct Animals |
 ReGrowth: Wastelands |
@@ -541,6 +553,7 @@ Rimefeller	|
 Rim-Elves   |
 Rim-Gnoblins	|
 Rim-Hivers!	|
+Rim-Hivers! - Biotech |
 Rim Flood	|
 Rim-Robots_	|
 Rim-Shek	|
@@ -556,9 +569,11 @@ Rimsenal - Core |
 Rimsenal - Enhanced Vanilla |
 Rimsenal - Federation Faction Pack |
 Rimsenal - Feral Faction Pack |
+Rimsenal - Plants Pack |
 Rimsenal - Security Pack |
 Rimsenal - Spacer Faction Pack  |
 Rimsenal Xenotype Pack - Askbarn    |
+Rimsenal Xenotype Pack - Dioktri  |
 Rimsenal Xenotype Pack - Harana |
 Rimsenal Xenotype Pack - Zohar  |
 RimTraits - General Traits  |
@@ -586,6 +601,7 @@ SCP - Clothing Only	|
 Seraphim Xenotype Reborn<    |
 Seren, from Stardust    |
 Sergals, Gnolls, Lions and Frogs	|
+Service Weapon (Continued) |
 Seventh Seraph  |
 Shambler Variants  |
 Silkiera Race	|
@@ -615,6 +631,7 @@ Textiles+ (continued)   |
 Tiered Mechs    |
 The Corporation - Mort's Factions   |
 The Cosmic Odyssey - Blessings of the Machine God   |
+The Thrumbo Horn Weapons   |
 The Mantodean insectoid race	|
 The Profaned	|
 The REAL flamberg	|
@@ -673,6 +690,8 @@ Vanilla Furniture Expanded - Production	|
 Vanilla Furniture Expanded -  Security |
 Vanilla Furniture Expanded -  Factory |
 Vanilla Genetics Expanded   |
+Vanilla Gravship Expanded - Chapter 1  |
+Vanilla Gravship Expanded - Chapter 2  |
 Vanilla Ideology Expanded - Dryads  |
 Vanilla Ideology Expanded - Hats and Rags |
 Vanilla Ideology Expanded - Memes and Structures    |
@@ -686,6 +705,7 @@ Vanilla Quests Expanded - Ancients  |
 Vanilla Quests Expanded - Cryptoforge  |
 Vanilla Quests Expanded - Deadlife  |
 Vanilla Quests Expanded - Drone Factory  |
+Vanilla Quests Expanded - The Generator |
 Vanilla Races Expanded - Android  |
 Vanilla Races Expanded - Archon |
 Vanilla Races Expanded - Fungoid |

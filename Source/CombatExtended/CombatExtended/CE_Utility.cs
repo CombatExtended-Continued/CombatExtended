@@ -12,6 +12,7 @@ using Verse;
 using Verse.AI;
 using Random = UnityEngine.Random;
 namespace CombatExtended;
+
 public static class CE_Utility
 {
     #region Camera
@@ -701,6 +702,23 @@ public static class CE_Utility
             return;
         }
 
+        float baseDuration = shootVerb.verbProps.burstShotCount > 1
+            ? shootVerb.verbProps.ticksBetweenBurstShots
+            : weaponDef.GetStatValueDef(StatDefOf.RangedWeapon_Cooldown) * 20f;
+        // Very short bursts disable the animation even if the weapon extends its recoil duration.
+        if (baseDuration < 2)
+        {
+            return;
+        }
+
+        var recoilAdjustExtension = weaponDef.GetModExtension<GunDrawExtension>();
+        float duration = recoilAdjustExtension?.recoilTick > 0 ? recoilAdjustExtension.recoilTick : baseDuration;
+        int elapsedTicks = Find.TickManager.TicksGame - shootVerb.LastShotTick;
+        if (elapsedTicks >= duration)
+        {
+            return;
+        }
+
         float recoil = 0f;
         if (shootVerb is Verb_LaunchProjectileCE verbCE)
         {
@@ -711,25 +729,15 @@ public static class CE_Utility
             recoil = ((VerbPropertiesCE)shootVerb.verbProps).recoilAmount;
         }
 
-        float recoilRelaxation = shootVerb.verbProps.burstShotCount > 1 ? shootVerb.verbProps.ticksBetweenBurstShots : weaponDef.GetStatValueDef(StatDefOf.RangedWeapon_Cooldown) * 20f;
-
-        recoil = Math.Min(recoil * recoil, 20) * RecoilMagicNumber * Mathf.Clamp((float)Math.Log10(recoilRelaxation), 0.1f, 10);
-
-        //Prevents recoil for something with absurd ROF, it's too fast for any meaningful recoil animation
-        if (recoilRelaxation < 2)
-        {
-            return;
-        }
+        recoil = Math.Min(recoil * recoil, 20) * RecoilMagicNumber * Mathf.Clamp((float)Math.Log10(baseDuration), 0.1f, 10);
 
         Rand.PushState(shootVerb.LastShotTick);
         try
         {
             float muzzleJumpModifier = 10 * (float)Math.Log10(recoil) + 3;
-            GunDrawExtension recoilAdjustExtension = weaponDef.GetModExtension<GunDrawExtension>();
             if (recoilAdjustExtension != null)
             {
                 recoil *= recoilAdjustExtension.recoilModifier;
-                recoilRelaxation = recoilAdjustExtension.recoilTick > 0 ? recoilAdjustExtension.recoilTick : recoilRelaxation;
                 recoil = recoilAdjustExtension.recoilScale > 0 ? recoilAdjustExtension.recoilScale : recoil;
                 muzzleJumpModifier *= recoilAdjustExtension.muzzleJumpModifier > 0 ? recoilAdjustExtension.muzzleJumpModifier : 1;
             }
@@ -753,16 +761,11 @@ public static class CE_Utility
                 }
             }
 
-            int num = Find.TickManager.TicksGame - shootVerb.LastShotTick;
-            if (num < recoilRelaxation)
-            {
-                float num2 = Mathf.Clamp01(num / recoilRelaxation);
-                float num3 = Mathf.Lerp(recoil, 0f, num2);
-                drawOffset = new Vector3(0f, 0f, 0f - RecoilCurveAxisY.Evaluate(num2)) * num3;
-                angleOffset = (handheld ? -1 : Rand.Sign) * RecoilCurveRotation.Evaluate(num2) * num3 * MuzzleRiseMagicNumber * muzzleJumpModifier;
-                drawOffset = drawOffset.RotatedBy(aimAngle);
-                aimAngle += angleOffset;
-            }
+            float progress = Mathf.Clamp01(elapsedTicks / duration);
+            float remainingRecoil = Mathf.Lerp(recoil, 0f, progress);
+            drawOffset = new Vector3(0f, 0f, -RecoilCurveAxisY.Evaluate(progress)) * remainingRecoil;
+            angleOffset = (handheld ? -1 : Rand.Sign) * RecoilCurveRotation.Evaluate(progress) * remainingRecoil * MuzzleRiseMagicNumber * muzzleJumpModifier;
+            drawOffset = drawOffset.RotatedBy(aimAngle);
         }
         finally
         {
@@ -1608,8 +1611,9 @@ public static class CE_Utility
     }
 
     /// <summary>
-    /// Entry point for projectile launches from vehicle turrets in Vehicle Framework.
+    /// Old LaunchProjectileCE overload for backwards compatibility
     /// </summary>
+    [Obsolete("Use LaunchProjectileCE_New with an explicit effectiveRange; this overload is retained for backwards compatibility.", false)]
     public static object LaunchProjectileCE(ThingDef projectileDef,
                                             ThingDef _ammoDef,
                                             Def _ammosetDef,
@@ -1620,6 +1624,27 @@ public static class CE_Utility
                                             float shotRotation,
                                             float shotHeight,
                                             float shotSpeed)
+    {
+        // forward to LaunchProjectileCE_New
+        return LaunchProjectileCE_New(projectileDef, _ammoDef, _ammosetDef, origin, target, launcher,
+            shotAngle, shotRotation, shotHeight, shotSpeed, 1000f);
+    }
+
+    /// <summary>
+    /// Range-aware variant of LaunchProjectileCE. effectiveRange is the weapon/turret's effective
+    /// range, forwarded to ProjectileCE.RayCast.
+    /// </summary>
+    public static object LaunchProjectileCE_New(ThingDef projectileDef,
+                                            ThingDef _ammoDef,
+                                            Def _ammosetDef,
+                                            Vector2 origin,
+                                            LocalTargetInfo target,
+                                            Pawn launcher,
+                                            float shotAngle,
+                                            float shotRotation,
+                                            float shotHeight,
+                                            float shotSpeed,
+                                            float effectiveRange)
     {
         if (_ammoDef is AmmoDef ammoDef && _ammosetDef is AmmoSetDef ammosetDef)
         {
@@ -1657,12 +1682,6 @@ public static class CE_Utility
         bool instant = false;
         float spreadDegrees = 0;
         float aperatureSize = 0.03f;
-        // Hard coded as a super high max range - TODO: change in 1.6 to pass the range from the turret to this function.
-        // Should also update ProjectileCE.RayCast to not need a VerbPropertiesCE input just a float for range (Since thats all its used for).
-        VerbPropertiesCE verbPropsRange = new VerbPropertiesCE
-        {
-            range = 1000
-        };
         if (pprop != null)
         {
             instant = pprop.isInstant;
@@ -1671,7 +1690,7 @@ public static class CE_Utility
         {
             projectile.RayCast(
                 launcher,
-                verbPropsRange,
+                null,
                 origin,
                 shotAngle,
                 shotRotation,
@@ -1679,7 +1698,8 @@ public static class CE_Utility
                 shotSpeed,
                 spreadDegrees,
                 aperatureSize,
-                launcher);
+                launcher,
+                effectiveRange: effectiveRange);
         }
         else
         {
