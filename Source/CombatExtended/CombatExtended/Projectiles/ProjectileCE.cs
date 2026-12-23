@@ -428,14 +428,17 @@ public abstract class ProjectileCE : ThingWithComps
         Scribe_Values.Look(ref LastPos, "lastPosition");
         Scribe_Values.Look(ref FlightTicks, "flightTicks");
         Scribe_Values.Look(ref OriginIV3, "originIV3", new IntVec3(this.origin));
+        // Gravity is not saved, but has to be known at this point as the default destination depends on it.
+        if (Scribe.mode == LoadSaveMode.LoadingVars)
+        {
+            GravityPerHeight = this.Props.GravityPerHeight;
+            GravityPerWidth = this.Props.GravityPerWidth;
+        }
         Scribe_Values.Look(ref Destination, "destination", this.origin + Vector2.up.RotatedBy(shotRotation) * DistanceTraveled);
         Scribe_Values.Look(ref intendedTargetHeight, nameof(intendedTargetHeight), 0f);
         // To insure saves don't get affected..
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
-
-            GravityPerHeight = this.Props.GravityPerHeight;
-            GravityPerWidth = this.Props.GravityPerWidth;
             if (homingAcceleration > 0f)
             {
                 forcedTrajectoryWorker = HomingBulletTrajectoryWorker.Instance;
