@@ -107,26 +107,18 @@
 
 	<!-- ================== Projectiles ================== -->
 
-	<ThingDef Class="CombatExtended.Lasers.LaserBeamDefCE" ParentName="LaserBulletPurple">
+	<ThingDef Class="CombatExtended.Lasers.LaserBeamDefCE" ParentName="BaseLaserBullet">
 		<defName>Bullet_TEPowerCore_KE</defName>
-		<label>TE energy blast (KE)</label>
-		<graphicData>
-			<texPath>Things/Projectile/ImpactL</texPath>
-			<graphicClass>Graphic_Single</graphicClass>
-		</graphicData>
+		<label>torsion beam pulse</label>
+		<textures>
+			<li>Things/Mote/HarrowerBeam</li>
+		</textures>
 		<projectile Class="CombatExtended.ProjectilePropertiesCE">
-			<damageDef>KineticImpact</damageDef>
+			<damageDef>Rimsenal_HarrowerBeamDamage</damageDef>
 			<dropsCasings>false</dropsCasings>
-			<damageAmountBase>20</damageAmountBase>
-			<armorPenetrationBlunt>4000</armorPenetrationBlunt>
+			<damageAmountBase>5</damageAmountBase>
+			<armorPenetrationBlunt>200</armorPenetrationBlunt>
 		</projectile>
-		<comps>
-			<li Class="CombatExtended.CompProperties_ExplosiveCE">
-				<explosiveDamageType>KineticImpact</explosiveDamageType>
-				<explosiveRadius>0.5</explosiveRadius>
-				<applyDamageToExplosionCellsNeighbors>false</applyDamageToExplosionCellsNeighbors>
-			</li>
-		</comps>
 	</ThingDef>
 
 	<!-- ==================== TE Power Charge ========================== -->

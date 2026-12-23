@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<!-- ========== Hyperffid body ========== -->
+	<!-- Natural armor requires the CoveredByNaturalArmor group. -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/BodyDef[defName="Rimsenal_HyperffidBody"]/corePart/groups</xpath>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>Defs/BodyDef[defName="Rimsenal_HyperffidBody"]/corePart</xpath>
+			<value>
+				<groups>
+					<li>CoveredByNaturalArmor</li>
+				</groups>
+			</value>
+		</nomatch>
+		<match Class="PatchOperationAdd">
+			<xpath>Defs/BodyDef[defName="Rimsenal_HyperffidBody"]/corePart/groups</xpath>
+			<value>
+				<li>CoveredByNaturalArmor</li>
+			</value>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/BodyDef[defName="Rimsenal_HyperffidBody"]/corePart/parts/li[def="Rimsenal_HyperffidUpperStalk"]/groups</xpath>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>Defs/BodyDef[defName="Rimsenal_HyperffidBody"]/corePart/parts/li[def="Rimsenal_HyperffidUpperStalk"]</xpath>
+			<value>
+				<groups>
+					<li>CoveredByNaturalArmor</li>
+				</groups>
+			</value>
+		</nomatch>
+		<match Class="PatchOperationAdd">
+			<xpath>Defs/BodyDef[defName="Rimsenal_HyperffidBody"]/corePart/parts/li[def="Rimsenal_HyperffidUpperStalk"]/groups</xpath>
+			<value>
+				<li>CoveredByNaturalArmor</li>
+			</value>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/BodyDef[defName="Rimsenal_HyperffidBody"]/corePart/parts/li[def="Rimsenal_HyperffidRoot"]/groups</xpath>
+		<value>
+			<li>CoveredByNaturalArmor</li>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/BodyDef[defName="Rimsenal_HyperffidBody"]/corePart/parts/li[def="Rimsenal_HyperffidUpperStalk"]/parts/li[def="Rimsenal_HyperffidTentacle"]/groups</xpath>
+		<value>
+			<li>CoveredByNaturalArmor</li>
+		</value>
+	</Operation>
+
+</Patch>
