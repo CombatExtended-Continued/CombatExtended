@@ -1,6 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Patch>
 
+	<!-- Rapier -->
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[defName="HBX_Rapier"]/statBases</xpath>
+		<value>
+			<Bulk>6</Bulk>
+			<MeleeCounterParryBonus>0.6</MeleeCounterParryBonus>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[defName="HBX_Rapier"]</xpath>
+		<value>
+			<equippedStatOffsets>
+				<MeleeCritChance>2.50</MeleeCritChance>
+				<MeleeParryChance>1</MeleeParryChance>
+				<MeleeDodgeChance>0.50</MeleeDodgeChance>
+			</equippedStatOffsets>
+		</value>
+	</Operation>
+
 	<Operation Class="PatchOperationReplace">
 		<xpath>Defs/ThingDef[defName="HBX_Rapier"]/tools</xpath>
 		<value>
@@ -11,9 +31,9 @@
 						<li>Poke</li>
 					</capacities>
 					<power>4</power>
-					<cooldownTime>1.0</cooldownTime>
-					<chanceFactor>0.10</chanceFactor>
-					<armorPenetrationBlunt>1.125</armorPenetrationBlunt>
+					<cooldownTime>2</cooldownTime>
+					<chanceFactor>0.05</chanceFactor>
+					<armorPenetrationBlunt>0.9</armorPenetrationBlunt>
 					<linkedBodyPartsGroup>Handle</linkedBodyPartsGroup>
 				</li>
 				<li Class="CombatExtended.ToolCE">
@@ -21,10 +41,11 @@
 					<capacities>
 						<li>Stab</li>
 					</capacities>
-					<power>11</power>
-					<cooldownTime>1.0</cooldownTime>
-					<armorPenetrationBlunt>1.125</armorPenetrationBlunt>
-					<armorPenetrationSharp>2.25</armorPenetrationSharp>
+					<power>14</power>
+					<cooldownTime>1.25</cooldownTime>
+					<chanceFactor>0.85</chanceFactor>
+					<armorPenetrationBlunt>2.3</armorPenetrationBlunt>
+					<armorPenetrationSharp>2.5</armorPenetrationSharp>
 					<linkedBodyPartsGroup>Point</linkedBodyPartsGroup>
 				</li>
 				<li Class="CombatExtended.ToolCE">
@@ -32,30 +53,14 @@
 					<capacities>
 						<li>Cut</li>
 					</capacities>
-					<power>35</power>
-					<cooldownTime>1.05</cooldownTime>
-					<armorPenetrationBlunt>2.42</armorPenetrationBlunt>
-					<armorPenetrationSharp>0.54</armorPenetrationSharp>
+					<power>14</power>
+					<cooldownTime>1.46</cooldownTime>
+					<chanceFactor>0.10</chanceFactor>
+					<armorPenetrationBlunt>1.5</armorPenetrationBlunt>
+					<armorPenetrationSharp>0.68</armorPenetrationSharp>
 					<linkedBodyPartsGroup>Edge</linkedBodyPartsGroup>
 				</li>
 			</tools>
-		</value>
-	</Operation>
-
-	<Operation Class="PatchOperationAdd">
-		<xpath>Defs/ThingDef[defName="HBX_Rapier"]/statBases</xpath>
-		<value>
-			<Bulk>8</Bulk>
-			<MeleeCounterParryBonus>1.6</MeleeCounterParryBonus>
-		</value>
-	</Operation>
-
-	<Operation Class="PatchOperationReplace">
-		<xpath>Defs/ThingDef[defName="HBX_Rapier"]/equippedStatOffsets/MeleeDodgeChance</xpath>
-		<value>
-			<MeleeCritChance>2.0</MeleeCritChance>
-			<MeleeParryChance>1.2</MeleeParryChance>
-			<MeleeDodgeChance>0.4</MeleeDodgeChance>
 		</value>
 	</Operation>
 
