@@ -307,7 +307,6 @@ Glitter Tech	|
 Glitter Weaponry	|
 Gloomy Dragonian Race	|
 Goji's Fantasy Race: Merren	|
-Goliann Xenotype	|
 GouRIMet	|
 Gravship Captain Set    |
 GREG	|
