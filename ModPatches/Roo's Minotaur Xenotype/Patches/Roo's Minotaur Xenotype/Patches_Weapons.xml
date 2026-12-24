@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Patch>
 
+	<!--===== Genes =====-->
+
 	<Operation Class="PatchOperationReplace">
 		<xpath>Defs/GeneDef[defName="RBM_UnguligradeLegs"]/statOffsets/MeleeDodgeChance</xpath>
 		<value>
@@ -19,274 +21,9 @@
 		</value>
 	</Operation>
 
-	<Operation Class="PatchOperationAddModExtension">
-		<xpath>Defs/PawnKindDef[defName="RBM_MinotaurGuardianHigh"]</xpath>
-		<value>
-			<li Class="CombatExtended.LoadoutPropertiesExtension">
-				<primaryMagazineCount>
-					<min>3</min>
-					<max>5</max>
-				</primaryMagazineCount>
-				<shieldMoney>
-					<min>1300</min>
-					<max>1800</max>
-				</shieldMoney>
-				<shieldTags>
-					<li>OutlanderShield</li>
-				</shieldTags>
-				<shieldChance>0.5</shieldChance>
-				<sidearms>
-					<li>
-						<sidearmMoney>
-							<min>400</min>
-							<max>800</max>
-						</sidearmMoney>
-						<weaponTags>
-							<li>CE_Sidearm_Melee</li>
-						</weaponTags>
-					</li>
-					<li>
-						<generateChance>0.4</generateChance>
-						<sidearmMoney>
-							<min>10</min>
-							<max>100</max>
-						</sidearmMoney>
-						<weaponTags>
-							<li>GrenadeSmoke</li>
-						</weaponTags>
-						<magazineCount>
-							<min>0</min>
-							<max>1</max>
-						</magazineCount>
-					</li>
-					<li>
-						<generateChance>0.125</generateChance>
-						<sidearmMoney>
-							<min>80</min>
-							<max>160</max>
-						</sidearmMoney>
-						<weaponTags>
-							<li>CE_FlareLauncher</li>
-						</weaponTags>
-						<magazineCount>
-							<min>5</min>
-							<max>7</max>
-						</magazineCount>
-					</li>
-				</sidearms>
-			</li>
-		</value>
-	</Operation>
+	<!--===== Weapons =====-->
 
-	<Operation Class="PatchOperationAddModExtension">
-		<xpath>Defs/PawnKindDef[defName="RBM_MinotaurGuardianLow"]</xpath>
-		<value>
-			<li Class="CombatExtended.LoadoutPropertiesExtension">
-				<primaryMagazineCount>
-					<min>3</min>
-					<max>5</max>
-				</primaryMagazineCount>
-				<shieldMoney>
-					<min>1000</min>
-					<max>1600</max>
-				</shieldMoney>
-				<shieldTags>
-					<li>OutlanderShield</li>
-				</shieldTags>
-				<shieldChance>0.9</shieldChance>
-				<sidearms>
-					<li>
-						<sidearmMoney>
-							<min>400</min>
-							<max>800</max>
-						</sidearmMoney>
-						<weaponTags>
-							<li>CE_Sidearm_Melee</li>
-						</weaponTags>
-					</li>
-					<li>
-						<generateChance>0.1</generateChance>
-						<sidearmMoney>
-							<min>80</min>
-							<max>160</max>
-						</sidearmMoney>
-						<weaponTags>
-							<li>CE_FlareLauncher</li>
-						</weaponTags>
-						<magazineCount>
-							<min>1</min>
-							<max>3</max>
-						</magazineCount>
-					</li>
-					<li>
-						<generateChance>0.5</generateChance>
-						<sidearmMoney>
-							<min>160</min>
-							<max>320</max>
-						</sidearmMoney>
-						<weaponTags>
-							<li>GrenadeDestructive</li>
-						</weaponTags>
-						<magazineCount>
-							<min>0</min>
-							<max>2</max>
-						</magazineCount>
-					</li>
-					<li>
-						<generateChance>0.5</generateChance>
-						<sidearmMoney>
-							<min>160</min>
-							<max>320</max>
-						</sidearmMoney>
-						<weaponTags>
-							<li>CE_GrenadeFlashbang</li>
-							<li>GrenadeSmoke</li>
-						</weaponTags>
-						<magazineCount>
-							<min>0</min>
-							<max>1</max>
-						</magazineCount>
-					</li>
-				</sidearms>
-			</li>
-		</value>
-	</Operation>
-
-	<Operation Class="PatchOperationAddModExtension">
-		<xpath>Defs/PawnKindDef[defName="RBM_MinotaurFeral"]</xpath>
-		<value>
-			<li Class="CombatExtended.LoadoutPropertiesExtension">
-				<shieldMoney>
-					<min>120</min>
-					<max>160</max>
-				</shieldMoney>
-				<shieldTags>
-					<li>TribalShield</li>
-				</shieldTags>
-				<shieldChance>0.9</shieldChance>
-			</li>
-		</value>
-	</Operation>
-
-	<Operation Class="PatchOperationAddModExtension">
-		<xpath>Defs/PawnKindDef[defName="RBM_MinotaurMarauder"]</xpath>
-		<value>
-			<li Class="CombatExtended.LoadoutPropertiesExtension">
-				<primaryMagazineCount>
-					<min>2</min>
-					<max>3</max>
-				</primaryMagazineCount>
-				<sidearms>
-					<li>
-						<generateChance>0.5</generateChance>
-						<sidearmMoney>
-							<min>10</min>
-							<max>100</max>
-						</sidearmMoney>
-						<weaponTags>
-							<li>CE_Sidearm_Melee</li>
-						</weaponTags>
-					</li>
-					<li>
-						<generateChance>0.15</generateChance>
-						<sidearmMoney>
-							<min>80</min>
-							<max>160</max>
-						</sidearmMoney>
-						<weaponTags>
-							<li>CE_FlareLauncher</li>
-						</weaponTags>
-						<magazineCount>
-							<min>2</min>
-							<max>5</max>
-						</magazineCount>
-					</li>
-					<li>
-						<generateChance>0.1</generateChance>
-						<sidearmMoney>
-							<min>80</min>
-							<max>160</max>
-						</sidearmMoney>
-						<weaponTags>
-							<li>CE_GrenadeFlashbang</li>
-							<li>GrenadeSmoke</li>
-							<li>GrenadeDestructive</li>
-						</weaponTags>
-						<magazineCount>
-							<min>0</min>
-							<max>0</max>
-						</magazineCount>
-					</li>
-				</sidearms>
-			</li>
-		</value>
-	</Operation>
-
-	<Operation Class="PatchOperationAddModExtension">
-		<xpath>Defs/PawnKindDef[defName="RBM_MinotaurFighter"]</xpath>
-		<value>
-			<li Class="CombatExtended.LoadoutPropertiesExtension">
-				<primaryMagazineCount>
-					<min>2</min>
-					<max>4</max>
-				</primaryMagazineCount>
-				<shieldMoney>
-					<min>200</min>
-					<max>600</max>
-				</shieldMoney>
-				<shieldTags>
-					<li>OutlanderShield</li>
-				</shieldTags>
-				<shieldChance>0.8</shieldChance>
-				<minAmmoCount>20</minAmmoCount>
-				<sidearms>
-					<li>
-						<generateChance>0.5</generateChance>
-						<sidearmMoney>
-							<min>20</min>
-							<max>120</max>
-						</sidearmMoney>
-						<weaponTags>
-							<li>CE_Sidearm_Melee</li>
-						</weaponTags>
-					</li>
-					<li>
-						<generateChance>0.1</generateChance>
-						<sidearmMoney>
-							<min>80</min>
-							<max>160</max>
-						</sidearmMoney>
-						<weaponTags>
-							<li>CE_FlareLauncher</li>
-						</weaponTags>
-						<magazineCount>
-							<min>1</min>
-							<max>3</max>
-						</magazineCount>
-					</li>
-					<li>
-						<generateChance>0.1</generateChance>
-						<sidearmMoney>
-							<min>80</min>
-							<max>160</max>
-						</sidearmMoney>
-						<weaponTags>
-							<li>CE_GrenadeFlashbang</li>
-							<li>GrenadeSmoke</li>
-							<li>GrenadeDestructive</li>
-						</weaponTags>
-						<magazineCount>
-							<min>0</min>
-							<max>1</max>
-						</magazineCount>
-					</li>
-				</sidearms>
-			</li>
-		</value>
-	</Operation>
-
-	<!-- Weapons -->
-
+	<!-- Epsilon Axe -->
 	<Operation Class="PatchOperationReplace">
 		<xpath>Defs/ThingDef[defName="RBME_EpsilonAxe"]/equippedStatOffsets/MeleeHitChance</xpath>
 		<value>
@@ -342,6 +79,7 @@
 		</value>
 	</Operation>
 
+	<!-- Bullslinger -->
 	<Operation Class="CombatExtended.PatchOperationMakeGunCECompatible">
 		<defName>RBM_Bullslinger</defName>
 		<statBases>
@@ -384,6 +122,7 @@
 		</value>
 	</Operation>
 
+	<!-- Taurail Gun -->
 	<Operation Class="CombatExtended.PatchOperationMakeGunCECompatible">
 		<defName>RBM_TaurailGun</defName>
 		<statBases>
@@ -443,6 +182,7 @@
 		</value>
 	</Operation>
 
+	<!-- Labrys -->
 	<Operation Class="PatchOperationReplace">
 		<xpath>Defs/ThingDef[defName="RBM_Labrys"]/equippedStatOffsets/MeleeHitChance</xpath>
 		<value>
@@ -497,6 +237,7 @@
 		</value>
 	</Operation>
 
+	<!-- Damocles -->
 	<Operation Class="PatchOperationReplace">
 		<xpath>Defs/ThingDef[defName="RBM_Damocles"]/tools</xpath>
 		<value>
@@ -573,6 +314,7 @@
 		</value>
 	</Operation>
 
+	<!-- Oxenammer -->
 	<Operation Class="PatchOperationReplace">
 		<xpath>Defs/ThingDef[defName="RBM_Oxenammer"]/tools</xpath>
 		<value>
@@ -625,6 +367,7 @@
 		</value>
 	</Operation>
 
+	<!-- Tunbell -->
 	<Operation Class="PatchOperationReplace">
 		<xpath>Defs/ThingDef[defName="RBM_Tunbell"]/tools</xpath>
 		<value>
@@ -677,6 +420,7 @@
 		</value>
 	</Operation>
 
+	<!-- Midaspear -->
 	<Operation Class="PatchOperationReplace">
 		<xpath>Defs/ThingDef[defName="RBM_Midaspear"]/tools</xpath>
 		<value>
