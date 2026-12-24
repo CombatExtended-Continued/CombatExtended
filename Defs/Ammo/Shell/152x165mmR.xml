@@ -2,8 +2,8 @@
 <Defs>
 
 	<ThingCategoryDef>
-		<defName>Ammo152mmM81CannonShell</defName>
-		<label>152mm cannon shell (M81)</label>
+		<defName>Ammo152x165mmRCannonShell</defName>
+		<label>152x165mmR cannon shell (M81)</label>
 		<parent>AmmoShells</parent>
 		<iconPath>UI/Icons/ThingCategories/CaliberCannon</iconPath>
 	</ThingCategoryDef>
@@ -11,22 +11,22 @@
 	<!-- ==================== AmmoSet ========================== -->
 
 	<CombatExtended.AmmoSetDef>
-		<defName>AmmoSet_152mmM81CannonShell</defName>
-		<label>152mm cannon shells (M81)</label>
+		<defName>AmmoSet_152x165mmRCannonShell</defName>
+		<label>152x165mmR cannon shells</label>
 		<ammoTypes>
-			<Ammo_152mmM81CannonShell_HEAT>Bullet_152mmM81CannonShell_HEAT</Ammo_152mmM81CannonShell_HEAT>
-			<Ammo_152mmM81CannonShell_Shillelagh_HEAT>Bullet_152mmM81CannonShell_Shillelagh_HEAT</Ammo_152mmM81CannonShell_Shillelagh_HEAT>
-			<Ammo_152mmM81CannonShell_HE>Bullet_152mmM81CannonShell_HE</Ammo_152mmM81CannonShell_HE>
+			<Ammo_152x165mmRCannonShell_HEAT>Bullet_152x165mmRCannonShell_HEAT</Ammo_152x165mmRCannonShell_HEAT>
+			<Ammo_Shillelagh_HEAT>Bullet_Shillelagh_HEAT</Ammo_Shillelagh_HEAT>
+			<Ammo_152x165mmRCannonShell_HE>Bullet_152x165mmRCannonShell_HE</Ammo_152x165mmRCannonShell_HE>
 		</ammoTypes>
 		<similarTo>AmmoSet_HeavyCannon</similarTo>
 	</CombatExtended.AmmoSetDef>
 
 	<!-- ==================== Ammo ========================== -->
 
-	<ThingDef Class="CombatExtended.AmmoDef" Name="152mmM81CannonShellBase" ParentName="HeavyAmmoBase" Abstract="True">
-		<description>Large cannon shells, typically used by 152mm M81 tank guns.</description>
+	<ThingDef Class="CombatExtended.AmmoDef" Name="152x165mmRCannonShellBase" ParentName="HeavyAmmoBase" Abstract="True">
+		<description>Large cannon shells, typically used by 152mm M81 tank gun.</description>
 		<thingCategories>
-			<li>Ammo152mmM81CannonShells</li>
+			<li>Ammo152x165mmRCannonShells</li>
 		</thingCategories>
 		<stackLimit>25</stackLimit>
 		<tradeTags>
@@ -36,26 +36,26 @@
 		<statBases>
 			<MaxHitPoints>250</MaxHitPoints>
 			<Mass>22.6</Mass>
-			<Bulk>37.34</Bulk>
+			<Bulk>45.61</Bulk>
 		</statBases>
 		<cookOffFlashScale>35</cookOffFlashScale>
 		<cookOffSound>MortarBomb_Explode</cookOffSound>
 	</ThingDef>
 
-	<ThingDef Class="CombatExtended.AmmoDef" ParentName="152mmM81CannonShellBase">
-		<defName>Ammo_152mmM81CannonShell_HEAT</defName>
-		<label>152mm cannon shell (M81) (HEAT)</label>
+	<ThingDef Class="CombatExtended.AmmoDef" ParentName="152x165mmRCannonShellBase">
+		<defName>Ammo_152x165mmRCannonShell_HEAT</defName>
+		<label>152x165mmR cannon shell (HEAT)</label>
 		<graphicData>
 			<texPath>Things/Ammo/Cannon/Tank/HEAT</texPath>
 			<graphicClass>Graphic_StackCount</graphicClass>
 		</graphicData>
 		<ammoClass>RocketHEAT</ammoClass>
-		<detonateProjectile>Bullet_152mmM81CannonShell_HEAT</detonateProjectile>
+		<detonateProjectile>Bullet_152x165mmRCannonShell_HEAT</detonateProjectile>
 	</ThingDef>
 
-	<ThingDef Class="CombatExtended.AmmoDef" ParentName="152mmM81CannonShellBase">
-		<defName>Ammo_152mmM81CannonShell_HE</defName>
-		<label>152mm cannon shell (M81) (HE)</label>
+	<ThingDef Class="CombatExtended.AmmoDef" ParentName="152x165mmRCannonShellBase">
+		<defName>Ammo_152x165mmRCannonShell_HE</defName>
+		<label>152x165mmR cannon shell (HE)</label>
 		<graphicData>
 			<texPath>Things/Ammo/Cannon/Tank/HE</texPath>
 			<graphicClass>Graphic_StackCount</graphicClass>
@@ -63,26 +63,26 @@
 		<statBases>
 			<MaxHitPoints>250</MaxHitPoints>
 			<Mass>23.4</Mass>
-			<Bulk>34.03</Bulk>
+			<Bulk>41.57</Bulk>
 		</statBases>
 		<ammoClass>GrenadeHE</ammoClass>
-		<detonateProjectile>Bullet_152mmM81CannonShell_HE</detonateProjectile>
+		<detonateProjectile>Bullet_152x165mmRCannonShell_HE</detonateProjectile>
 	</ThingDef>
 
 	<ThingDef Class="CombatExtended.AmmoDef" ParentName="152mmM81CannonShellBase">
-		<defName>Ammo_152mmM81CannonShell_Shillelagh_HEAT</defName>
-		<label>152mm Shillelagh ATGM (HEAT)</label>
+		<defName>Ammo_Shillelagh_HEAT</defName>
+		<label>Shillelagh missile (HEAT)</label>
 		<graphicData>
 			<texPath>Things/Ammo/Missile/Shillelagh</texPath>
 			<graphicClass>Graphic_StackCount</graphicClass>
 		</graphicData>
 		<ammoClass>RocketHEAT</ammoClass>
-		<detonateProjectile>Bullet_152mmM81CannonShell_Shillelagh_HEAT</detonateProjectile>
+		<detonateProjectile>Bullet_Shillelagh_HEAT</detonateProjectile>
 	</ThingDef>
 
 	<!-- ================== Projectiles ================== -->
 
-	<ThingDef Name="Base152mmM81CannonShell" ParentName="BaseExplosiveBullet" Abstract="true">
+	<ThingDef Name="Base152x165mmRCannonShell" ParentName="BaseExplosiveBullet" Abstract="true">
 		<graphicData>
 			<shaderType>TransparentPostLight</shaderType>
 		</graphicData>
@@ -95,16 +95,16 @@
 		</projectile>
 	</ThingDef>
 
-	<ThingDef ParentName="Base152mmM81CannonShell">
-		<defName>Bullet_152mmM81CannonShell_HEAT</defName>
-		<label>152mm cannon shell (M81) (HEAT)</label>
+	<ThingDef ParentName="Base152x165mmRCannonShell">
+		<defName>Bullet_152x165mmRCannonShell_HEAT</defName>
+		<label>152x165mmR cannon shell (HEAT)</label>
 		<graphicData>
 			<texPath>Things/Projectile/Cannon/HEAT</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
 		</graphicData>
 		<projectile Class="CombatExtended.ProjectilePropertiesCE">
 			<damageDef>Bullet</damageDef>
-			<damageAmountBase>626</damageAmountBase>
+			<damageAmountBase>401</damageAmountBase>
 			<soundExplode>MortarBomb_Explode</soundExplode>
 			<armorPenetrationSharp>380</armorPenetrationSharp>
 			<armorPenetrationBlunt>87.983</armorPenetrationBlunt>
@@ -125,9 +125,9 @@
 		</comps>
 	</ThingDef>
 
-	<ThingDef ParentName="Base152mmM81CannonShell">
-		<defName>Bullet_152mmM81CannonShell_HE</defName>
-		<label>152mm cannon shell (M81) (HE)</label>
+	<ThingDef ParentName="Base152x165mmRCannonShell">
+		<defName>Bullet_152x165mmRCannonShell_HE</defName>
+		<label>152x165mmR cannon shell (HE)</label>
 		<thingClass>CombatExtended.ProjectileCE_Explosive</thingClass>
 		<graphicData>
 			<texPath>Things/Projectile/Cannon/HE</texPath>
@@ -151,9 +151,9 @@
 		</comps>
 	</ThingDef>
 
-	<ThingDef ParentName="Base152mmM81CannonShell">
-		<defName>Bullet_152mmM81CannonShell_Shillelagh_HEAT</defName>
-		<label>152mm Shillelagh ATGM (HEAT)</label>
+	<ThingDef ParentName="Base152x165mmRCannonShell">
+		<defName>Bullet_Shillelagh_HEAT</defName>
+		<label>Shillelagh missile (HEAT)</label>
 		<graphicData>
 			<texPath>Things/Projectile/Missile/Shillelagh</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
@@ -161,7 +161,7 @@
 		<projectile Class="CombatExtended.ProjectilePropertiesCE">
 			<speed>76</speed>
 			<damageDef>Bullet</damageDef>
-			<damageAmountBase>648</damageAmountBase>
+			<damageAmountBase>433</damageAmountBase>
 			<soundExplode>MortarBomb_Explode</soundExplode>
 			<soundAmbient>RocketPropelledLoop_Big</soundAmbient>
 			<armorPenetrationSharp>600</armorPenetrationSharp>
@@ -213,16 +213,16 @@
 	<!-- ==================== Recipes ========================== -->
 
 	<RecipeDef ParentName="CannonAmmoRecipeBase">
-		<defName>MakeAmmo_152mmM81CannonShell_HEAT</defName>
-		<label>make 152mm (HEAT) cannon shells (M81) x1</label>
-		<description>Craft 1 152mm (HEAT) cannon shells (M81).</description>
-		<jobString>Making 152mm (HEAT) cannon shells (M81).</jobString>
+		<defName>MakeAmmo_152x165mmRCannonShell_HEAT</defName>
+		<label>make 152x165mmR (HEAT) cannon shell x1</label>
+		<description>Craft 1 152x165mmR (HEAT) cannon shell.</description>
+		<jobString>Making 152x165mmR (HEAT) cannon shells.</jobString>
 		<researchPrerequisite Inherit="False" />
 		<researchPrerequisites>
 			<li>CE_TurretHeavyWeapons</li>
 			<li>CE_Launchers</li>
 		</researchPrerequisites>
-		<workAmount>8100</workAmount>
+		<workAmount>8200</workAmount>
 		<ingredients>
 			<li>
 				<filter>
@@ -230,7 +230,7 @@
 						<li>Steel</li>
 					</thingDefs>
 				</filter>
-				<count>45</count>
+				<count>46</count>
 			</li>
 			<li>
 				<filter>
@@ -257,16 +257,16 @@
 			</thingDefs>
 		</fixedIngredientFilter>
 		<products>
-			<Ammo_152mmM81CannonShell_HEAT>1</Ammo_152mmM81CannonShell_HEAT>
+			<Ammo_152x165mmRCannonShell_HEAT>1</Ammo_152x165mmRCannonShell_HEAT>
 		</products>
 	</RecipeDef>
 
 	<RecipeDef ParentName="CannonAmmoRecipeBase">
-		<defName>MakeAmmo_152mmM81CannonShell_HE</defName>
-		<label>make 152mm (HE) cannon shells (M81) x1</label>
-		<description>Craft 1 152mm (HE) cannon shells (M81).</description>
-		<jobString>Making 152mm (HE) cannon shells (M81).</jobString>
-		<workAmount>9700</workAmount>
+		<defName>MakeAmmo_152x165mmRCannonShell_HE</defName>
+		<label>make 152x165mmR (HE) cannon shell x1</label>
+		<description>Craft 1 152x165mmR (HE) cannon shell.</description>
+		<jobString>Making 152x165mmR (HE) cannon shells.</jobString>
+		<workAmount>9500</workAmount>
 		<ingredients>
 			<li>
 				<filter>
@@ -274,7 +274,7 @@
 						<li>Steel</li>
 					</thingDefs>
 				</filter>
-				<count>45</count>
+				<count>48</count>
 			</li>
 			<li>
 				<filter>
@@ -301,21 +301,21 @@
 			</thingDefs>
 		</fixedIngredientFilter>
 		<products>
-			<Ammo_152mmM81CannonShell_HE>1</Ammo_152mmM81CannonShell_HE>
+			<Ammo_152x165mmRCannonShell_HE>1</Ammo_152x165mmRCannonShell_HE>
 		</products>
 	</RecipeDef>
 
 	<RecipeDef ParentName="CannonAmmoRecipeBase">
-		<defName>MakeAmmo_152mmM81CannonShell_Shillelagh_HEAT</defName>
-		<label>make 152mm (HEAT) Shillelagh ATGM x1</label>
-		<description>Craft 1 152mm (HEAT) Shillelagh ATGM.</description>
-		<jobString>Making 152mm (HEAT) Shillelagh ATGM.</jobString>
+		<defName>MakeAmmo_Shillelagh_HEAT</defName>
+		<label>make Shillelagh missile (HEAT) x1</label>
+		<description>Craft 1 Shillelagh missile (HEAT).</description>
+		<jobString>Making Shillelagh missile (HEAT).</jobString>
 		<researchPrerequisite Inherit="False" />
 		<researchPrerequisites>
 			<li>CE_TurretHeavyWeapons</li>
 			<li>CE_AdvancedLaunchers</li>
 		</researchPrerequisites>
-		<workAmount>17400</workAmount>
+		<workAmount>14000</workAmount>
 		<ingredients>
 			<li>
 				<filter>
@@ -323,7 +323,7 @@
 						<li>Steel</li>
 					</thingDefs>
 				</filter>
-				<count>90</count>
+				<count>56</count>
 			</li>
 			<li>
 				<filter>
@@ -350,7 +350,7 @@
 			</thingDefs>
 		</fixedIngredientFilter>
 		<products>
-			<Ammo_152mmM81CannonShell_Shillelagh_HEAT>1</Ammo_152mmM81CannonShell_Shillelagh_HEAT>
+			<Ammo_Shillelagh_HEAT>1</Ammo_Shillelagh_HEAT>
 		</products>
 	</RecipeDef>
 
