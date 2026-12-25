@@ -8,13 +8,22 @@ using UnityEngine;
 using Verse;
 
 namespace CombatExtended;
+
 public class VerbCIWSProjectile : VerbCIWS<ProjectileCE>
 {
     public new VerbProperties_CIWSProjectile Props => verbProps as VerbProperties_CIWSProjectile;
 
     public override IEnumerable<ProjectileCE> Targets => Caster.Map?.listerThings.ThingsInGroup(ThingRequestGroup.Projectile).OfType<ProjectileCE>() ?? Array.Empty<ProjectileCE>();
 
-    protected override bool IsFriendlyTo(ProjectileCE thing) => base.IsFriendlyTo(thing) && !thing.launcher.HostileTo(Caster);
+    protected override bool IsFriendlyTo(ProjectileCE thing)
+    {
+        if (!base.IsFriendlyTo(thing))
+        {
+            return false;
+        }
+        // The launcher is lost if it was destroyed before the game was saved, fall back to its faction.
+        return thing.launcher != null ? !thing.launcher.HostileTo(Caster) : !Caster.HostileTo(thing.LauncherFaction);
+    }
 
     protected override IEnumerable<Vector3> PredictPositions(ProjectileCE target, int maxTicks)
     {

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Vanilla Vehicles Expanded</li>
+		</mods>
+		<match Class="PatchOperationSequence">
+			<operations>
+
+			<!-- Base armor is the midpoint between CE's Roadrunner and Wisent. -->
+			<li Class="PatchOperationReplace">
+				<xpath>Defs/Vehicles.VehicleDef[defName="GT_GarbageTruckVehicle"]/statBases/ArmorRating_Sharp</xpath>
+				<value>
+					<ArmorRating_Sharp>2.75</ArmorRating_Sharp>
+				</value>
+			</li>
+
+			<li Class="PatchOperationReplace">
+				<xpath>Defs/Vehicles.VehicleDef[defName="GT_GarbageTruckVehicle"]/statBases/ArmorRating_Blunt</xpath>
+				<value>
+					<ArmorRating_Blunt>5.375</ArmorRating_Blunt>
+				</value>
+			</li>
+
+			<!-- Follow CE's Vanilla Vehicles Expanded patch for engine and fuel-tank explosions. -->
+			<li Class="PatchOperationReplace">
+				<xpath>Defs/Vehicles.VehicleDef[defName="GT_GarbageTruckVehicle"]/components/li[key="Engine" or key="Chemtank"]/reactors/li[@Class="Vehicles.Reactor_Explosive"]/damageDef</xpath>
+				<value>
+					<damageDef>Bomb</damageDef>
+				</value>
+			</li>
+
+			<li Class="PatchOperationReplace">
+				<xpath>Defs/Vehicles.VehicleDef[defName="GT_GarbageTruckVehicle"]/components/li[key="Engine"]/reactors/li[@Class="Vehicles.Reactor_Explosive"]/radius</xpath>
+				<value>
+					<radius>1</radius>
+				</value>
+			</li>
+
+			</operations>
+		</match>
+	</Operation>
+
+</Patch>

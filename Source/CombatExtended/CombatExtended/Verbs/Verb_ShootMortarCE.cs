@@ -5,6 +5,7 @@ using UnityEngine;
 using Verse;
 
 namespace CombatExtended;
+
 public class Verb_ShootMortarCE : Verb_ShootCE
 {
     /// <summary>
@@ -78,13 +79,13 @@ public class Verb_ShootMortarCE : Verb_ShootCE
 
         // Check for marker
         ArtilleryMarker marker = null;
-        if (this.currentTarget.HasThing && this.currentTarget.Thing.HasAttachment(ThingDef.Named(ArtilleryMarker.MarkerDef)))
+        if (target.HasThing && target.Thing.HasAttachment(ThingDef.Named(ArtilleryMarker.MarkerDef)))
         {
-            marker = (ArtilleryMarker)this.currentTarget.Thing.GetAttachment(ThingDef.Named(ArtilleryMarker.MarkerDef));
+            marker = (ArtilleryMarker)target.Thing.GetAttachment(ThingDef.Named(ArtilleryMarker.MarkerDef));
         }
-        else if (currentTarget.Cell.InBounds(caster.Map))
+        else if (target.Cell.InBounds(caster.Map))
         {
-            marker = (ArtilleryMarker)this.currentTarget.Cell.GetFirstThing(caster.Map, ThingDef.Named(ArtilleryMarker.MarkerDef));
+            marker = (ArtilleryMarker)target.Cell.GetFirstThing(caster.Map, ThingDef.Named(ArtilleryMarker.MarkerDef));
         }
         if (marker != null)
         {
@@ -132,7 +133,7 @@ public class Verb_ShootMortarCE : Verb_ShootCE
         {
             marker = (ArtilleryMarker)target.Thing.GetAttachment(ThingDef.Named(ArtilleryMarker.MarkerDef));
         }
-        else if (target.Cell.InBounds(caster.Map))
+        else if (target.Cell.InBounds(target.Map))
         {
             marker = (ArtilleryMarker)target.Cell.GetFirstThing(target.Map, ThingDef.Named(ArtilleryMarker.MarkerDef));
         }
@@ -204,7 +205,7 @@ public class Verb_ShootMortarCE : Verb_ShootCE
             projectile.globalTargetInfo.tileInt = globalTargetInfo.Tile;
             //New aiming algorithm
             projectile.canTargetSelf = false;
-            projectile.intendedTarget = globalTargetInfo.Thing ?? currentTarget;
+            projectile.intendedTarget = intendedTarget;
             projectile.globalSourceInfo = globalSourceInfo;
             projectile.mount = caster.Position.GetThingList(caster.Map).FirstOrDefault(t => t is Pawn && t != caster);
             projectile.AccuracyFactor = report.accuracyFactor * report.swayDegrees * ((numShotsFired + 1) * 0.75f);
