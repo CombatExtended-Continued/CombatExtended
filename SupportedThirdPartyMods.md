@@ -77,6 +77,7 @@ ADE Advanced Turrets    |
 ADE Advanced Turrets +  |
 Advanced Mortar (Continued) |
 Advanced Mechanoids |
+Agent Armor |
 All-Tech Melee |
 Alpha Animals |
 Alpha Biomes |
