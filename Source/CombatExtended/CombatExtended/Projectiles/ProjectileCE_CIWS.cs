@@ -55,7 +55,8 @@ public class ProjectileCE_CIWS : ProjectileCE
     public override Quaternion ExactRotation => DrawRotation;
     public override void Tick()
     {
-        if (!(TrajectoryWorker is BallisticsTrajectoryWorker) && intendedTarget.ThingDestroyed)
+        // The target can also be missing altogether, e.g. if it could not be restored when loading a save.
+        if (!(TrajectoryWorker is BallisticsTrajectoryWorker) && (intendedTargetThing == null || intendedTargetThing.Destroyed))
         {
             if (shotAngle > 0.7853f) // 45 degrees
             {
@@ -75,7 +76,7 @@ public class ProjectileCE_CIWS : ProjectileCE
     protected override bool CanCollideWith(Thing thing, out float dist)
     {
         dist = 0f;
-        if (thing.Destroyed)
+        if (thing == null || thing.Destroyed)
         {
             return false;
         }
