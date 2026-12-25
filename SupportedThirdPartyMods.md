@@ -306,6 +306,7 @@ Glitter Weaponry	|
 Gloomy Dragonian Race	|
 GouRIMet	|
 Gravship Captain Set    |
+Greater Dryads	|
 GREG	|
 Grimstone Beasts   |
 Grimworld: Autoguns	|
