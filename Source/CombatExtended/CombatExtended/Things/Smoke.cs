@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using CombatExtended.AI;
 using RimWorld;
 using UnityEngine;
@@ -128,6 +129,21 @@ public class Smoke : Gas
         }
     }
 
+    /// <summary>
+    /// Applies density loss for unroofed smoke. Must run for all smoke before any <see cref="ParallelTick"/>.
+    /// </summary>
+    public void DoUnroofedDissipation()
+    {
+        if (this.IsHashIntervalTick(UpdateIntervalTicks) && !Position.Roofed(Map))
+        {
+            UpdateDensityBy(-60);
+        }
+    }
+
+    /// <summary>
+    /// Calculates smoke spread. Runs concurrently with other smoke instances that may read this instance's density,
+    /// so it must not modify density.
+    /// </summary>
     public void ParallelTick()
     {
         if (this.IsHashIntervalTick(UpdateIntervalTicks))
@@ -135,10 +151,6 @@ public class Smoke : Gas
             if (!CanMoveTo(Position))   //cloud is in inaccessible cell, probably a recently closed door or vent. Spread to nearby cells and delete.
             {
                 destroyTick = 0;
-            }
-            if (!Position.Roofed(Map))
-            {
-                UpdateDensityBy(-60);
             }
             CalcSpreadToAdjacentCells();
         }
@@ -217,7 +229,11 @@ public class Smoke : Gas
         IntVec3 position = Position;
         float curDensity = density;
 
-        foreach (IntVec3 cardinal in GenAdj.CardinalDirections.InRandomOrder())
+        Span<IntVec3> cardinals = stackalloc IntVec3[4];
+        GenAdj.CardinalDirections.CopyTo(cardinals);
+        ShuffleThreadSafe(cardinals, Gen.HashCombineInt(thingIDNumber, Find.TickManager.TicksGame));
+
+        foreach (IntVec3 cardinal in cardinals)
         {
             IntVec3 freeCell = position + cardinal;
 
@@ -247,6 +263,19 @@ public class Smoke : Gas
             }
 
             curDensity -= transferred;
+        }
+    }
+
+    /// <summary>
+    /// Shuffles the given cells in place, using only the given seed as the source of randomness.
+    /// Verse.Rand (including its *Seeded methods) relies on global state, so it must not be used from <see cref="ParallelTick"/>.
+    /// </summary>
+    private static void ShuffleThreadSafe(Span<IntVec3> cells, int seed)
+    {
+        for (int i = cells.Length - 1; i > 0; i--)
+        {
+            int j = (int)((uint)MurmurHash.GetInt((uint)seed, (uint)i) % (uint)(i + 1));
+            (cells[i], cells[j]) = (cells[j], cells[i]);
         }
     }
 

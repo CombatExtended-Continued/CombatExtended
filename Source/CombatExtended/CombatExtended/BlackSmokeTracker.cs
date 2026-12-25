@@ -13,6 +13,12 @@ public class BlackSmokeTracker(Map map) : MapComponent(map)
 
     public override void MapComponentTick()
     {
+        // Update densities up front, since the parallel pass below reads the density of neighboring smoke.
+        for (int i = 0; i < _smoke.Count; i++)
+        {
+            _smoke[i].DoUnroofedDissipation();
+        }
+
         Parallel.ForEach(_smoke, smoke => smoke.ParallelTick());
 
         // Apply previously calculated smoke spread.
