@@ -8,6 +8,6 @@ namespace CombatExtended.Compatibility.VFES
     {
         public override Graphic Graphic => null;
 
-        protected override void DrawAt(Vector3 drawLoc, bool flip = false) { }
+        public override void DrawAt(Vector3 drawLoc, bool flip = false) { }
     }
 }

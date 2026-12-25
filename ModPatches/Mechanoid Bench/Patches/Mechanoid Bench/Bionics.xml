@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/HediffDef[defName="sbz_MechaBionicEye"]/stages/li/statOffsets/ShootingAccuracyPawn</xpath>
+		<value>
+			<AimingAccuracy>0.2</AimingAccuracy>
+			<NightVisionEfficiency_Implant>0.4</NightVisionEfficiency_Implant>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/HediffDef[defName="sbz_MechaBionicEar"]/stages/li/statOffsets/MeleeDodgeChance</xpath>
+		<value>
+			<MeleeDodgeChance>0.05</MeleeDodgeChance>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/HediffDef[defName="sbz_MechaBionicSpine"]/stages/li/statOffsets</xpath>
+		<value>
+			<CarryWeight>20</CarryWeight>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/HediffDef[defName="sbz_MechaBionicArm"]/comps/li[@Class="HediffCompProperties_VerbGiver"]/tools</xpath>
+		<value>
+			<tools>
+				<li Class="CombatExtended.ToolCE">
+					<label>fist</label>
+					<capacities>
+						<li>Blunt</li>
+						<li>Poke</li>
+					</capacities>
+					<power>17</power>
+					<cooldownTime>1.11</cooldownTime>
+					<armorPenetrationBlunt>4.868</armorPenetrationBlunt>
+				</li>
+			</tools>
+		</value>
+	</Operation>
+	
+</Patch>

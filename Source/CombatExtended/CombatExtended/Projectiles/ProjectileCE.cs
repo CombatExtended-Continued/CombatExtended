@@ -13,6 +13,7 @@ using RimWorld.Planet;
 using CombatExtended.Utilities;
 
 namespace CombatExtended;
+
 public abstract class ProjectileCE : ThingWithComps
 {
     #region ClassVariables
@@ -146,6 +147,15 @@ public abstract class ProjectileCE : ThingWithComps
 
     public ThingDef equipmentDef;
     public Thing launcher;
+    /// <summary>
+    /// Faction of the launcher as of the last save. The launcher reference itself is dropped on saving once it is destroyed,
+    /// so this is the only way to tell afterwards who fired the projectile.
+    /// </summary>
+    private Faction savedLauncherFaction;
+    /// <summary>
+    /// Faction that fired this projectile, available even if the launcher no longer exists.
+    /// </summary>
+    public Faction LauncherFaction => launcher != null ? launcher.Faction : savedLauncherFaction;
     public LocalTargetInfo intendedTarget;
     public float minCollisionDistance;
     public bool canTargetSelf;
@@ -368,10 +378,15 @@ public abstract class ProjectileCE : ThingWithComps
     {
         base.ExposeData();
 
-        if (Scribe.mode == LoadSaveMode.Saving && launcher != null && launcher.Destroyed)
+        if (Scribe.mode == LoadSaveMode.Saving)
         {
-            launcher = null;
+            savedLauncherFaction = LauncherFaction;
+            if (launcher != null && launcher.Destroyed)
+            {
+                launcher = null;
+            }
         }
+        Scribe_References.Look(ref savedLauncherFaction, "launcherFaction");
         CE_Scriber.Late(this, (id) =>
         {
             Scribe_References.Look<Thing>(ref launcher, "launcher_" + id);
@@ -413,14 +428,17 @@ public abstract class ProjectileCE : ThingWithComps
         Scribe_Values.Look(ref LastPos, "lastPosition");
         Scribe_Values.Look(ref FlightTicks, "flightTicks");
         Scribe_Values.Look(ref OriginIV3, "originIV3", new IntVec3(this.origin));
+        // Gravity is not saved, but has to be known at this point as the default destination depends on it.
+        if (Scribe.mode == LoadSaveMode.LoadingVars)
+        {
+            GravityPerHeight = this.Props.GravityPerHeight;
+            GravityPerWidth = this.Props.GravityPerWidth;
+        }
         Scribe_Values.Look(ref Destination, "destination", this.origin + Vector2.up.RotatedBy(shotRotation) * DistanceTraveled);
         Scribe_Values.Look(ref intendedTargetHeight, nameof(intendedTargetHeight), 0f);
         // To insure saves don't get affected..
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
-
-            GravityPerHeight = this.Props.GravityPerHeight;
-            GravityPerWidth = this.Props.GravityPerWidth;
             if (homingAcceleration > 0f)
             {
                 forcedTrajectoryWorker = HomingBulletTrajectoryWorker.Instance;
@@ -484,7 +502,8 @@ public abstract class ProjectileCE : ThingWithComps
         float spreadDegrees = 0f,
         float aperatureSize = 0.03f,
         Thing equipment = null,
-        bool useSameHeight = false
+        bool useSameHeight = false,
+        float effectiveRange = 0f
     )
     {
 
@@ -496,7 +515,11 @@ public abstract class ProjectileCE : ThingWithComps
         Vector3 direction = new Vector3(Mathf.Cos(shotRotation) * Mathf.Cos(shotAngle), Mathf.Sin(shotAngle), Mathf.Sin(shotRotation) * Mathf.Cos(shotAngle));
         Vector3 origin3 = new Vector3(origin.x, shotHeight, origin.y);
         Map map = launcher.Map;
-        Vector3 destination = direction * verbProps.range + origin3;
+
+        // import the effRange if weapon have any offset (e.g. the firing verb's EffectiveRange)
+        float effRange = effectiveRange > 0f ? effectiveRange : verbProps.range;
+
+        Vector3 destination = direction * effRange + origin3;
         this.shotAngle = shotAngle;
         this.shotHeight = shotHeight;
         this.shotRotation = shotRotation;
@@ -511,7 +534,7 @@ public abstract class ProjectileCE : ThingWithComps
         LaserGunDef defWeapon = equipmentDef as LaserGunDef;
         Vector3 muzzle = ray.GetPoint((defWeapon == null ? 0.9f : defWeapon.barrelLength));
         var it_bounds = CE_Utility.GetBoundsFor(intendedTargetThing);
-        for (int i = 1; i < verbProps.range; i++)
+        for (int i = 1; i <= effRange; i++)
         {
             float spreadArea = (i * spreadRadius + aperatureSize) * (i * spreadRadius + aperatureSize) * 3.14159f;
             if (pprops.damageFalloff)
@@ -613,6 +636,49 @@ public abstract class ProjectileCE : ThingWithComps
         }
     }
 
+    private void DrawOverheadRayCast(
+        Thing launcher,
+        Vector2 origin,
+        float shotRotation,
+        float shotHeight = 0f,
+        Thing equipment = null
+    )
+    {
+        // Useful variables
+        Map map = launcher.Map;
+        ProjectilePropertiesCE pprops = def.projectile as ProjectilePropertiesCE;
+        var lbce = this as LaserBeamCE;
+
+        // compute the direction and destination
+        float range = Math.Max(map.Size.x, map.Size.y); // use map size as range to draw the raycast over the whole map
+        shotRotation = Mathf.Deg2Rad * shotRotation + (float)(3.14159 / 2.0f);
+        Vector3 direction = new Vector3(Mathf.Cos(shotRotation), 0, Mathf.Sin(shotRotation));
+        Vector3 origin3 = new Vector3(origin.x, shotHeight, origin.y);
+
+        // create the ray
+        Ray ray = new Ray(origin3, direction);
+
+        // compute the muzzle position
+        LaserGunDef defWeapon = equipment?.def as LaserGunDef;
+        Vector3 muzzle = ray.GetPoint((defWeapon == null ? 0.9f : defWeapon.barrelLength));
+
+        // browse tiles
+        for (int i = 1; i < (range + 1); i++)
+        {
+            // current point
+            Vector3 tp = ray.GetPoint(i);
+            var iv3 = tp.ToIntVec3();
+
+            // when the current point is outside the map, we draw the raycast
+            if (!iv3.InBounds(map))
+            {
+                tp = ray.GetPoint(i - 1);
+                lbce.SpawnBeam(muzzle, tp);
+                return;
+            }
+        }
+    }
+
     public void RayCastWorldTarget(
        Thing launcher,
        Verb_ShootCE verbToUse,
@@ -640,16 +706,11 @@ public abstract class ProjectileCE : ThingWithComps
         var precisedShotRotation = (-90 + Mathf.Rad2Deg * Mathf.Atan2(d.z, d.x)) % 360;
 
         // create the local raycast
-        this.RayCast(
+        this.DrawOverheadRayCast(
             launcher,
-            verbToUse.verbProps,
             originLocal,
-            0, // set angle to 0 so the raycast goes straight (it won't touch anything so it doesn't matter)
             precisedShotRotation,
-            shotHeight,
             shotSpeed,
-            0, // no need
-            0, // no need
             equipment
         );
 
@@ -685,6 +746,9 @@ public abstract class ProjectileCE : ThingWithComps
             Log.Error($"CE: Travling raycast {this.def} failed to launch!");
             travelingRaycast.Destroy();
         }
+
+        // destroy the local projectile, as it is now replaced by the world object
+        Destroy(DestroyMode.Vanish);
     }
 
     protected void RayCastSuppression(IntVec3 muzzle, IntVec3 destination, Map map = null)
@@ -790,7 +854,8 @@ public abstract class ProjectileCE : ThingWithComps
     }
     public virtual void InterceptProjectile(object interceptor, Vector3 shieldPosition, float shieldRadius, bool destroyCompletely = false)
     {
-        InterceptProjectile(interceptor, BlockerRegistry.GetExactPosition(OriginIV3.ToVector3(), ExactPosition, shieldPosition, shieldRadius * shieldRadius));
+        Vector3 intersectionPoint = CE_Utility.IntersectionPoint(OriginIV3.ToVector3(), ExactPosition, shieldPosition, shieldRadius) ?? ExactPosition;
+        InterceptProjectile(interceptor, intersectionPoint, destroyCompletely);
     }
 
     protected bool CheckIntercept(Thing interceptorThing, CompProjectileInterceptor interceptorComp, bool withDebug = false)
@@ -802,7 +867,7 @@ public abstract class ProjectileCE : ThingWithComps
 
         var newExactPos = ExactPosition;
 
-        if ((newExactPos - shieldPosition).sqrMagnitude > radiusSq)
+        if ((newExactPos - shieldPosition).sqrMagnitude > radiusSq && (LastPos - shieldPosition).sqrMagnitude > radiusSq)
         {
             return false;
         }
@@ -821,23 +886,21 @@ public abstract class ProjectileCE : ThingWithComps
         {
             return false;
         }
-        if (!interceptorComp.Props.interceptOutgoingProjectiles && (shieldPosition - LastPos).sqrMagnitude <= radius * radius)
-        {
-            return false;
-        }
-        // Don't normalize away the 3D component of the projectile position when checking for collisions
-        // between indirect fire projectiles and shields that protect against them
-        // (e.g. mortar shells targeting a high-shield).
-        if (CE_Utility.IntersectionPoint(
+
+        Vector3? intersection = CE_Utility.IntersectionPoint(
             LastPos,
             newExactPos,
             shieldPosition,
             radius,
-            out Vector3[] sect,
-            spherical: interceptorComp.Props.interceptAirProjectiles && def.projectile.flyOverhead
-        ))
+            // Don't normalize away the 3D component of the projectile position when checking for collisions
+            // between indirect fire projectiles and shields that protect against them
+            // (e.g. mortar shells targeting a high-shield).
+            spherical: interceptorComp.Props.interceptAirProjectiles && def.projectile.flyOverhead,
+            catchOutbound: interceptorComp.Props.interceptOutgoingProjectiles
+        );
+        if (intersection is Vector3 point)
         {
-            ExactPosition = newExactPos = sect.OrderBy(x => (OriginIV3.ToVector3() - x).sqrMagnitude).First();
+            ExactPosition = newExactPos = point;
             landed = true;
         }
         else

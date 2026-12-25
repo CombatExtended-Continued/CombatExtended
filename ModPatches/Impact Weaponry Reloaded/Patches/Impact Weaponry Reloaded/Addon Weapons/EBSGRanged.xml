@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>EBSG Framework</li>
+		</mods>
+		<match Class="PatchOperationSequence">
+			<operations>
+
+				<li Class="PatchOperationReplace">
+					<xpath>Defs/ThingDef[defName="DV_Gun_ImpactSlinger"]/tools</xpath>
+					<value>
+						<tools>
+							<li Class="CombatExtended.ToolCE">
+								<label>barrel</label>
+								<capacities>
+									<li>Blunt</li>
+								</capacities>
+								<power>9</power>
+								<cooldownTime>2</cooldownTime>
+								<armorPenetrationBlunt>2.755</armorPenetrationBlunt>
+							</li>
+							<li Class="CombatExtended.ToolCE">
+								<label>bar</label>
+								<capacities>
+									<li>Blunt</li>
+								</capacities>
+								<power>9</power>
+								<cooldownTime>2</cooldownTime>
+								<armorPenetrationBlunt>2.755</armorPenetrationBlunt>
+							</li>
+						</tools>
+					</value>
+				</li>
+
+				<li Class="CombatExtended.PatchOperationMakeGunCECompatible">
+					<defName>DV_Gun_ImpactSlinger</defName>
+					<statBases>
+						<SightsEfficiency>0.8</SightsEfficiency>
+						<ShotSpread>0.04</ShotSpread>
+						<SwayFactor>1.27</SwayFactor>
+						<Bulk>10.5</Bulk>
+						<Mass>5.7</Mass>
+						<RangedWeapon_Cooldown>1.8</RangedWeapon_Cooldown>
+					</statBases>
+					<Properties>
+						<recoilAmount>2.38</recoilAmount>
+						<verbClass>CombatExtended.Verb_ShootMortarCE</verbClass>
+						<hasStandardCommand>true</hasStandardCommand>
+						<defaultProjectile>Bullet_ImpactShell</defaultProjectile>
+						<warmupTime>2.5</warmupTime>
+						<range>55</range>
+						<soundCast>Shot_ImpactCannon</soundCast>
+						<soundCastTail>GunTail_Heavy</soundCastTail>
+						<muzzleFlashScale>9</muzzleFlashScale>
+						<targetParams>
+							<canTargetLocations>true</canTargetLocations>
+						</targetParams>
+						<requireLineOfSight>false</requireLineOfSight>
+						<isMortar>true</isMortar>
+						<forcedMissRadius>1.5</forcedMissRadius>
+					</Properties>
+					<AmmoUser>
+						<magazineSize>4</magazineSize>
+						<reloadTime>5.5</reloadTime>
+						<ammoSet>AmmoSet_ImpactShell</ammoSet>
+					</AmmoUser>
+					<FireModes>
+						<aiAimMode>AimedShot</aiAimMode>
+					</FireModes>
+					<weaponTags>
+						<li>CE_AI_AOE</li>
+					</weaponTags>
+				</li>
+			</operations>
+		</match>
+	</Operation>
+</Patch>	

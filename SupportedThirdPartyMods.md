@@ -77,6 +77,7 @@ ADE Advanced Turrets    |
 ADE Advanced Turrets +  |
 Advanced Mortar (Continued) |
 Advanced Mechanoids |
+Agent Armor |
 All-Tech Melee |
 Alpha Animals |
 Alpha Biomes |
@@ -201,7 +202,9 @@ Darkest Night SK Steam	|
 Darkest Rim: Apparel	|
 Deployable Turret   |
 Det's Energy Weapons    |
+Det's Xenotypes - Avaloi   |
 Det's Xenotypes - Boglegs   |
+Det's Xenotypes - Brawnum   |
 Det's Xenotypes - Half-foot   |
 Det's Xenotypes - Keshig   |
 Det's Xenotypes - Venators   |
@@ -262,6 +265,7 @@ Expanded Prosthetics and Organ Engineering (EPOE) - Forked	|
 EPOE-Forked: Royalty DLC expansion	|
 Expanded Woodworking (Forked)   |
 Extended Storage	|
+Faction - Elves |
 Faction: Mafia  |
 Fallout New Vegas - Elite Riot Gear |
 Fallout: Vault 111 Starter Pack |
@@ -285,6 +289,7 @@ Frontline Collection  |
 FROG Suit Set   |
 Fuck it Unboomas Your Lope |
 Gas Traps And Shells	|
+Geist Xenotype	|
 Genetics! Mushkin    |
 Gestalt Engine  |
 Giddy-Up 2    |
@@ -303,6 +308,7 @@ Girls' Frontline Weapon Pack	|
 Glitter Tech	|
 Glitter Weaponry	|
 Gloomy Dragonian Race	|
+Goji's Fantasy Race: Merren	|
 GouRIMet	|
 Gravship Captain Set    |
 GREG	|
@@ -325,15 +331,17 @@ Halo - Rimworld Auxiliary Combat Armory	|
 HALO: UNSC Armoury |
 Halo UNSC Weapon Pack	|
 Heavy Melee Weapons |
+Heavy Truck |
 Heyra the Horned    |
 High Caliber	|
 High Tech Laboratory Facilities	|
+Highborn Xenotype	|
 Hive Armory |
 Hunter Mechanoid |
 Huscarl - Power Armor   |
 Hyena (Continued) |
 Idhale Race	|
-Impact Weaponry	|
+Impact Weaponry - Reloaded	|
 Imperial Arsenal: Royal Warcasket 	|
 Imperial Attires 	|
 Individuality 	|
@@ -348,6 +356,7 @@ Iron Harvest Pkp 17 "Eisenhans" Powerarmor	|
 Japanese Dogs   |
 Jernalk's Skeletal Legion (Continued)	|
 Jin-Roh Kerberos Panzer Cop Armor   |
+Kabouter Xenotype  |
 Kaiser Armory	|
 Kemomimihouse |
 Kemomimihouse Kz |
@@ -362,6 +371,7 @@ Kit's Industrial Weapons |
 Kit's Roman Weapons |
 Kit's VFE Weapons |
 Kobolds of the Rim  |
+Korg Xenotype  |
 Kurin HAR Edition	|
 Leeani Playable Race	|
 Lemolim Race    |
@@ -379,6 +389,7 @@ Martens - Nature's Most Adorable Assassins  |
 Mechadroids |
 Mechanized Armor Set    |
 Mechanitor Balance Tweaks      |
+[sbz] Mechanoid Bench   |
 Mechanoid Bench 2   |
 Mechanoid Bench 3   |
 Mechanoids Extraordinaire	|
@@ -409,12 +420,14 @@ Miho, the Celestial Fox  |
 Mincho, The Mint Choco Slime ~ HAR ver. |
 MiningCo. MiningHelmet	|
 MiningCo. Spaceship	|
+Minipack: Vanilla Miscs Items	|
 Misc. Core	|
 Misc. MAI |
 Misc. Robots	|
 Misc. Turrets   |
 Misstall's Armor and Uniforms   |
 Moa |
+Molong Xenotype |
 Moonjelly Race  |
 More Archotech Garbage Continued  |
 More Archotech Implants |
@@ -470,11 +483,14 @@ Outland - Core    |
 Outland - Eastborn Empire    |
 Outland - Motz Coalition  |
 Outland - Redburn Pact  |
+Outland - Vathun Nobles |
 Palm Cats   |
 Pandora: Frontier Remake |
 Paniel the Automata |
 Pawnbold Race   |
 Persona Warcasket Weapons   |
+Pesky's Bulwark Xenotype   |
+Pesky's Petrikin Xenotype   |
 Plasma Weapons Pack   |
 Polarisbloc - Security Force	|
 Poleepkwa Race	|
@@ -487,6 +503,7 @@ pphhyy Sanguinary Animals   |
 Prestige Specialist Armours	|
 Prestige Vacsuit Set    |
 Progression Education    |
+Progression: Waste |
 Primitive Core |
 Primitive Workbenches |
 Project RimFactory - Materials |
@@ -512,12 +529,14 @@ ReBuild - Doors and Corners |
 Red Army (Continued) |
 Redcoat Apparel	|
 Recon Mechanoid |
+ReGrowth: Boiling |
 ReGrowth: Core |
 ReGrowth: Extinct Animals |
 ReGrowth: Wastelands |
 Reinforced Mechanoid 2 (Continued) |
 Remote Detonator	|
 Remove Industrial Stuff |
+ReSplice Charmweavers |
 Revia Race |
 Revia Race - biotech |
 Rim Contractors Arsenal	|
@@ -535,6 +554,7 @@ Rimefeller	|
 Rim-Elves   |
 Rim-Gnoblins	|
 Rim-Hivers!	|
+Rim-Hivers! - Biotech |
 Rim Flood	|
 Rim-Robots_	|
 Rim-Shek	|
@@ -550,9 +570,11 @@ Rimsenal - Core |
 Rimsenal - Enhanced Vanilla |
 Rimsenal - Federation Faction Pack |
 Rimsenal - Feral Faction Pack |
+Rimsenal - Plants Pack |
 Rimsenal - Security Pack |
 Rimsenal - Spacer Faction Pack  |
 Rimsenal Xenotype Pack - Askbarn    |
+Rimsenal Xenotype Pack - Dioktri  |
 Rimsenal Xenotype Pack - Harana |
 Rimsenal Xenotype Pack - Zohar  |
 RimTraits - General Traits  |
@@ -567,6 +589,8 @@ Rockmen race    |
 Roo Faun    |
 Roo Satyr    |
 Roo Satyr and Faun Xenotype Expanded    |
+Roo's Minotaur Xenotype    |
+Roo's Minotaur Xenotype Expanded   |
 Roren, People of Rorensia   |
 Royal Arsenal |
 Royal Arsenal - Speciality Weapons  |
@@ -575,8 +599,10 @@ Saclean Race    |
 Sanguinary Animals   |
 Save Our Ship 2	|
 SCP - Clothing Only	|
+Seraphim Xenotype Reborn<    |
 Seren, from Stardust    |
 Sergals, Gnolls, Lions and Frogs	|
+Service Weapon (Continued) |
 Seventh Seraph  |
 Shambler Variants  |
 Silkiera Race	|
@@ -665,6 +691,8 @@ Vanilla Furniture Expanded - Production	|
 Vanilla Furniture Expanded -  Security |
 Vanilla Furniture Expanded -  Factory |
 Vanilla Genetics Expanded   |
+Vanilla Gravship Expanded - Chapter 1  |
+Vanilla Gravship Expanded - Chapter 2  |
 Vanilla Ideology Expanded - Dryads  |
 Vanilla Ideology Expanded - Hats and Rags |
 Vanilla Ideology Expanded - Memes and Structures    |
