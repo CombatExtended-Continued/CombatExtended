@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/AbilityDef[defName="Bulwarks_Leap"]/verbProperties/range</xpath>
+		<value>
+			<range>21</range>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/AbilityDef[defName="Bulwarks_Windcall"]/verbProperties/range</xpath>
+		<value>
+			<range>20</range>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[defName="Bulwark_WindBarrier"]/comps/li[@Class="CompProperties_ProjectileInterceptor"]</xpath>
+		<value>
+			<interceptNonHostileProjectiles>true</interceptNonHostileProjectiles>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/HediffDef[defName="HealingAuraEffect"]/stages/li/statOffsets</xpath>
+		<value>
+			<statOffsets>
+				<ArmorRating_Sharp>3</ArmorRating_Sharp>
+				<ArmorRating_Blunt>3</ArmorRating_Blunt>
+			</statOffsets>
+		</value>
+	</Operation>
+
+</Patch>
