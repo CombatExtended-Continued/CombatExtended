@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+	<!-- Patch ThingClass -->
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[defName="Dryad_GauBullet" or defName="Dryad_GauBulletSpam"]/thingClass</xpath>
+		<value>
+			<thingClass>CombatExtended.BulletCE</thingClass>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[defName="Dryad_SuperHeavyGauBullet" or defName="Dryad_HeavyGauBullet"]/thingClass</xpath>
+		<value>
+			<thingClass>CombatExtended.ProjectileCE_Explosive</thingClass>
+		</value>
+	</Operation>
+
+	<!-- Patch Projectile -->
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[defName="Dryad_GauBullet"]/projectile</xpath>
+		<value>
+			<projectile Class="CombatExtended.ProjectilePropertiesCE">
+				<damageDef>RangedStab</damageDef>
+				<damageAmountBase>12</damageAmountBase>
+				<armorPenetrationSharp>4</armorPenetrationSharp>
+				<armorPenetrationBlunt>8</armorPenetrationBlunt>
+				<speed>36</speed>
+				<arcHeightFactor>0.25</arcHeightFactor>
+				<shadowSize>0.4</shadowSize>
+			</projectile>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[defName="Dryad_GauBulletSpam"]/projectile</xpath>
+		<value>
+			<projectile Class="CombatExtended.ProjectilePropertiesCE">
+				<damageDef>RangedStab</damageDef>
+				<damageAmountBase>6</damageAmountBase>
+				<armorPenetrationSharp>2</armorPenetrationSharp>
+				<armorPenetrationBlunt>4</armorPenetrationBlunt>
+				<speed>28</speed>
+				<arcHeightFactor>0.35</arcHeightFactor>
+				<shadowSize>0.42</shadowSize>
+				<arcHeightFactor>0.35</arcHeightFactor>
+				<shadowSize>0.42</shadowSize>
+			</projectile>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[defName="Dryad_HeavyGauBullet"]/projectile</xpath>
+		<value>
+			<projectile Class="CombatExtended.ProjectilePropertiesCE">
+				<damageDef>RangedStab</damageDef>
+				<damageAmountBase>34</damageAmountBase>
+				<speed>40</speed>
+				<arcHeightFactor>0.5</arcHeightFactor>
+				<flyOverhead>true</flyOverhead>
+				<shadowSize>0.4</shadowSize>
+				<explosionRadius>1.1</explosionRadius>
+				<soundExplode>BulletImpact_Ground</soundExplode>
+				<screenShakeFactor>0</screenShakeFactor>
+				<doExplosionVFX>false</doExplosionVFX>
+				<armorPenetrationSharp>9</armorPenetrationSharp>
+				<armorPenetrationBlunt>16</armorPenetrationBlunt>
+			</projectile>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[defName="Dryad_SuperHeavyGauBullet"]/projectile</xpath>
+		<value>
+			<projectile Class="CombatExtended.ProjectilePropertiesCE">
+				<damageDef>RangedStab</damageDef>
+				<damageAmountBase>45</damageAmountBase>
+				<speed>60</speed>
+				<arcHeightFactor>0.5</arcHeightFactor>
+				<flyOverhead>true</flyOverhead>
+				<shadowSize>0.5</shadowSize>
+				<explosionRadius>1.1</explosionRadius>
+				<soundExplode>BulletImpact_Ground</soundExplode>
+				<screenShakeFactor>0</screenShakeFactor>
+				<doExplosionVFX>false</doExplosionVFX>
+				<extraDamages>
+					<li>
+						<def>Stun</def>
+						<amount>16</amount>
+						<chance>0.5</chance>
+					</li>
+					<li>
+						<def>EMP</def>
+						<amount>20</amount>
+						<chance>0.75</chance>
+					</li>
+				</extraDamages>
+				<armorPenetrationSharp>13</armorPenetrationSharp>
+				<armorPenetrationBlunt>20</armorPenetrationBlunt>
+			</projectile>
+		</value>
+	</Operation>
+
+</Patch>

@@ -218,6 +218,7 @@ Dlc collaboration - Void universe |
 DMWands |
 Dragons Descent    |
 Dragons!	|
+Dryads & Gauranlen Trees Reworked |
 Dubs Rimatomics |
 Dumbs' Dachshunds   |
 Dusk Armory   |
@@ -311,6 +312,7 @@ Gloomy Dragonian Race	|
 Goji's Fantasy Race: Merren	|
 GouRIMet	|
 Gravship Captain Set    |
+Greater Dryads	|
 GREG	|
 Grimstone Beasts   |
 Grimworld: Autoguns	|

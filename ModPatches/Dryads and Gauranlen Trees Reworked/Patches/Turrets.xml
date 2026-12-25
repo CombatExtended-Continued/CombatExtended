@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+	<!-- Each gun has a second Verb_Shoot for sap. MakeGun would delete both and append one, so these verbs are replaced by hand. -->
+
+	<!-- ========== Thorncaster ========== -->
+	<Operation Class="PatchOperationRemove">
+		<xpath>Defs/ThingDef[defName="Dryad_Thorncaster_Gun"]/statBases/*[self::AccuracyTouch or self::AccuracyShort or self::AccuracyMedium or self::AccuracyLong]</xpath>
+	</Operation>
+
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[defName="Dryad_Thorncaster_Gun"]/statBases</xpath>
+		<value>
+			<SightsEfficiency>1</SightsEfficiency>
+			<ShotSpread>0.16</ShotSpread>
+			<SwayFactor>1.4</SwayFactor>
+			<Bulk>6</Bulk>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[defName="Dryad_Thorncaster_Gun"]/verbs/li[defaultProjectile="Dryad_GauBullet"]</xpath>
+		<value>
+			<li Class="CombatExtended.VerbPropertiesCE">
+				<verbClass>CombatExtended.Verb_DryadTurretCE</verbClass>
+				<hasStandardCommand>true</hasStandardCommand>
+				<defaultProjectile>Dryad_GauBullet</defaultProjectile>
+				<warmupTime>1</warmupTime>
+				<range>28.9</range>
+				<ticksBetweenBurstShots>35</ticksBetweenBurstShots>
+				<burstShotCount>4</burstShotCount>
+				<soundCast>Dryad_ThornShoot</soundCast>
+				<soundCastTail>GunTail_Light</soundCastTail>
+				<recoilAmount>1.2</recoilAmount>
+				<recoilPattern>Mounted</recoilPattern>
+			</li>
+		</value>
+	</Operation>
+
+	<!-- ========== Impaler ========== -->
+	<Operation Class="PatchOperationRemove">
+		<xpath>Defs/ThingDef[defName="Dryad_Thornlauncher_Gun"]/statBases/*[self::AccuracyTouch or self::AccuracyShort or self::AccuracyMedium or self::AccuracyLong]</xpath>
+	</Operation>
+
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[defName="Dryad_Thornlauncher_Gun"]/statBases</xpath>
+		<value>
+			<SightsEfficiency>1</SightsEfficiency>
+			<ShotSpread>0.12</ShotSpread>
+			<SwayFactor>1.5</SwayFactor>
+			<Bulk>8</Bulk>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[defName="Dryad_Thornlauncher_Gun"]/verbs/li[defaultProjectile="Dryad_HeavyGauBullet"]</xpath>
+		<value>
+			<li Class="CombatExtended.VerbPropertiesCE">
+				<verbClass>CombatExtended.Verb_DryadTurretCE</verbClass>
+				<hasStandardCommand>true</hasStandardCommand>
+				<defaultProjectile>Dryad_HeavyGauBullet</defaultProjectile>
+				<warmupTime>3</warmupTime>
+				<range>22.9</range>
+				<minRange>3.9</minRange>
+				<ticksBetweenBurstShots>35</ticksBetweenBurstShots>
+				<burstShotCount>1</burstShotCount>
+				<requireLineOfSight>false</requireLineOfSight>
+				<ai_AvoidFriendlyFireRadius>3</ai_AvoidFriendlyFireRadius>
+				<soundCast>Dryad_ThornShoot</soundCast>
+				<soundCastTail>GunTail_Light</soundCastTail>
+				<recoilAmount>1.8</recoilAmount>
+				<recoilPattern>Mounted</recoilPattern>
+			</li>
+		</value>
+	</Operation>
+
+	<!-- ========== Crucifer ========== -->
+	<Operation Class="PatchOperationRemove">
+		<xpath>Defs/ThingDef[defName="Dryad_SuperThornlauncher_Gun"]/statBases/*[self::AccuracyTouch or self::AccuracyShort or self::AccuracyMedium or self::AccuracyLong]</xpath>
+	</Operation>
+
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[defName="Dryad_SuperThornlauncher_Gun"]/statBases</xpath>
+		<value>
+			<RangedWeapon_Cooldown>5</RangedWeapon_Cooldown>
+			<SightsEfficiency>1</SightsEfficiency>
+			<ShotSpread>0.08</ShotSpread>
+			<SwayFactor>1.4</SwayFactor>
+			<Bulk>10</Bulk>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[defName="Dryad_SuperThornlauncher_Gun"]/verbs/li[defaultProjectile="Dryad_SuperHeavyGauBullet"]</xpath>
+		<value>
+			<li Class="CombatExtended.VerbPropertiesCE">
+				<verbClass>CombatExtended.Verb_DryadTurretCE</verbClass>
+				<hasStandardCommand>true</hasStandardCommand>
+				<defaultProjectile>Dryad_SuperHeavyGauBullet</defaultProjectile>
+				<warmupTime>1</warmupTime>
+				<range>34.9</range>
+				<minRange>3.9</minRange>
+				<ticksBetweenBurstShots>35</ticksBetweenBurstShots>
+				<burstShotCount>1</burstShotCount>
+				<requireLineOfSight>false</requireLineOfSight>
+				<ai_AvoidFriendlyFireRadius>4</ai_AvoidFriendlyFireRadius>
+				<soundCast>Dryad_ThornShoot</soundCast>
+				<soundCastTail>GunTail_Light</soundCastTail>
+				<recoilAmount>2.2</recoilAmount>
+				<recoilPattern>Mounted</recoilPattern>
+			</li>
+		</value>
+	</Operation>
+
+	<!-- ========== Giant thorncaster ========== -->
+	<Operation Class="PatchOperationRemove">
+		<xpath>Defs/ThingDef[defName="Dryad_GiantThorncaster_Gun"]/statBases/*[self::AccuracyTouch or self::AccuracyShort or self::AccuracyMedium or self::AccuracyLong]</xpath>
+	</Operation>
+
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[defName="Dryad_GiantThorncaster_Gun"]/statBases</xpath>
+		<value>
+			<RangedWeapon_Cooldown>5</RangedWeapon_Cooldown>
+			<SightsEfficiency>1</SightsEfficiency>
+			<ShotSpread>0.22</ShotSpread>
+			<SwayFactor>1.6</SwayFactor>
+			<Bulk>8</Bulk>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[defName="Dryad_GiantThorncaster_Gun"]/verbs/li[defaultProjectile="Dryad_GauBulletSpam"]</xpath>
+		<value>
+			<li Class="CombatExtended.VerbPropertiesCE">
+				<verbClass>CombatExtended.Verb_DryadTurretCE</verbClass>
+				<hasStandardCommand>true</hasStandardCommand>
+				<defaultProjectile>Dryad_GauBulletSpam</defaultProjectile>
+				<warmupTime>1.5</warmupTime>
+				<range>30.9</range>
+				<ticksBetweenBurstShots>15</ticksBetweenBurstShots>
+				<burstShotCount>8</burstShotCount>
+				<soundCast>Dryad_ThornShoot</soundCast>
+				<soundCastTail>GunTail_Light</soundCastTail>
+				<recoilAmount>1.4</recoilAmount>
+				<recoilPattern>Mounted</recoilPattern>
+			</li>
+		</value>
+	</Operation>
+
+	<!-- Building accuracy is the turret stat CE reads. 0.5 is a mini-turret. 1.0 is a charge blaster. 1.5 is a sniper turret. -->
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[defName="Dryad_Thorncaster"]</xpath>
+		<value>
+			<statBases>
+				<ShootingAccuracyTurret>0.5</ShootingAccuracyTurret>
+			</statBases>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[defName="Dryad_Thornlauncher"]</xpath>
+		<value>
+			<statBases>
+				<ShootingAccuracyTurret>1.0</ShootingAccuracyTurret>
+			</statBases>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[defName="Dryad_GiantThorncaster"]/statBases</xpath>
+		<value>
+			<ShootingAccuracyTurret>0.5</ShootingAccuracyTurret>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[defName="Dryad_SuperThornlauncher"]/statBases/ShootingAccuracyTurret</xpath>
+		<value>
+			<ShootingAccuracyTurret>1.5</ShootingAccuracyTurret>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[defName="Dryad_SuperThornlauncher"]/statBases/RangedWeapon_Cooldown</xpath>
+		<value>
+			<RangedWeapon_Cooldown>5</RangedWeapon_Cooldown>
+		</value>
+	</Operation>
+
+</Patch>
