@@ -179,6 +179,7 @@ Charge-Loading Lee-Enfield  |
 Chougou Mechs   |
 Civilization Beyond Earth Armor Sets    |
 Clay Soldier Race |
+Coilguns Addon  |
 Colonial Shuttle |
 Colony Leadership   |
 Combat Enthusiast’s Collection	|
