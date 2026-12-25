@@ -58,6 +58,7 @@ Mod |
 [Ry]Rimcraft Weaponry	|
 [RWY] Advanced Mechanoid Warfare    |
 [RWY] Dragon's Descent: Void Dwellers
+[sbz] Mechanoid Bench   |
 [SS] Maid Project	|
 [SYR] Harpy	|
 [SYR] Naga	|
@@ -390,7 +391,6 @@ Martens - Nature's Most Adorable Assassins  |
 Mechadroids |
 Mechanized Armor Set    |
 Mechanitor Balance Tweaks      |
-[sbz] Mechanoid Bench   |
 Mechanoid Bench 2   |
 Mechanoid Bench 3   |
 Mechanoids Extraordinaire	|
@@ -503,11 +503,11 @@ pphhyy's Lightless Empyrean |
 pphhyy Sanguinary Animals   |
 Prestige Specialist Armours	|
 Prestige Vacsuit Set    |
-Progression Education    |
-Progression: Waste |
 Primitive Core |
 Primitive Workbenches |
 Prim's Hair |
+Progression: Education    |
+Progression: Waste |
 Project RimFactory - Materials |
 Prostheses+ |
 Protoswords |
@@ -559,7 +559,7 @@ Rim-Gnoblins	|
 Rim-Hivers!	|
 Rim-Hivers! - Biotech |
 Rim Flood	|
-Rim-Robots_	|
+Rim-Robots	|
 Rim-Shek	|
 RimCities   |
 RimFantasy - Medieval Overhaul Edition   |
@@ -603,7 +603,7 @@ Saclean Race    |
 Sanguinary Animals   |
 Save Our Ship 2	|
 SCP - Clothing Only	|
-Seraphim Xenotype Reborn<    |
+Seraphim Xenotype Reborn    |
 Seren, from Stardust    |
 Sergals, Gnolls, Lions and Frogs	|
 Service Weapon (Continued) |
