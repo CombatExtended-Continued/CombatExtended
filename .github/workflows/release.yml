@@ -5,18 +5,23 @@ on:
       - published
   workflow_dispatch:
 
+# Restrict the permissions of the ephemeral GitHub token used by this workflow.
+# Jobs that need more than this must request it themselves.
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-26.04
 
     steps:
     - uses: actions/checkout@v7
-    - name: prebuild
+    - name: Prebuild
       run: |
-        rm -rf AssemblyPublicizer csc csc.zip
-        git clone https://github.com/CombatExtended-Continued/AssemblyPublicizer
         mkdir -p Assemblies
         mkdir -p ${{ runner.temp }}/downloads
+        rm -rf AssemblyPublicizer
+        git clone https://github.com/CombatExtended-Continued/AssemblyPublicizer ${{ runner.temp }}/AssemblyPublicizer
         
     - uses: actions/setup-dotnet@v6
       with:
@@ -26,6 +31,12 @@ jobs:
     - name: remove loader
       run: |
         rm Assemblies/CombatExtendedLoader.dll
+    - name: build publicizer
+      run: |
+        pushd ${{ runner.temp }}/AssemblyPublicizer
+        dotnet publish
+        popd
+        cp ${{ runner.temp }}/AssemblyPublicizer/AssemblyPublicizer/bin/Release/net10.0/linux-x64/publish/AssemblyPublicizer AssemblyPublicizer
     - name: build core
       run: |
         sed -i "s_UNKNOWN_$(git rev-parse HEAD | head -c 10)-rel_" Source/CombatExtended/Version.cs
@@ -38,15 +49,35 @@ jobs:
         mkdir CombatExtended
         cp -r Assemblies/ About/ Defs/ Languages/ Patches/ Royalty/ Ideology/ Biotech/ Anomaly/ Odyssey/ Sounds/ Textures/ ModPatches/ LoadFolders.xml README.md SupportedThirdPartyMods.md CombatExtended
         zip -9 -r CombatExtended.zip CombatExtended
-    - name: Upload Package
-      id: upload-package
-      uses: actions/upload-release-asset@v1
-      
-      env:
-        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    - name: upload build artifact
+      uses: actions/upload-artifact@v7
       with:
-        upload_url: ${{ github.event.release.upload_url }}
-        asset_path: CombatExtended.zip
-        asset_name: CombatExtended-${{ github.event.release.tag_name }}.zip
-        asset_content_type: application/octet-stream
-      
+        name: release-build
+        path: CombatExtended.zip
+        if-no-files-found: error
+
+  upload:
+    needs: build
+    # Manually dispatched runs have no release to attach the package to.
+    if: github.event_name == 'release'
+    runs-on: ubuntu-26.04
+    # Uploading release assets requires write access. Keep this job free of
+    # checkouts and build steps so that only the upload runs with this token.
+    permissions:
+      contents: write
+
+    steps:
+    - name: download build artifact
+      uses: actions/download-artifact@v8
+      with:
+        name: release-build
+    - name: upload release asset
+      env:
+        GH_TOKEN: ${{ github.token }}
+        GH_REPO: ${{ github.repository }}
+        TAG_NAME: ${{ github.event.release.tag_name }}
+      run: |
+        # Tags may contain slashes, which are not valid in file names.
+        asset="CombatExtended-${TAG_NAME//\//-}.zip"
+        mv CombatExtended.zip "$asset"
+        gh release upload "$TAG_NAME" "$asset"
