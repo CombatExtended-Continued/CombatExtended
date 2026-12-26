@@ -12,6 +12,7 @@ using Verse;
 using Verse.AI;
 using Random = UnityEngine.Random;
 namespace CombatExtended;
+
 public static class CE_Utility
 {
     #region Camera
@@ -701,6 +702,23 @@ public static class CE_Utility
             return;
         }
 
+        float baseDuration = shootVerb.verbProps.burstShotCount > 1
+            ? shootVerb.verbProps.ticksBetweenBurstShots
+            : weaponDef.GetStatValueDef(StatDefOf.RangedWeapon_Cooldown) * 20f;
+        // Very short bursts disable the animation even if the weapon extends its recoil duration.
+        if (baseDuration < 2)
+        {
+            return;
+        }
+
+        var recoilAdjustExtension = weaponDef.GetModExtension<GunDrawExtension>();
+        float duration = recoilAdjustExtension?.recoilTick > 0 ? recoilAdjustExtension.recoilTick : baseDuration;
+        int elapsedTicks = Find.TickManager.TicksGame - shootVerb.LastShotTick;
+        if (elapsedTicks >= duration)
+        {
+            return;
+        }
+
         float recoil = 0f;
         if (shootVerb is Verb_LaunchProjectileCE verbCE)
         {
@@ -711,25 +729,15 @@ public static class CE_Utility
             recoil = ((VerbPropertiesCE)shootVerb.verbProps).recoilAmount;
         }
 
-        float recoilRelaxation = shootVerb.verbProps.burstShotCount > 1 ? shootVerb.verbProps.ticksBetweenBurstShots : weaponDef.GetStatValueDef(StatDefOf.RangedWeapon_Cooldown) * 20f;
-
-        recoil = Math.Min(recoil * recoil, 20) * RecoilMagicNumber * Mathf.Clamp((float)Math.Log10(recoilRelaxation), 0.1f, 10);
-
-        //Prevents recoil for something with absurd ROF, it's too fast for any meaningful recoil animation
-        if (recoilRelaxation < 2)
-        {
-            return;
-        }
+        recoil = Math.Min(recoil * recoil, 20) * RecoilMagicNumber * Mathf.Clamp((float)Math.Log10(baseDuration), 0.1f, 10);
 
         Rand.PushState(shootVerb.LastShotTick);
         try
         {
             float muzzleJumpModifier = 10 * (float)Math.Log10(recoil) + 3;
-            GunDrawExtension recoilAdjustExtension = weaponDef.GetModExtension<GunDrawExtension>();
             if (recoilAdjustExtension != null)
             {
                 recoil *= recoilAdjustExtension.recoilModifier;
-                recoilRelaxation = recoilAdjustExtension.recoilTick > 0 ? recoilAdjustExtension.recoilTick : recoilRelaxation;
                 recoil = recoilAdjustExtension.recoilScale > 0 ? recoilAdjustExtension.recoilScale : recoil;
                 muzzleJumpModifier *= recoilAdjustExtension.muzzleJumpModifier > 0 ? recoilAdjustExtension.muzzleJumpModifier : 1;
             }
@@ -753,16 +761,11 @@ public static class CE_Utility
                 }
             }
 
-            int num = Find.TickManager.TicksGame - shootVerb.LastShotTick;
-            if (num < recoilRelaxation)
-            {
-                float num2 = Mathf.Clamp01(num / recoilRelaxation);
-                float num3 = Mathf.Lerp(recoil, 0f, num2);
-                drawOffset = new Vector3(0f, 0f, 0f - RecoilCurveAxisY.Evaluate(num2)) * num3;
-                angleOffset = (handheld ? -1 : Rand.Sign) * RecoilCurveRotation.Evaluate(num2) * num3 * MuzzleRiseMagicNumber * muzzleJumpModifier;
-                drawOffset = drawOffset.RotatedBy(aimAngle);
-                aimAngle += angleOffset;
-            }
+            float progress = Mathf.Clamp01(elapsedTicks / duration);
+            float remainingRecoil = Mathf.Lerp(recoil, 0f, progress);
+            drawOffset = new Vector3(0f, 0f, -RecoilCurveAxisY.Evaluate(progress)) * remainingRecoil;
+            angleOffset = (handheld ? -1 : Rand.Sign) * RecoilCurveRotation.Evaluate(progress) * remainingRecoil * MuzzleRiseMagicNumber * muzzleJumpModifier;
+            drawOffset = drawOffset.RotatedBy(aimAngle);
         }
         finally
         {
@@ -1014,7 +1017,7 @@ public static class CE_Utility
     }
 
     /// <summary>
-    /// Calculates whether a line segment intercepts a radius circle. Used to get intersection points.
+    /// Calculates whether a directed line segment intercepts a radius circle. Used to determine the intersection point.
     /// https://en.wikipedia.org/wiki/Distance_from_a_point_to_a_line#Vector_formulation
     /// Cases:
     ///  1. Start is inside, not catching outbound -> false
@@ -1023,13 +1026,13 @@ public static class CE_Utility
     ///  4. Start is outside, end is inside -> true
     ///  5. Start is outside, end is outside -> is closest point inside
     /// </summary>
-    /// <param name="p1">The first point of the line segment</param>
-    /// <param name="p2">The second point of the line segment</param>
+    /// <param name="lineStart">The start point of the line segment</param>
+    /// <param name="lineEnd">The end point of the line segment</param>
     /// <param name="center">The center of the circle</param>
     /// <param name="radius">The radius of the circle</param>
     /// <param name="map">Used for debug higlight</param>
-    /// <returns><code>Vector3[] { Vector3.zero, Vector3.zero }</code> if there's no intersection, othrewise returns two intersection points</returns>
-    public static bool IntersectionPoint(Vector3 p1, Vector3 p2, Vector3 center, float radius, out Vector3[] sect, bool catchOutbound = true, bool spherical = false, Map map = null)
+    /// <returns>The expected intersection point, or null if the line doesn't intersect.</returns>
+    public static Vector3? IntersectionPoint(Vector3 lineStart, Vector3 lineEnd, Vector3 center, float radius, bool catchOutbound = true, bool spherical = false, Map map = null)
     {
 #if DEBUG
         void Message(string msg)
@@ -1044,16 +1047,15 @@ public static class CE_Utility
             map?.debugDrawer.debugCells.Clear();
             map?.debugDrawer.debugLines.Clear();
             map?.debugDrawer.DebugDrawerUpdate();
-            map?.debugDrawer.FlashLine(p1.ToIntVec3(), p2.ToIntVec3(), color: SimpleColor.Red);
+            map?.debugDrawer.FlashLine(lineStart.ToIntVec3(), lineEnd.ToIntVec3(), color: SimpleColor.Red);
         }
-        Message($"p1 = {p1}, p2 = {p2}, center = {center}, radius = {radius}");
+        Message($"p1 = {lineStart}, p2 = {lineEnd}, center = {center}, radius = {radius}");
 #endif
-        sect = new Vector3[2];
         float radSq = radius * radius;
 
         // Switch to local coords.  Our virtual center is now 0,0,0
-        Vector3 lp1 = p1 - center;
-        Vector3 lp2 = p2 - center;
+        Vector3 lp1 = lineStart - center;
+        Vector3 lp2 = lineEnd - center;
         if (!spherical)
         {
             // The shield wants to do a 2-d check, so discard the y component of our local start and end
@@ -1068,14 +1070,16 @@ public static class CE_Utility
         Vector3 displacement;
         float displacementSq;
 
-        if (lp1sq < radSq) // Case 1, 2, or 3
+        bool isOutbound = lp1sq < radSq;
+
+        if (isOutbound) // Case 1, 2, or 3
         {
             if (!catchOutbound || lp2sq < radSq) // Case 1 or 2
             {
 #if DEBUG
                 Message("Case 1 or 2");
 #endif
-                return false;
+                return null;
             }
             // Case 3
 #if DEBUG
@@ -1109,7 +1113,7 @@ public static class CE_Utility
 #if DEBUG
                     Log.Message("Endpoint is closest");
 #endif
-                    return false;
+                    return null;
                 }
                 Vector3 closestPoint = lp1 + (projectionDistance / length) * displacement;
 #if DEBUG
@@ -1117,9 +1121,14 @@ public static class CE_Utility
 #endif
                 if (closestPoint.sqrMagnitude > radSq) // closest point is still outside
                 {
-                    return false;
+                    return null;
                 }
             }
+        }
+
+        if (Mathf.Approximately(displacementSq, 0.0f))
+        {
+            return null;
         }
 
         float a = displacementSq;
@@ -1135,22 +1144,36 @@ public static class CE_Utility
         {
             Log.Error("Det < 0, but we crossed the radius of the circle");
             //  line does not intersect
-            return false;
+            return null;
         }
         // det is 0 or higher.  So the roots are -b ± √(det) / 2a
         var sqrtdet = Mathf.Sqrt(det);
         float mu1 = (-b + sqrtdet) / (2 * a);
         float mu2 = (-b - sqrtdet) / (2 * a);
-        sect[0] = new Vector3(p1.x + mu1 * displacement.x, p1.y + mu1 * displacement.y, p1.z + mu1 * displacement.z);
-        sect[1] = new Vector3(p1.x + mu2 * displacement.x, p1.y + mu2 * displacement.y, p1.z + mu2 * displacement.z);
+
+        Vector3 pos = new(lineStart.x + mu1 * displacement.x, lineStart.y + mu1 * displacement.y, lineStart.z + mu1 * displacement.z);
+        Vector3 neg = new(lineStart.x + mu2 * displacement.x, lineStart.y + mu2 * displacement.y, lineStart.z + mu2 * displacement.z);
+
+        // The correct intersection point will be the one closer to the line's start, unless the segment starts inside the circle.
+        Vector3 sect;
+        if (
+            (isOutbound && (lineEnd - pos).sqrMagnitude < (lineEnd - neg).sqrMagnitude) ||
+            (!isOutbound && (lineStart - pos).sqrMagnitude < (lineStart - neg).sqrMagnitude)
+        )
+        {
+            sect = pos;
+        }
+        else
+        {
+            sect = neg;
+        }
 #if DEBUG
         if (Controller.settings.DebugDrawInterceptChecks)
         {
-            map?.debugDrawer.FlashCell(sect[0].ToIntVec3(), 1, "0");
-            map?.debugDrawer.FlashCell(sect[1].ToIntVec3(), 1, "1");
+            map?.debugDrawer.FlashCell(sect.ToIntVec3(), 1, "0");
         }
 #endif
-        return true;
+        return sect;
     }
 
     /// <summary>
@@ -1608,8 +1631,9 @@ public static class CE_Utility
     }
 
     /// <summary>
-    /// Entry point for projectile launches from vehicle turrets in Vehicle Framework.
+    /// Old LaunchProjectileCE overload for backwards compatibility
     /// </summary>
+    [Obsolete("Use LaunchProjectileCE_New with an explicit effectiveRange; this overload is retained for backwards compatibility.", false)]
     public static object LaunchProjectileCE(ThingDef projectileDef,
                                             ThingDef _ammoDef,
                                             Def _ammosetDef,
@@ -1620,6 +1644,27 @@ public static class CE_Utility
                                             float shotRotation,
                                             float shotHeight,
                                             float shotSpeed)
+    {
+        // forward to LaunchProjectileCE_New
+        return LaunchProjectileCE_New(projectileDef, _ammoDef, _ammosetDef, origin, target, launcher,
+            shotAngle, shotRotation, shotHeight, shotSpeed, 1000f);
+    }
+
+    /// <summary>
+    /// Range-aware variant of LaunchProjectileCE. effectiveRange is the weapon/turret's effective
+    /// range, forwarded to ProjectileCE.RayCast.
+    /// </summary>
+    public static object LaunchProjectileCE_New(ThingDef projectileDef,
+                                            ThingDef _ammoDef,
+                                            Def _ammosetDef,
+                                            Vector2 origin,
+                                            LocalTargetInfo target,
+                                            Pawn launcher,
+                                            float shotAngle,
+                                            float shotRotation,
+                                            float shotHeight,
+                                            float shotSpeed,
+                                            float effectiveRange)
     {
         if (_ammoDef is AmmoDef ammoDef && _ammosetDef is AmmoSetDef ammosetDef)
         {
@@ -1657,12 +1702,6 @@ public static class CE_Utility
         bool instant = false;
         float spreadDegrees = 0;
         float aperatureSize = 0.03f;
-        // Hard coded as a super high max range - TODO: change in 1.6 to pass the range from the turret to this function.
-        // Should also update ProjectileCE.RayCast to not need a VerbPropertiesCE input just a float for range (Since thats all its used for).
-        VerbPropertiesCE verbPropsRange = new VerbPropertiesCE
-        {
-            range = 1000
-        };
         if (pprop != null)
         {
             instant = pprop.isInstant;
@@ -1671,7 +1710,7 @@ public static class CE_Utility
         {
             projectile.RayCast(
                 launcher,
-                verbPropsRange,
+                null,
                 origin,
                 shotAngle,
                 shotRotation,
@@ -1679,7 +1718,8 @@ public static class CE_Utility
                 shotSpeed,
                 spreadDegrees,
                 aperatureSize,
-                launcher);
+                launcher,
+                effectiveRange: effectiveRange);
         }
         else
         {

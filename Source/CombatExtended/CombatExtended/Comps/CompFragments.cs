@@ -9,6 +9,7 @@ using Verse;
 using RimWorld;
 
 namespace CombatExtended;
+
 [StaticConstructorOnStartup]
 public class CompFragments : ThingComp
 {
@@ -63,6 +64,8 @@ public class CompFragments : ThingComp
                 fragSpeedFactor * projectile.def.projectile.speed,
                 projectile
             );
+
+            projectile.ticksToTruePosition = 0;
 
             projectile.castShadow = (Rand.Value < fragShadowChance); // moved after Launch due to it assigning shadow
 

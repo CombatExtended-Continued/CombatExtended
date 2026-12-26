@@ -8,6 +8,7 @@ using UnityEngine;
 using Verse;
 
 namespace CombatExtended;
+
 /// <summary>
 /// Base class for third-party mods compatibility (if their skyfallers\projectiles needs custom targeting logic)
 /// </summary>
@@ -73,9 +74,9 @@ public class CompProperties_CIWSTarget : CompProperties
         {
             yield return item;
         }
-        if (!compClass.IsAssignableFrom(typeof(CompCIWSTarget)))
+        if (compClass == null || !typeof(CompCIWSTarget).IsAssignableFrom(compClass))
         {
-            yield return "compClass must be the heir to class " + nameof(CompCIWSTarget);
+            yield return "compClass must derive from " + nameof(CompCIWSTarget);
         }
     }
     public bool alwaysIntercept;

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+	<!-- Fluffy Hood and Hat - Same armor as vanilla tuque, slightly high insulation. -->
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[defName="UNAGIfazukin" or defName="UNAGIsantabo"]/statBases/StuffEffectMultiplierArmor</xpath>
+		<value>
+			<StuffEffectMultiplierArmor>2.25</StuffEffectMultiplierArmor>
+			<Bulk>1.25</Bulk>
+		</value>
+	</Operation>
+
+	<!-- Jacket and Cape - Same insulation as the vanilla parka, but slightly less mass. -->
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[defName="UNAGIapaka" or defName="UNAGImohukepu"]/statBases/StuffEffectMultiplierArmor</xpath>
+		<value>
+			<StuffEffectMultiplierArmor>4</StuffEffectMultiplierArmor>
+			<Bulk>8</Bulk>
+			<WornBulk>4</WornBulk>
+		</value>
+	</Operation>
+
+</Patch>

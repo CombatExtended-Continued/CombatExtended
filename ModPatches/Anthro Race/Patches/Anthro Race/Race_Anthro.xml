@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Patch>
 	<Operation Class="PatchOperationAddModExtension">
-		<xpath>Defs/AlienRace.ThingDef_AlienRace[defName="Anthro"]</xpath>
+		<xpath>Defs/ThingDef[defName="Anthro"]</xpath>
 		<value>
 			<li Class="CombatExtended.RacePropertiesExtensionCE">
 				<bodyShape>Humanoid</bodyShape>
@@ -10,17 +10,27 @@
 	</Operation>
 
 	<Operation Class="PatchOperationConditional">
-		<xpath>Defs/AlienRace.ThingDef_AlienRace[defName="Anthro"]/comps</xpath>
+		<xpath>Defs/ThingDef[defName="Anthro"]/comps</xpath>
 		<nomatch Class="PatchOperationAdd">
-			<xpath>Defs/AlienRace.ThingDef_AlienRace[defName="Anthro"]</xpath>
+			<xpath>Defs/ThingDef[defName="Anthro"]</xpath>
 			<value>
 				<comps/>
 			</value>
 		</nomatch>
 	</Operation>
 
-	<Operation Class="PatchOperationReplace">
-		<xpath>Defs/AlienRace.ThingDef_AlienRace[defName="Anthro"]/statBases/MeleeDodgeChance</xpath>
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/ThingDef[defName="Anthro"]/statBases</xpath>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>Defs/ThingDef[defName="Anthro"]</xpath>
+			<value>
+				<statBases/>
+			</value>
+		</nomatch>
+	</Operation>
+
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[defName="Anthro"]/statBases</xpath>
 		<value>
 			<MeleeDodgeChance>1</MeleeDodgeChance>
 			<MeleeCritChance>1</MeleeCritChance>
@@ -29,7 +39,7 @@
 	</Operation>
 
 	<Operation Class="PatchOperationReplace">
-		<xpath>Defs/AlienRace.ThingDef_AlienRace[defName="Anthro"]/tools</xpath>
+		<xpath>Defs/ThingDef[defName="Anthro"]/tools</xpath>
 		<value>
 			<tools>
 				<li Class="CombatExtended.ToolCE">
@@ -68,7 +78,7 @@
 	</Operation>
 
 	<Operation Class="PatchOperationAdd">
-		<xpath>Defs/AlienRace.ThingDef_AlienRace[defName="Anthro"]/comps</xpath>
+		<xpath>Defs/ThingDef[defName="Anthro"]/comps</xpath>
 		<value>
 			<li>
 				<compClass>CombatExtended.CompPawnGizmo</compClass>
