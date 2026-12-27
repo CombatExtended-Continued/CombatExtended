@@ -80,7 +80,7 @@
 		<xpath>Defs/ThingDef[defName="VGE_GaussHowitzer"]/building</xpath>
 		<value>
 			<buildingTags>
-				<li>CE_Autoloader_155mmHowitzerShell</li>
+				<li>CE_Autoloader_105mmHowitzerShell</li>
 			</buildingTags>
 		</value>
 	</Operation>
@@ -117,7 +117,7 @@
 		<AmmoUser>
 			<magazineSize>15</magazineSize>
 			<reloadTime>7.8</reloadTime>
-			<ammoSet>AmmoSet_155mmHowitzerShell_GaussHowitzer</ammoSet>
+			<ammoSet>AmmoSet_105mmHowitzerShell_GaussGun</ammoSet>
 		</AmmoUser>
 	</Operation>
 
@@ -228,6 +228,11 @@
 	</Operation>
 	
 	<!-- VGE_AstrofireLauncher -->
+	
+	<!-- Remove refuelable property -->
+	<Operation Class="PatchOperationRemove">
+		<xpath>Defs/ThingDef[defName="VGE_AstrofireLauncher"]/comps/li[@Class="CompProperties_Refuelable"]</xpath>
+	</Operation>
 
 	<Operation Class="PatchOperationReplace">
 		<xpath>Defs/ThingDef[defName="VGE_AstrofireLauncher"]/thingClass</xpath>
@@ -267,7 +272,6 @@
 			<soundCastTail>GunTail_Heavy</soundCastTail>
 			<muzzleFlashScale>8</muzzleFlashScale>
 			<requireLineOfSight>false</requireLineOfSight>
-			<consumeFuelPerShot>30</consumeFuelPerShot>
 			<targetParams>
 				<canTargetLocations>true</canTargetLocations>
 			</targetParams>

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+	<!-- Gravship buildings have some innate resistance against the kinds of weapons that would usually be used against them. This is mostly to bring things more in line with vanilla combat in terms of gravship turret/artillery effectiveness -->
+	<!-- Fragments are especially brutal against grabships. With no 'building armor' system in Combat Extended, you'll find that a good gravship artillery shot can deal catastrophic damage because they can shoot over hull and fill rooms with large amounts of fragments -->
+	<!-- In terms of realism, this still makes sense as gravships would likely be hardened against gravship weapons. Small arms and fragmentation is simply not effective against naval-grade armor. Ship hulls are simply thick enough against most shell fragmentation -->
+	
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[@Name="VGE_EnemyPropBase"]</xpath>
+		<value>
+			<damageMultipliers>
+				<li>
+					<damageDef>Fragment</damageDef>
+					<multiplier>0.05</multiplier>
+				</li>
+				<li>
+					<damageDef>Bullet</damageDef>
+					<multiplier>0.2</multiplier>
+				</li>
+				<li>
+					<damageDef>Bomb</damageDef>
+					<multiplier>0.66</multiplier>
+				</li>
+				<li>
+					<damageDef>Bomb_Secondary</damageDef>
+					<multiplier>0.66</multiplier>
+				</li>
+			</damageMultipliers>
+		</value>
+	</Operation>
+	
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[@Name="VGE_GravshipCompactTurretBase"]</xpath>
+		<value>
+			<damageMultipliers>
+				<li>
+					<damageDef>Fragment</damageDef>
+					<multiplier>0.05</multiplier>
+				</li>
+				<li>
+					<damageDef>Bullet</damageDef>
+					<multiplier>0.2</multiplier>
+				</li>
+				<li>
+					<damageDef>Bomb</damageDef>
+					<multiplier>0.66</multiplier>
+				</li>
+				<li>
+					<damageDef>Bomb_Secondary</damageDef>
+					<multiplier>0.66</multiplier>
+				</li>
+			</damageMultipliers>
+		</value>
+	</Operation>
+
+</Patch>

@@ -77,7 +77,7 @@
 		<xpath>Defs/ThingDef[defName="VGE_GaussGun"]/building</xpath>
 		<value>
 			<buildingTags>
-				<li>CE_Autoloader_155mmHowitzerShell</li>
+				<li>CE_Autoloader_105mmHowitzerShell</li>
 			</buildingTags>
 		</value>
 	</Operation>
@@ -115,11 +115,16 @@
 		<AmmoUser>
 			<magazineSize>5</magazineSize>
 			<reloadTime>7.8</reloadTime>
-			<ammoSet>AmmoSet_155mmHowitzerShell_GaussGun</ammoSet>
+			<ammoSet>AmmoSet_105mmHowitzerShell_GaussGun</ammoSet>
 		</AmmoUser>
 	</Operation>
 
 	<!-- === JavelinPod === -->
+
+	<!-- Remove refuelable property -->
+	<Operation Class="PatchOperationRemove">
+		<xpath>Defs/ThingDef[defName="VGE_JavelinPod"]/comps/li[@Class="CompProperties_Refuelable"]</xpath>
+	</Operation>
 
 	<Operation Class="PatchOperationReplace">
 		<xpath>Defs/ThingDef[defName="VGE_JavelinPod"]/thingClass 
@@ -160,7 +165,6 @@
 			<soundCastTail>GunTail_Heavy</soundCastTail>
 			<muzzleFlashScale>8</muzzleFlashScale>
 			<requireLineOfSight>false</requireLineOfSight>
-			<consumeFuelPerShot>10</consumeFuelPerShot>
 			<targetParams>
 				<canTargetLocations>true</canTargetLocations>
 			</targetParams>
@@ -246,12 +250,12 @@
 
 	<!-- Remove refuelable property -->
 	<Operation Class="PatchOperationRemove">
-		<xpath>Defs/ThingDef[defName="VGE_PointDefenseTurret"]/comps/li[@Class="CompProperties_Refuelable"] </xpath>
+		<xpath>Defs/ThingDef[defName="VGE_PointDefenseTurret"]/comps/li[@Class="CompProperties_Refuelable"]</xpath>
 	</Operation>
 
 	<!-- Replace vanilla thingClass -->
 	<Operation Class="PatchOperationReplace">
-		<xpath>Defs/ThingDef[defName="VGE_PointDefenseTurret"]/thingClass </xpath>
+		<xpath>Defs/ThingDef[defName="VGE_PointDefenseTurret"]/thingClass</xpath>
 		<value>
 			<thingClass>CombatExtended.Building_CIWS_CE</thingClass>
 		</value>
@@ -259,7 +263,7 @@
 
 	<!-- Make turrets taller -->
 	<Operation Class="PatchOperationReplace">
-		<xpath>Defs/ThingDef[defName="VGE_PointDefenseTurret"]/fillPercent </xpath>
+		<xpath>Defs/ThingDef[defName="VGE_PointDefenseTurret"]/fillPercent</xpath>
 		<value>
 			<fillPercent>0.85</fillPercent>
 		</value>
@@ -268,7 +272,7 @@
 	<!-- This is a CIWS turret with a visible radar module on it. Darkness wouldn't affect it that much, so I gave it above-average night vision -->
 	<!-- It can't fire at ground targets either, so -->
 	<Operation Class="PatchOperationAdd">
-		<xpath>Defs/ThingDef[defName="VGE_PointDefenseTurret"]/statBases </xpath>
+		<xpath>Defs/ThingDef[defName="VGE_PointDefenseTurret"]/statBases</xpath>
 		<value>
 			<AimingAccuracy>2.6</AimingAccuracy>
 			<NightVisionEfficiency>1</NightVisionEfficiency>
@@ -305,7 +309,7 @@
 	</Operation>
 
 	<Operation Class="PatchOperationReplace">
-		<xpath>Defs/ThingDef[defName="VGE_PointDefenseTurret"]/building/turretBurstCooldownTime </xpath>
+		<xpath>Defs/ThingDef[defName="VGE_PointDefenseTurret"]/building/turretBurstCooldownTime</xpath>
 		<value>
 			<turretBurstCooldownTime>0.2</turretBurstCooldownTime>
 		</value>
