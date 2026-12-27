@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+	<!-- Gravship buildings have some innate resistance against the kinds of weapons that would usually be used against them. This is mostly to bring things more in line with vanilla combat in terms of gravship turret/artillery effectiveness -->
+	<!-- Fragments are especially brutal against grabships. With no 'building armor' system in Combat Extended, you'll find that a good gravship artillery shot can deal catastrophic damage because they can shoot over hull and fill rooms with large amounts of fragments -->
+	<!-- In terms of realism, this still makes sense as gravships would likely be hardened against gravship weapons. Small arms and fragmentation is simply not effective against naval-grade armor. Ship hulls are simply thick enough against most shell fragmentation -->
+	
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[@Name="VGE_EnemyPropBase"]</xpath>
+		<value>
+			<damageMultipliers>
+				<li>
+					<damageDef>Fragment</damageDef>
+					<multiplier>0.05</multiplier>
+				</li>
+				<li>
+					<damageDef>Bullet</damageDef>
+					<multiplier>0.2</multiplier>
+				</li>
+				<li>
+					<damageDef>Bomb</damageDef>
+					<multiplier>0.66</multiplier>
+				</li>
+				<li>
+					<damageDef>Bomb_Secondary</damageDef>
+					<multiplier>0.66</multiplier>
+				</li>
+			</damageMultipliers>
+		</value>
+	</Operation>
+	
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[@Name="VGE_GravshipCompactTurretBase"]</xpath>
+		<value>
+			<damageMultipliers>
+				<li>
+					<damageDef>Fragment</damageDef>
+					<multiplier>0.05</multiplier>
+				</li>
+				<li>
+					<damageDef>Bullet</damageDef>
+					<multiplier>0.2</multiplier>
+				</li>
+				<li>
+					<damageDef>Bomb</damageDef>
+					<multiplier>0.66</multiplier>
+				</li>
+				<li>
+					<damageDef>Bomb_Secondary</damageDef>
+					<multiplier>0.66</multiplier>
+				</li>
+			</damageMultipliers>
+		</value>
+	</Operation>
+
+	<!-- Some context is necessary for this one -->
+	<!-- In Vanilla Gravship Expanded, many gravship-related buildings have a 'damaged' variant. When a building with a damaged variant is destroyed, the damaged variant, which is practically a useless wreck, takes its place -->
+	<!-- The intention there is for the damaged wreck to survive the encounter so that it can be salvaged for resources afterwards. This limits combats losses so you're never back to zero in terms of resources after losing large parts of your gravship -->
+	<!-- In Combat Extended, however, the way explosions and fragments work mean that these buildings are especially vulnerable to just getting wiped, when otherwise in vanila combat they would survive. To make up for this, we make these buildings resistant to damage. They can eventually be destroyed but it takes now takes an additional 1-3 hits to completely destroy the remaining wreck -->
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[@Name="VGE_GravshipExpandedChapterTwoDestroyedBuilding"]</xpath>
+		<value>
+			<damageMultipliers>
+				<li>
+					<damageDef>Fragment</damageDef>
+					<multiplier>0.01</multiplier>
+				</li>
+				<li>
+					<damageDef>Bullet</damageDef>
+					<multiplier>0.05</multiplier>
+				</li>
+				<li>
+					<damageDef>Bomb</damageDef>
+					<multiplier>0.05</multiplier>
+				</li>
+				<li>
+					<damageDef>Bomb_Secondary</damageDef>
+					<multiplier>0.05</multiplier>
+				</li>
+			</damageMultipliers>
+		</value>
+	</Operation>
+
+</Patch>
