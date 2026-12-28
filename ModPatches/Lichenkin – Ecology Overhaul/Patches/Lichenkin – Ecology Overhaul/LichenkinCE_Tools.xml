@@ -1,0 +1,318 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+  <!-- ================================================================
+       Lichenkin weapons, Timber Harvester, and Rootbound Walker tools
+       converted to CombatExtended.ToolCE.
+
+       CE's animal autopatcher converts the animal-like Keepers and the
+       other Lichenkin creatures at startup; these defs are not animals
+       (or are weapons/equipment/mechanoids), so they need explicit CE
+       tool data. Without ToolCE, Verb_MeleeAttackCE throws a
+       NullReferenceException when a sharp hit lands on a pawn.
+       ================================================================ -->
+
+  <!-- ===== Lichenkin_Barbsling ===== -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="Lichenkin_Barbsling"]/tools</xpath>
+    <value>
+      <tools>
+        <li Class="CombatExtended.ToolCE">
+          <label>grip</label>
+          <capacities>
+            <li>Blunt</li>
+          </capacities>
+          <power>8</power>
+          <cooldownTime>2</cooldownTime>
+          <armorPenetrationBlunt>0.80</armorPenetrationBlunt>
+          <armorPenetrationSharp>0.30</armorPenetrationSharp>
+        </li>
+      </tools>
+    </value>
+  </Operation>
+
+  <!-- ===== Lichenkin_Burstpod ===== -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="Lichenkin_Burstpod"]/tools</xpath>
+    <value>
+      <tools>
+        <li Class="CombatExtended.ToolCE">
+          <label>gourd</label>
+          <capacities>
+            <li>Blunt</li>
+          </capacities>
+          <power>9</power>
+          <cooldownTime>2</cooldownTime>
+          <armorPenetrationBlunt>1.00</armorPenetrationBlunt>
+          <armorPenetrationSharp>0.30</armorPenetrationSharp>
+        </li>
+      </tools>
+    </value>
+  </Operation>
+
+  <!-- ===== Lichenkin_Thornlance ===== -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="Lichenkin_Thornlance"]/tools</xpath>
+    <value>
+      <tools>
+        <li Class="CombatExtended.ToolCE">
+          <label>shaft</label>
+          <capacities>
+            <li>Blunt</li>
+            <li>Poke</li>
+          </capacities>
+          <power>10</power>
+          <cooldownTime>2.5</cooldownTime>
+          <armorPenetrationBlunt>1.40</armorPenetrationBlunt>
+          <armorPenetrationSharp>0.40</armorPenetrationSharp>
+        </li>
+        <li Class="CombatExtended.ToolCE">
+          <label>thorn</label>
+          <capacities>
+            <li>Stab</li>
+          </capacities>
+          <power>16</power>
+          <cooldownTime>2.5</cooldownTime>
+          <armorPenetrationBlunt>1.40</armorPenetrationBlunt>
+          <armorPenetrationSharp>1.80</armorPenetrationSharp>
+        </li>
+      </tools>
+    </value>
+  </Operation>
+
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="Lichenkin_Thornlance"]/statBases</xpath>
+    <value>
+      <Bulk>10</Bulk>
+      <MeleeCounterParryBonus>1.68</MeleeCounterParryBonus>
+    </value>
+  </Operation>
+
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="Lichenkin_Thornlance"]</xpath>
+    <value>
+      <equippedStatOffsets>
+        <MeleeCritChance>0.17</MeleeCritChance>
+        <MeleeParryChance>1.45</MeleeParryChance>
+        <MeleeDodgeChance>0.90</MeleeDodgeChance>
+      </equippedStatOffsets>
+    </value>
+  </Operation>
+
+  <!-- ===== Lichenkin_KnotGlaive ===== -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="Lichenkin_KnotGlaive"]/tools</xpath>
+    <value>
+      <tools>
+        <li Class="CombatExtended.ToolCE">
+          <label>haft</label>
+          <capacities>
+            <li>Blunt</li>
+          </capacities>
+          <power>9</power>
+          <cooldownTime>2</cooldownTime>
+          <armorPenetrationBlunt>1.20</armorPenetrationBlunt>
+          <armorPenetrationSharp>0.40</armorPenetrationSharp>
+        </li>
+        <li Class="CombatExtended.ToolCE">
+          <label>blade</label>
+          <capacities>
+            <li>Cut</li>
+          </capacities>
+          <power>18</power>
+          <cooldownTime>2.4</cooldownTime>
+          <extraMeleeDamages>
+            <li>
+              <def>NerveStun</def>
+              <amount>3</amount>
+              <chance>0.25</chance>
+            </li>
+          </extraMeleeDamages>
+          <armorPenetrationBlunt>1.20</armorPenetrationBlunt>
+          <armorPenetrationSharp>1.70</armorPenetrationSharp>
+        </li>
+        <li Class="CombatExtended.ToolCE">
+          <label>point</label>
+          <capacities>
+            <li>Stab</li>
+          </capacities>
+          <power>18</power>
+          <cooldownTime>2.4</cooldownTime>
+          <extraMeleeDamages>
+            <li>
+              <def>NerveStun</def>
+              <amount>3</amount>
+              <chance>0.25</chance>
+            </li>
+          </extraMeleeDamages>
+          <armorPenetrationBlunt>1.30</armorPenetrationBlunt>
+          <armorPenetrationSharp>1.90</armorPenetrationSharp>
+        </li>
+      </tools>
+    </value>
+  </Operation>
+
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="Lichenkin_KnotGlaive"]/statBases</xpath>
+    <value>
+      <Bulk>9</Bulk>
+      <MeleeCounterParryBonus>1.25</MeleeCounterParryBonus>
+    </value>
+  </Operation>
+
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="Lichenkin_KnotGlaive"]</xpath>
+    <value>
+      <equippedStatOffsets>
+        <MeleeCritChance>0.25</MeleeCritChance>
+        <MeleeParryChance>1.00</MeleeParryChance>
+        <MeleeDodgeChance>0.50</MeleeDodgeChance>
+      </equippedStatOffsets>
+    </value>
+  </Operation>
+
+  <!-- ===== Lichenkin_Thornsaw ===== -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="Lichenkin_Thornsaw"]/tools</xpath>
+    <value>
+      <tools>
+        <li Class="CombatExtended.ToolCE">
+          <label>haft</label>
+          <capacities>
+            <li>Blunt</li>
+          </capacities>
+          <power>11</power>
+          <cooldownTime>2.4</cooldownTime>
+          <armorPenetrationBlunt>1.40</armorPenetrationBlunt>
+          <armorPenetrationSharp>0.50</armorPenetrationSharp>
+        </li>
+        <li Class="CombatExtended.ToolCE">
+          <label>saw</label>
+          <capacities>
+            <li>Cut</li>
+          </capacities>
+          <power>27</power>
+          <cooldownTime>3.1</cooldownTime>
+          <armorPenetrationBlunt>1.60</armorPenetrationBlunt>
+          <armorPenetrationSharp>2.20</armorPenetrationSharp>
+        </li>
+      </tools>
+    </value>
+  </Operation>
+
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="Lichenkin_Thornsaw"]/statBases</xpath>
+    <value>
+      <Bulk>9</Bulk>
+      <MeleeCounterParryBonus>0.25</MeleeCounterParryBonus>
+    </value>
+  </Operation>
+
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="Lichenkin_Thornsaw"]</xpath>
+    <value>
+      <equippedStatOffsets>
+        <MeleeCritChance>0.30</MeleeCritChance>
+        <MeleeParryChance>0.20</MeleeParryChance>
+        <MeleeDodgeChance>0.05</MeleeDodgeChance>
+      </equippedStatOffsets>
+    </value>
+  </Operation>
+
+  <!-- ===== Lichenkin_TimberHarvester ===== -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="Lichenkin_TimberHarvester"]/tools</xpath>
+    <value>
+      <tools>
+        <li Class="CombatExtended.ToolCE">
+          <label>left saw</label>
+          <labelNoLocation>saw</labelNoLocation>
+          <capacities>
+            <li>Lichenkin_HarvesterSaw</li>
+          </capacities>
+          <power>28</power>
+          <cooldownTime>2.2</cooldownTime>
+          <armorPenetrationBlunt>1.80</armorPenetrationBlunt>
+          <armorPenetrationSharp>2.20</armorPenetrationSharp>
+          <linkedBodyPartsGroup>Lichenkin_HarvesterLeftSaw</linkedBodyPartsGroup>
+          <alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
+        </li>
+        <li Class="CombatExtended.ToolCE">
+          <label>right saw</label>
+          <labelNoLocation>saw</labelNoLocation>
+          <capacities>
+            <li>Lichenkin_HarvesterSaw</li>
+          </capacities>
+          <power>28</power>
+          <cooldownTime>2.2</cooldownTime>
+          <armorPenetrationBlunt>1.80</armorPenetrationBlunt>
+          <armorPenetrationSharp>2.20</armorPenetrationSharp>
+          <linkedBodyPartsGroup>Lichenkin_HarvesterRightSaw</linkedBodyPartsGroup>
+          <alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
+        </li>
+        <li Class="CombatExtended.ToolCE">
+          <label>chassis</label>
+          <capacities>
+            <li>Blunt</li>
+          </capacities>
+          <power>14</power>
+          <cooldownTime>2.6</cooldownTime>
+          <armorPenetrationBlunt>1.80</armorPenetrationBlunt>
+          <armorPenetrationSharp>0.50</armorPenetrationSharp>
+          <linkedBodyPartsGroup>Lichenkin_HarvesterHull</linkedBodyPartsGroup>
+          <ensureLinkedBodyPartsGroupAlwaysUsable>true</ensureLinkedBodyPartsGroupAlwaysUsable>
+          <chanceFactor>0.2</chanceFactor>
+        </li>
+      </tools>
+    </value>
+  </Operation>
+
+  <!-- ===== Lichenkin_RootboundWalker ===== -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="Lichenkin_RootboundWalker"]/tools</xpath>
+    <value>
+      <tools>
+        <li Class="CombatExtended.ToolCE">
+          <label>left saw</label>
+          <labelNoLocation>saw</labelNoLocation>
+          <capacities>
+            <li>Lichenkin_HarvesterSaw</li>
+          </capacities>
+          <power>24</power>
+          <cooldownTime>2.4</cooldownTime>
+          <armorPenetrationBlunt>1.50</armorPenetrationBlunt>
+          <armorPenetrationSharp>1.90</armorPenetrationSharp>
+          <linkedBodyPartsGroup>Lichenkin_HarvesterLeftSaw</linkedBodyPartsGroup>
+          <alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
+        </li>
+        <li Class="CombatExtended.ToolCE">
+          <label>right saw</label>
+          <labelNoLocation>saw</labelNoLocation>
+          <capacities>
+            <li>Lichenkin_HarvesterSaw</li>
+          </capacities>
+          <power>24</power>
+          <cooldownTime>2.4</cooldownTime>
+          <armorPenetrationBlunt>1.50</armorPenetrationBlunt>
+          <armorPenetrationSharp>1.90</armorPenetrationSharp>
+          <linkedBodyPartsGroup>Lichenkin_HarvesterRightSaw</linkedBodyPartsGroup>
+          <alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
+        </li>
+        <li Class="CombatExtended.ToolCE">
+          <label>chassis</label>
+          <capacities>
+            <li>Blunt</li>
+          </capacities>
+          <power>12</power>
+          <cooldownTime>2.6</cooldownTime>
+          <armorPenetrationBlunt>1.40</armorPenetrationBlunt>
+          <armorPenetrationSharp>0.40</armorPenetrationSharp>
+          <linkedBodyPartsGroup>Lichenkin_HarvesterHull</linkedBodyPartsGroup>
+          <ensureLinkedBodyPartsGroupAlwaysUsable>true</ensureLinkedBodyPartsGroupAlwaysUsable>
+          <chanceFactor>0.2</chanceFactor>
+        </li>
+      </tools>
+    </value>
+  </Operation>
+
+</Patch>

@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ===== Ammo categories ===== -->
+  <CombatExtended.AmmoCategoryDef>
+    <defName>LichenkinCE_ThornBarbAmmo</defName>
+    <label>thorn barb</label>
+    <labelShort>thorn</labelShort>
+    <description>Hardened Lichenkin thorn barbs. Light and sharp, with poor armour penetration.</description>
+  </CombatExtended.AmmoCategoryDef>
+
+  <CombatExtended.AmmoCategoryDef>
+    <defName>LichenkinCE_BurstpodSeedAmmo</defName>
+    <label>burstpod seed</label>
+    <labelShort>seed</labelShort>
+    <description>Hard seeds from a burstpod gourd. They hit hard up close but lose energy quickly.</description>
+  </CombatExtended.AmmoCategoryDef>
+
+  <!-- ===== Ammo sets ===== -->
+  <CombatExtended.AmmoSetDef>
+    <defName>LichenkinCE_AmmoSet_Barbsling</defName>
+    <label>thorn barbs</label>
+    <ammoTypes>
+      <LichenkinCE_Ammo_Barb>Lichenkin_Barbsling_Barb</LichenkinCE_Ammo_Barb>
+    </ammoTypes>
+  </CombatExtended.AmmoSetDef>
+
+  <CombatExtended.AmmoSetDef>
+    <defName>LichenkinCE_AmmoSet_Burstpod</defName>
+    <label>burstpod seeds</label>
+    <ammoTypes>
+      <LichenkinCE_Ammo_BurstpodSeed>Lichenkin_BurstpodSeed</LichenkinCE_Ammo_BurstpodSeed>
+    </ammoTypes>
+  </CombatExtended.AmmoSetDef>
+
+  <!-- ===== Ammo items ===== -->
+  <ThingDef Class="CombatExtended.AmmoDef" ParentName="NeolithicAmmoBase">
+    <defName>LichenkinCE_Ammo_Barb</defName>
+    <label>thorn barbs</label>
+    <description>A bundle of hardened thorn barbs for a Lichenkin barbsling.</description>
+    <graphicData>
+      <texPath>Things/Ammo/Neolithic/Arrow/Stone</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+    </graphicData>
+    <statBases>
+      <Mass>0.022</Mass>
+      <Bulk>0.08</Bulk>
+    </statBases>
+    <thingCategories>
+      <li>AmmoArrows</li>
+    </thingCategories>
+    <stackLimit>5000</stackLimit>
+    <tradeTags Inherit="False">
+      <li>CE_AmmoInjector</li>
+      <li>CE_Ammo</li>
+      <li>CE_PreIndustrialAmmo</li>
+      <li>CE_AutoEnableTrade</li>
+    </tradeTags>
+    <ammoClass>LichenkinCE_ThornBarbAmmo</ammoClass>
+  </ThingDef>
+
+  <ThingDef Class="CombatExtended.AmmoDef" ParentName="NeolithicAmmoBase">
+    <defName>LichenkinCE_Ammo_BurstpodSeed</defName>
+    <label>burstpod seeds</label>
+    <description>A pouch of hard seeds for a Lichenkin burstpod.</description>
+    <graphicData>
+      <texPath>Things/Ammo/Neolithic/SlingBullet/Stone</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+    </graphicData>
+    <statBases>
+      <Mass>0.04</Mass>
+      <Bulk>0.1</Bulk>
+    </statBases>
+    <thingCategories>
+      <li>AmmoArrows</li>
+    </thingCategories>
+    <stackLimit>5000</stackLimit>
+    <tradeTags Inherit="False">
+      <li>CE_AmmoInjector</li>
+      <li>CE_Ammo</li>
+      <li>CE_PreIndustrialAmmo</li>
+      <li>CE_AutoEnableTrade</li>
+    </tradeTags>
+    <ammoClass>LichenkinCE_BurstpodSeedAmmo</ammoClass>
+  </ThingDef>
+
+  <!-- ===== Ammo recipes (crafted at the Lichenkin Grafting Bench) ===== -->
+  <RecipeDef ParentName="AmmoRecipeNeolithicBase">
+    <defName>MakeAmmo_LichenkinCE_Ammo_Barb</defName>
+    <label>make thorn barbs x10</label>
+    <description>Craft 10 thorn barbs.</description>
+    <jobString>Making thorn barbs.</jobString>
+    <workAmount>500</workAmount>
+    <researchPrerequisite>Lichenkin_Thornspitters</researchPrerequisite>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>WoodLog</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Lichenkin_Cutting</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>WoodLog</li>
+        <li>Lichenkin_Cutting</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <LichenkinCE_Ammo_Barb>10</LichenkinCE_Ammo_Barb>
+    </products>
+    <recipeUsers>
+      <li>Lichenkin_GraftingBench</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <RecipeDef ParentName="AmmoRecipeNeolithicBase">
+    <defName>MakeAmmo_LichenkinCE_Ammo_BurstpodSeed</defName>
+    <label>make burstpod seeds x10</label>
+    <description>Craft 10 burstpod seeds.</description>
+    <jobString>Making burstpod seeds.</jobString>
+    <workAmount>700</workAmount>
+    <researchPrerequisite>Lichenkin_NeuralKnots</researchPrerequisite>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>WoodLog</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Lichenkin_Cutting</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>WoodLog</li>
+        <li>Lichenkin_Cutting</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <LichenkinCE_Ammo_BurstpodSeed>10</LichenkinCE_Ammo_BurstpodSeed>
+    </products>
+    <recipeUsers>
+      <li>Lichenkin_GraftingBench</li>
+    </recipeUsers>
+  </RecipeDef>
+
+</Defs>

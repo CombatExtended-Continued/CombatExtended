@@ -378,6 +378,7 @@ Kurin HAR Edition	|
 Leeani Playable Race	|
 Lemolim Race    |
 Let's Have a Cat!	|
+Lichenkin – Ecology Overhaul	|
 Life Support Pack   |
 Littluna Race |
 Logann Race	|

@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+  <!-- ================================================================
+       Projectiles
+       ================================================================ -->
+
+  <!-- Lichenkin_Barbsling_Barb: used by the barbsling (now a CE ammo projectile). -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="Lichenkin_Barbsling_Barb"]</xpath>
+    <value>
+      <thingClass>CombatExtended.BulletCE</thingClass>
+    </value>
+  </Operation>
+
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="Lichenkin_Barbsling_Barb"]/projectile</xpath>
+    <value>
+      <projectile Class="CombatExtended.ProjectilePropertiesCE">
+        <damageDef>ArrowHighVelocity</damageDef>
+        <damageAmountBase>13</damageAmountBase>
+        <armorPenetrationSharp>0.60</armorPenetrationSharp>
+        <armorPenetrationBlunt>2.50</armorPenetrationBlunt>
+        <stoppingPower>1</stoppingPower>
+        <speed>52</speed>
+        <suppressionFactor>0.6</suppressionFactor>
+      </projectile>
+    </value>
+  </Operation>
+
+  <!-- Lichenkin_BurstpodSeed: used by the burstpod (now a CE ammo projectile). -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="Lichenkin_BurstpodSeed"]</xpath>
+    <value>
+      <thingClass>CombatExtended.BulletCE</thingClass>
+    </value>
+  </Operation>
+
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="Lichenkin_BurstpodSeed"]/projectile</xpath>
+    <value>
+      <projectile Class="CombatExtended.ProjectilePropertiesCE">
+        <damageDef>Arrow</damageDef>
+        <damageAmountBase>15</damageAmountBase>
+        <armorPenetrationSharp>0.35</armorPenetrationSharp>
+        <armorPenetrationBlunt>3.00</armorPenetrationBlunt>
+        <stoppingPower>2.5</stoppingPower>
+        <speed>50</speed>
+        <suppressionFactor>1.0</suppressionFactor>
+        <dangerFactor>1.2</dangerFactor>
+      </projectile>
+    </value>
+  </Operation>
+
+  <!-- Lichenkin_Barb: fired by Lichenkin.Verb_Thornspitter, which inherits vanilla
+       Verb_Shoot and hard-casts the spawned thing to Verse.Projectile. CE's patch
+       makes BaseProjectileNeolithic projectiles BulletCE, so pin this projectile
+       to the vanilla Bullet class. This preserves the turret's sapDebt and
+       shotsFired behavior while avoiding the BulletCE -> Verse.Projectile cast. -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="Lichenkin_Barb"]</xpath>
+    <value>
+      <thingClass>Bullet</thingClass>
+    </value>
+  </Operation>
+
+  <!-- Lichenkin_Snarepod: thrown snarepods use CE's explosive projectile. -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="Lichenkin_Snarepod"]</xpath>
+    <value>
+      <thingClass>CombatExtended.ProjectileCE_Explosive</thingClass>
+    </value>
+  </Operation>
+
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="Lichenkin_Snarepod"]/projectile</xpath>
+    <value>
+      <projectile Class="CombatExtended.ProjectilePropertiesCE">
+        <explosionRadius>1.9</explosionRadius>
+        <damageDef>Lichenkin_SnareBurst</damageDef>
+        <damageAmountBase>0</damageAmountBase>
+        <postExplosionSpawnThingDef>Lichenkin_SylkTangle</postExplosionSpawnThingDef>
+        <postExplosionSpawnChance>1</postExplosionSpawnChance>
+        <postExplosionSpawnThingCount>1</postExplosionSpawnThingCount>
+        <speed>12</speed>
+        <arcHeightFactor>2</arcHeightFactor>
+        <shadowSize>0.4</shadowSize>
+        <explosionDamageFalloff>false</explosionDamageFalloff>
+        <suppressionFactor>0</suppressionFactor>
+        <dangerFactor>0</dangerFactor>
+      </projectile>
+    </value>
+  </Operation>
+
+  <!-- ================================================================
+       Ranged weapons
+       ================================================================ -->
+
+  <!-- Barbsling: neolithic light bow analogue. -->
+  <Operation Class="CombatExtended.PatchOperationMakeGunCECompatible">
+    <defName>Lichenkin_Barbsling</defName>
+    <statBases>
+      <SightsEfficiency>0.80</SightsEfficiency>
+      <ShotSpread>1.00</ShotSpread>
+      <SwayFactor>2.00</SwayFactor>
+      <Bulk>3.00</Bulk>
+      <RangedWeapon_Cooldown>1.65</RangedWeapon_Cooldown>
+    </statBases>
+    <Properties>
+      <verbClass>CombatExtended.Verb_ShootCE</verbClass>
+      <hasStandardCommand>true</hasStandardCommand>
+      <defaultProjectile>Lichenkin_Barbsling_Barb</defaultProjectile>
+      <warmupTime>1.4</warmupTime>
+      <range>24.9</range>
+      <soundCast>Bow_Recurve</soundCast>
+    </Properties>
+    <AmmoUser>
+      <ammoSet>LichenkinCE_AmmoSet_Barbsling</ammoSet>
+      <AmmoGenPerMagOverride>10</AmmoGenPerMagOverride>
+    </AmmoUser>
+    <FireModes />
+    <weaponTags>
+      <li>CE_Bow</li>
+    </weaponTags>
+    <AllowWithRunAndGun>false</AllowWithRunAndGun>
+  </Operation>
+
+  <!-- Burstpod: short-range seed gourd. -->
+  <Operation Class="CombatExtended.PatchOperationMakeGunCECompatible">
+    <defName>Lichenkin_Burstpod</defName>
+    <statBases>
+      <SightsEfficiency>0.85</SightsEfficiency>
+      <ShotSpread>0.80</ShotSpread>
+      <SwayFactor>1.50</SwayFactor>
+      <Bulk>2.50</Bulk>
+      <RangedWeapon_Cooldown>1.50</RangedWeapon_Cooldown>
+    </statBases>
+    <Properties>
+      <verbClass>CombatExtended.Verb_ShootCE</verbClass>
+      <hasStandardCommand>true</hasStandardCommand>
+      <defaultProjectile>Lichenkin_BurstpodSeed</defaultProjectile>
+      <warmupTime>1.0</warmupTime>
+      <range>13.9</range>
+      <soundCast>Bow_Large</soundCast>
+    </Properties>
+    <AmmoUser>
+      <ammoSet>LichenkinCE_AmmoSet_Burstpod</ammoSet>
+      <AmmoGenPerMagOverride>10</AmmoGenPerMagOverride>
+    </AmmoUser>
+    <FireModes />
+  </Operation>
+
+  <!-- Snarepods: one-use thrown item; CE's explosive projectile handles the burst. -->
+  <Operation Class="CombatExtended.PatchOperationMakeGunCECompatible">
+    <defName>Lichenkin_Snarepods</defName>
+    <Properties>
+      <label>throw snarepod</label>
+      <verbClass>CombatExtended.Verb_ShootCEOneUse</verbClass>
+      <hasStandardCommand>true</hasStandardCommand>
+      <range>12.9</range>
+      <forcedMissRadius>1.9</forcedMissRadius>
+      <warmupTime>1.5</warmupTime>
+      <noiseRadius>4</noiseRadius>
+      <soundCast>ThrowGrenade</soundCast>
+      <targetParams>
+        <canTargetLocations>true</canTargetLocations>
+      </targetParams>
+      <defaultProjectile>Lichenkin_Snarepod</defaultProjectile>
+      <rangedFireRulepack>Combat_RangedFire_Thrown</rangedFireRulepack>
+      <onlyManualCast>true</onlyManualCast>
+      <ignorePartialLoSBlocker>true</ignorePartialLoSBlocker>
+    </Properties>
+    <weaponTags>
+      <li>CE_AI_Grenade</li>
+      <li>CE_OneHandedWeapon</li>
+    </weaponTags>
+  </Operation>
+
+</Patch>
