@@ -2,7 +2,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 	<PropertyGroup>
 		<AssemblyName>MultiplayerCompat</AssemblyName>
-        <TargetFramework>net472</TargetFramework>
+        <TargetFramework>net10.0</TargetFramework>
 	</PropertyGroup>
 	<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
 		<OutputPath>..\..\ModPatches\Multiplayer\Assemblies\</OutputPath>
@@ -29,6 +29,9 @@
 		</ProjectReference>
 	</ItemGroup>
 	<ItemGroup>
-		<PackageReference Include="RimWorld.MultiplayerAPI" Version="0.6.0" />
+	  <Reference Include="MPAPI">
+	    <HintPath>..\packages\0MultiplayerAPI.dll</HintPath>
+	    <Private>False</Private>
+	  </Reference>
 	</ItemGroup>
 </Project>
