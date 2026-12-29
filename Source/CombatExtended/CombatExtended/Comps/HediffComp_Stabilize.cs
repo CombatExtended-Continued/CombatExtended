@@ -74,6 +74,14 @@ public class HediffComp_Stabilize : HediffComp
         float bleedReduction = 2f * medic.GetStatValue(StatDefOf.MedicalTendQuality) * medicine.GetStatValue(StatDefOf.MedicalPotency);
         bleedModifier = 1 - bleedReduction; // Especially high treatment quality extends time at 0% bleed by setting bleedModifier to a negative number
         stabilized = true;
+        ResetBleedRateCache();
+    }
+
+    // HediffSet caches the total bleed rate and has no way of knowing that BleedModifier changed.
+    // Only that value is reset, because DirtyCache would also redo unrelated work for every wound each second.
+    private void ResetBleedRateCache()
+    {
+        parent.pawn.health.hediffSet.cachedBleedRate = -1f;
     }
 
     public override void CompExposeData()
@@ -93,6 +101,7 @@ public class HediffComp_Stabilize : HediffComp
                 bleedModifier = 1;
                 //stabilized = false;
             }
+            ResetBleedRateCache();
         }
         else if (!stabilized && parent.pawn.Downed)
         {
