@@ -1262,9 +1262,17 @@ public abstract class ProjectileCE : ThingWithComps
 
             // Check for collision. Measure the min-collision distance from DrawPos (not Position)
             // to match the hitbox test below - a moving pawn's Position still lags on the old cell.
+            // Take out the melee/damage jitter and lean, which would push an adjacent pawn past the threshold.
+            // Don't read the tweener directly: pawns with custom rendering (e.g. vehicles) override DrawPos
+            // and leave the vanilla tweener stuck at their spawn position.
+            Vector3 pos = thing.DrawPos;
+            if (thing is Pawn pawn)
+            {
+                pos -= pawn.Drawer.jitterer.CurrentOffset + pawn.Drawer.leaner.LeanOffset;
+            }
             if (thing == intendedTargetThing
                 || def.projectile.alwaysFreeIntercept
-                || (thing.DrawPos - OriginIV3.ToVector3Shifted()).MagnitudeHorizontal() >= minCollisionDistance)
+                || (pos - OriginIV3.ToVector3Shifted()).MagnitudeHorizontal() >= minCollisionDistance)
             {
                 if (!CanCollideWith(thing, out _))
                 {
