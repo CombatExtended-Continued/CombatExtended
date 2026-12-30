@@ -9,13 +9,13 @@
 	</ThingCategoryDef>
 
 	<!-- ==================== AmmoSets ========================== -->
+	<!-- Keep the custom shells in Generic Ammo mode so their explosive projectiles remain available. -->
 	<CombatExtended.AmmoSetDef>
 		<defName>AmmoSet_ImpactShellsSmall</defName>
 		<label>Impact Shells (Small)</label>
 		<ammoTypes>
 			<Ammo_ImpactShellsSmall>Bullet_ImpactShellsSmall</Ammo_ImpactShellsSmall>
 		</ammoTypes>
-		<similarTo>AmmoSet_AntiMateriel</similarTo>
 	</CombatExtended.AmmoSetDef>
 
 	<CombatExtended.AmmoSetDef>
@@ -24,25 +24,22 @@
 		<ammoTypes>
 			<Ammo_ImpactShellsBig>Bullet_ImpactShellsBig</Ammo_ImpactShellsBig>
 		</ammoTypes>
-		<similarTo>AmmoSet_AntiMateriel</similarTo>
 	</CombatExtended.AmmoSetDef>
 
-	<CombatExtended.AmmoSetDef>
+	<CombatExtended.AmmoSetDef MayRequire="ebsg.framework">
 		<defName>AmmoSet_ImpactShellsShell</defName>
 		<label>Impact Shells (Shell)</label>
 		<ammoTypes>
 			<Ammo_ImpactShellsShell>Bullet_ImpactShellsShell</Ammo_ImpactShellsShell>
 		</ammoTypes>
-		<similarTo>AmmoSet_AntiMateriel</similarTo>
 	</CombatExtended.AmmoSetDef>
 
-	<CombatExtended.AmmoSetDef>
+	<CombatExtended.AmmoSetDef MayRequire="oskarpotocki.vfe.pirates">
 		<defName>AmmoSet_ImpactShellsBolter</defName>
 		<label>Impact Shells (Bolter)</label>
 		<ammoTypes>
 			<Ammo_ImpactShellsBolter>Bullet_ImpactShellsBolter</Ammo_ImpactShellsBolter>
 		</ammoTypes>
-		<similarTo>AmmoSet_AntiMateriel</similarTo>
 	</CombatExtended.AmmoSetDef>
 
 	<CombatExtended.AmmoSetDef>
@@ -51,7 +48,6 @@
 		<ammoTypes>
 			<Ammo_ImpactShellsSlugger>Bullet_ImpactShellsSlugger</Ammo_ImpactShellsSlugger>
 		</ammoTypes>
-		<similarTo>AmmoSet_AntiMateriel</similarTo>
 	</CombatExtended.AmmoSetDef>
 
 	<!-- ==================== Ammo ========================== -->
@@ -97,7 +93,7 @@
 		<detonateProjectile>Bullet_ImpactShellsBig</detonateProjectile>
 	</ThingDef>
 
-	<ThingDef Class="CombatExtended.AmmoDef" ParentName="AmmoImpactBase">
+	<ThingDef Class="CombatExtended.AmmoDef" ParentName="AmmoImpactBase" MayRequire="ebsg.framework">
 		<defName>Ammo_ImpactShellsShell</defName>
 		<label>Impact Shells (Shell)</label>
 		<statBases>
@@ -112,7 +108,7 @@
 		<detonateProjectile>Bullet_ImpactShellsShell</detonateProjectile>
 	</ThingDef>
 
-	<ThingDef Class="CombatExtended.AmmoDef" ParentName="AmmoImpactBase">
+	<ThingDef Class="CombatExtended.AmmoDef" ParentName="AmmoImpactBase" MayRequire="oskarpotocki.vfe.pirates">
 		<defName>Ammo_ImpactShellsBolter</defName>
 		<label>Impact Shells (Bolter)</label>
 		<statBases>
@@ -201,7 +197,7 @@
 		</comps>
 	</ThingDef>
 
-	<ThingDef ParentName="BaseImpactShellCE">
+	<ThingDef ParentName="BaseImpactShellCE" MayRequire="ebsg.framework">
 		<defName>Bullet_ImpactShellsShell</defName>
 		<graphicData>
 			<texPath>Things/Projectiles/Bullet_ImpactShellLarge</texPath>
@@ -209,24 +205,18 @@
 			<graphicClass>Graphic_Single</graphicClass>
 		</graphicData>
 		<label>Impact Shells (Shell)</label>
+		<thingClass>CombatExtended.ProjectileCE_Explosive</thingClass>
 		<projectile Class="CombatExtended.ProjectilePropertiesCE">
-			<damageAmountBase>64</damageAmountBase>
-			<armorPenetrationSharp>20</armorPenetrationSharp>
-			<armorPenetrationBlunt>5.101</armorPenetrationBlunt>
-			<speed>81</speed>
-			<damageDef>Bullet</damageDef>
+			<damageAmountBase>15</damageAmountBase>
+			<speed>45</speed>
+			<damageDef>DV_BombImpact</damageDef>
+			<flyOverhead>true</flyOverhead>
+			<explosionRadius>3</explosionRadius>
+			<dropsCasings>false</dropsCasings>
 		</projectile>
-		<comps>
-			<li Class="CombatExtended.CompProperties_ExplosiveCE">
-				<explosiveRadius>2.2</explosiveRadius>
-				<explosiveDamageType>Bomb</explosiveDamageType>
-				<damageAmountBase>18</damageAmountBase>
-				<applyDamageToExplosionCellsNeighbors>true</applyDamageToExplosionCellsNeighbors>
-			</li>
-		</comps>
 	</ThingDef>
 
-	<ThingDef ParentName="BaseImpactShellCE">
+	<ThingDef ParentName="BaseImpactShellCE" MayRequire="oskarpotocki.vfe.pirates">
 		<defName>Bullet_ImpactShellsBolter</defName>
 		<graphicData>
 			<texPath>Things/Projectiles/Bullet_Impact</texPath>
@@ -361,7 +351,7 @@
 		<workAmount>10400</workAmount>
 	</RecipeDef>
 
-	<RecipeDef ParentName="AmmoRecipeBase">
+	<RecipeDef ParentName="AmmoRecipeBase" MayRequire="ebsg.framework">
 		<defName>MakeAmmo_ImpactShellsShell</defName>
 		<label>make Impact Shells (Shell) x200</label>
 		<description>Craft Impact Shells (Shell).</description>
@@ -405,7 +395,7 @@
 		<workAmount>10400</workAmount>
 	</RecipeDef>
 
-	<RecipeDef ParentName="AmmoRecipeBase">
+	<RecipeDef ParentName="AmmoRecipeBase" MayRequire="oskarpotocki.vfe.pirates">
 		<defName>MakeAmmo_ImpactShellsBolter</defName>
 		<label>make Impact Shells (Bolter) x200</label>
 		<description>Craft Impact Shells (Bolter).</description>
